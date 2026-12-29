@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 1 – Εισαγωγή στο Arduino Uno</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:900px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 1</h1><p>Εισαγωγή στο Arduino Uno</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Συσκευή</td><td>αναγνωρίζεις τα βασικά μέρη της πλακέτας Arduino Uno</td></tr>
+  <tr><td>Ακροδέκτες</td><td>ξεχωρίζεις τους ψηφιακούς, τους αναλογικούς και τους ακροδέκτες τροφοδοσίας</td></tr>
+  <tr><td>Εφαρμογή</td><td>τροφοδοτείς την πλακέτα και μετράς τις τάσεις της με πολύμετρο</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Arduino Uno και καλώδιο USB (τύπου A – B)</li>
+  <li>Υπολογιστής (μόνο για τροφοδοσία μέσω USB)</li>
+  <li>Πολύμετρο και 2 καλώδια σύνδεσης (jumpers)</li>
+</ul>
+<h2>Μέρος 1 – Η συσκευή: τι είναι το Arduino</h2>
+<p>Το <b>Arduino</b> είναι μια πλακέτα «ανοικτού κώδικα» με την οποία φτιάχνουμε εύκολα εφαρμογές ρομποτικής και αυτοματισμού, χωρίς ιδιαίτερες γνώσεις προγραμματισμού. Στις εισόδους του συνδέουμε <b>αισθητήρες</b> (θερμοκρασίας, φωτός, απόστασης κ.ά.) και στις εξόδους του <b>συσκευές</b> (LED, οθόνες, κινητήρες, ρελέ).</p>
+<p>Η «καρδιά» του Arduino Uno είναι ο <b>μικροελεγκτής ATmega328P</b>. Ο μικροελεγκτής είναι ένας μικρός υπολογιστής σε ένα ολοκληρωμένο: έχει μέσα του <b>επεξεργαστή, μνήμες και ακροδέκτες εισόδου/εξόδου</b>. Γι’ αυτό λέγεται μικρο<b>ελεγκτής</b> και όχι μικροεπεξεργαστής, που έχει μόνο τον επεξεργαστή.</p>
+<h3>Τα μέρη της πλακέτας</h3>
+<figure><img src="img/u_parts.png" alt="u_parts" style="width:860px" loading="lazy"></figure>
+<h3>Τα βασικά χαρακτηριστικά</h3>
+<table>
+<thead>
+  <tr><th>Χαρακτηριστικό</th><th>Τιμή</th><th>Τι σημαίνει για εμάς</th></tr>
+</thead>
+<tbody>
+  <tr><td>Μικροελεγκτής</td><td>ATmega328P</td><td>εκτελεί το πρόγραμμά μας</td></tr>
+  <tr><td>Τάση λειτουργίας</td><td>5 V</td><td>HIGH = 5 V, LOW = 0 V στους ακροδέκτες</td></tr>
+  <tr><td>Τάση τροφοδοσίας (υποδοχή ή Vin)</td><td>7 – 12 V</td><td>ιδανικά 9 V· από USB παίρνει 5 V</td></tr>
+  <tr><td>Ψηφιακοί ακροδέκτες</td><td>14 (0 – 13)</td><td>είσοδοι ή έξοδοι, 6 από αυτούς με PWM (~)</td></tr>
+  <tr><td>Αναλογικές είσοδοι</td><td>6 (A0 – A5)</td><td>μετρούν τάση 0 – 5 V και δίνουν αριθμό 0 – 1023</td></tr>
+  <tr><td>Ρεύμα ανά ακροδέκτη</td><td>20 mA (μέγιστο 40 mA)</td><td>αρκεί για ένα LED με αντίσταση 220 Ω</td></tr>
+  <tr><td>Ρολόι</td><td>16 MHz</td><td>16 εκατομμύρια παλμοί το δευτερόλεπτο</td></tr>
+</tbody>
+</table>
+<div class="box warn"><div class="bt">⚠️ Προσοχή στο ρεύμα</div><p>Τα <b>40 mA</b> είναι το <b>απόλυτο όριο</b>, όχι η κανονική τιμή. Πάνω από αυτό ο ακροδέκτης καταστρέφεται. Γι’ αυτό βάζουμε <b>πάντα αντίσταση</b> με κάθε LED, και κινητήρες ή ρελέ δεν τους συνδέουμε απευθείας.</p></div>
+<h2>Μέρος 2 – Οι ακροδέκτες, οι μνήμες και η τροφοδοσία</h2>
+<h3>Οι ακροδέκτες (pins)</h3>
+<figure><img src="img/u_pins.png" alt="u_pins" style="width:832px" loading="lazy"></figure>
+<table>
+<thead>
+  <tr><th>Ακροδέκτες</th><th>Χρήση</th></tr>
+</thead>
+<tbody>
+  <tr><td>Ψηφιακοί 0 – 13</td><td>είσοδοι (π.χ. μπουτόν) ή έξοδοι (π.χ. LED): μόνο HIGH ή LOW</td></tr>
+  <tr><td>Αναλογικοί A0 – A5</td><td>είσοδοι που μετρούν τάση (π.χ. ποτενσιόμετρο, φωτοαντίσταση)</td></tr>
+  <tr><td>Τροφοδοσίας</td><td><b>5V</b>, <b>3.3V</b>, <b>GND</b> (γείωση), <b>Vin</b> (εξωτερική τροφοδοσία 7 – 12 V)</td></tr>
+</tbody>
+</table>
+<h3>Ακροδέκτες με ειδική λειτουργία</h3>
+<p>Μερικοί ακροδέκτες κάνουν και κάτι επιπλέον. Θα τους χρησιμοποιήσουμε σε επόμενες ασκήσεις:</p>
+<figure><img src="img/u_special.png" alt="u_special" style="width:832px" loading="lazy"></figure>
+<table>
+<thead>
+  <tr><th>Ακροδέκτες</th><th>Ειδική λειτουργία</th></tr>
+</thead>
+<tbody>
+  <tr><td>13</td><td>έχει πάνω στην πλακέτα το LED <b>L</b></td></tr>
+  <tr><td>0 (RX) και 1 (TX)</td><td>σειριακή επικοινωνία με τον υπολογιστή· τους αφήνουμε ελεύθερους</td></tr>
+  <tr><td>3, 5, 6, 9, 10, 11 (~)</td><td><b>PWM</b>: ρύθμιση φωτεινότητας LED ή ταχύτητας κινητήρα</td></tr>
+  <tr><td>A4 (SDA), A5 (SCL)</td><td><b>I²C</b>: σύνδεση οθόνης LCD και αισθητήρων με 2 καλώδια</td></tr>
+  <tr><td>10, 11, 12, 13</td><td><b>SPI</b>: σύνδεση με άλλες ψηφιακές συσκευές</td></tr>
+</tbody>
+</table>
+<h3>Οι μνήμες</h3>
+<table>
+<thead>
+  <tr><th>Μνήμη</th><th>Μέγεθος</th><th>Τι αποθηκεύει</th><th>Χωρίς ρεύμα;</th></tr>
+</thead>
+<tbody>
+  <tr><td>Flash</td><td>32 KB</td><td>το πρόγραμμά μας (sketch)</td><td>μένει</td></tr>
+  <tr><td>SRAM</td><td>2 KB</td><td>τις μεταβλητές όσο τρέχει το πρόγραμμα</td><td>χάνεται</td></tr>
+  <tr><td>EEPROM</td><td>1 KB</td><td>ρυθμίσεις που θέλουμε να κρατηθούν</td><td>μένει</td></tr>
+</tbody>
+</table>
+<div class="box info"><div class="bt">💡 Γιατί είναι σημαντικό</div><p>Επειδή το πρόγραμμα είναι στη μνήμη <b>Flash</b>, μόλις το ανεβάσουμε, το Arduino το εκτελεί <b>κάθε φορά που παίρνει ρεύμα</b>, ακόμη και χωρίς υπολογιστή.</p></div>
+<h3>Η τροφοδοσία</h3>
+<table>
+<thead>
+  <tr><th>Τρόπος</th><th>Πώς</th></tr>
+</thead>
+<tbody>
+  <tr><td>Θύρα USB</td><td>από τον υπολογιστή, 5 V· έτσι δουλεύουμε στο εργαστήριο</td></tr>
+  <tr><td>Υποδοχή (jack 2,1 mm)</td><td>τροφοδοτικό 7 – 12 V, με τον θετικό πόλο στο κέντρο</td></tr>
+  <tr><td>Ακροδέκτης Vin</td><td>μπαταρία 9 V: + στο Vin, − στο GND</td></tr>
+</tbody>
+</table>
+<p>Το Arduino διαλέγει <b>μόνο του</b> την πηγή: αν υπάρχει εξωτερική τροφοδοσία (υποδοχή ή Vin), παίρνει από εκεί, αλλιώς από το USB. Η εξωτερική τάση πρέπει να είναι <b>7 – 12 V</b>. Με λιγότερα από 7 V, η τάση στον ακροδέκτη 5V βγαίνει <b>χαμηλότερη από 5 V</b> και η πλακέτα μπορεί να δουλεύει ασταθώς. Με περισσότερα από 12 V, ο <b>σταθεροποιητής τάσης</b> της πλακέτας ζεσταίνεται υπερβολικά και μπορεί να καταστραφεί.</p>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Βρίσκω τα μέρη στην πλακέτα</h3>
+<p>Με την πλακέτα στο χέρι και τη βοήθεια των εικόνων, βρείτε και δείξτε ο ένας στον άλλον:</p>
+<table>
+<thead>
+  <tr><th>✓</th><th>Μέρος</th></tr>
+</thead>
+<tbody>
+  <tr><td></td><td>τον μικροελεγκτή ATmega328P</td></tr>
+  <tr><td></td><td>τη θύρα USB και την υποδοχή τροφοδοσίας (jack)</td></tr>
+  <tr><td></td><td>το κουμπί RESET</td></tr>
+  <tr><td></td><td>τα LED <b>ON</b>, <b>L</b>, <b>TX</b> και <b>RX</b></td></tr>
+  <tr><td></td><td>τους ψηφιακούς ακροδέκτες 0 – 13 και τους αναλογικούς A0 – A5</td></tr>
+  <tr><td></td><td>τους ακροδέκτες 5V, 3.3V, GND και Vin</td></tr>
+</tbody>
+</table>
+<h3>Εφαρμογή 2 – Δίνω ρεύμα στην πλακέτα</h3>
+<ol>
+  <li>Συνδέστε το Arduino στον υπολογιστή με το καλώδιο USB.</li>
+  <li>Ανάβει σταθερά το LED <b>ON</b>. Αν η πλακέτα είναι καινούρια, το LED <b>L</b> αναβοσβήνει: τρέχει το πρόγραμμα Blink που έχει από το εργοστάσιο.</li>
+  <li>Πατήστε το κουμπί <b>RESET</b>. Τι παρατηρείτε στο LED L; Το πρόγραμμα ξεκινά από την αρχή.</li>
+</ol>
+<h3>Εφαρμογή 3 – Μετρώ τις τάσεις με πολύμετρο</h3>
+<ol>
+  <li>Βάλτε δύο καλώδια (jumpers): ένα στον ακροδέκτη <b>GND</b> και ένα στον <b>5V</b> της πλακέτας.</li>
+  <li>Γυρίστε το πολύμετρο στη συνεχή τάση <b>V⎓ (DC)</b>, κλίμακα 20 V.</li>
+  <li>Μαύρος ακροδέκτης του πολυμέτρου στο <b>GND</b>, κόκκινος στο <b>5V</b>. Σημειώστε την ένδειξη: πρέπει να είναι περίπου 5 V.</li>
+  <li>Μετακινήστε το κόκκινο καλώδιο στο <b>3.3V</b> και γράψτε την ένδειξη.</li>
+</ol>
+<div class="box warn"><div class="bt">⚠️ Προσοχή</div><p>Μην ενώνετε ποτέ τα <b>5V</b> ή τα <b>3.3V</b> απευθείας με το <b>GND</b>: είναι βραχυκύκλωμα και μπορεί να καταστρέψει την πλακέτα ή τη θύρα USB του υπολογιστή.</p></div>
+<div class="box tc"><div class="bt">💻 Tinkercad</div><p>Στην <b>Άσκηση 5</b> θα γνωρίσουμε το Tinkercad, όπου υπάρχει το ίδιο Arduino Uno για προσομοίωση στον υπολογιστή.</p></div>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>Μικροελεγκτής</td><td>επεξεργαστής + μνήμες + είσοδοι/έξοδοι σε ένα ολοκληρωμένο (ATmega328P)</td></tr>
+  <tr><td>Ψηφιακοί ακροδέκτες</td><td>0 – 13: HIGH (5 V) ή LOW (0 V)</td></tr>
+  <tr><td>Αναλογικές είσοδοι</td><td>A0 – A5: μετρούν τάση 0 – 5 V</td></tr>
+  <tr><td>PWM (~)</td><td>3, 5, 6, 9, 10, 11</td></tr>
+  <tr><td>Flash</td><td>εκεί μένει το πρόγραμμα, και χωρίς ρεύμα</td></tr>
+  <tr><td>Τροφοδοσία</td><td>USB 5 V ή 7 – 12 V από υποδοχή / Vin</td></tr>
+  <tr><td>Ρεύμα ακροδέκτη</td><td>20 mA κανονικά, 40 mA το απόλυτο όριο</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 2 – Εξοικείωση με το Arduino IDE – Το πρώτο πρόγραμμα</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:900px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 2</h1><p>Εξοικείωση με το Arduino IDE – Το πρώτο πρόγραμμα</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Συσκευή</td><td>συνδέεις το Arduino στον υπολογιστή και βρίσκεις τη θύρα του</td></tr>
+  <tr><td>Λογισμικό</td><td>χρησιμοποιείς το Arduino IDE: μενού, κουμπιά, επιλογή πλακέτας και θύρας</td></tr>
+  <tr><td>Εφαρμογή</td><td>ανεβάζεις το πρώτο πρόγραμμα (Blink), το αλλάζεις και διορθώνεις ένα λάθος</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με εγκατεστημένο το Arduino IDE (έκδοση 2.x)</li>
+  <li>Arduino Uno και καλώδιο USB (τύπου A – B)</li>
+</ul>
+<h2>Μέρος 1 – Η συσκευή: σύνδεση του Arduino στον υπολογιστή</h2>
+<p>Το Arduino συνδέεται στον υπολογιστή με <b>καλώδιο USB</b>. Το καλώδιο κάνει δύο δουλειές: <b>τροφοδοτεί</b> την πλακέτα και <b>μεταφέρει το πρόγραμμα</b> από τον υπολογιστή στο Arduino.</p>
+<figure><img src="img/ide_board.png" alt="ide_board" style="width:608px" loading="lazy"></figure>
+<p>Όταν συνδέσουμε την πλακέτα, ανάβει το LED <b>ON</b> και τα Windows της δίνουν μια <b>θύρα COM</b> (π.χ. COM4). Τον αριθμό τον βλέπουμε στη <b>Διαχείριση Συσκευών → Θύρες (COM &amp; LPT)</b>. Σε κάθε υπολογιστή μπορεί να είναι διαφορετικός.</p>
+<figure><img src="img/ide_devmgr.png" alt="ide_devmgr" style="width:480px" loading="lazy"></figure>
+<h2>Μέρος 2 – Το λογισμικό: Arduino IDE</h2>
+<p>Το <b>Arduino IDE</b> είναι το πρόγραμμα με το οποίο γράφουμε τον κώδικα και τον στέλνουμε στο Arduino. Ένα πρόγραμμα του Arduino λέγεται <b>sketch</b> και αποθηκεύεται σε αρχείο με κατάληξη <b>.ino</b>.</p>
+<div class="box warn"><div class="bt">⚠️ Προσοχή: τα μενού είναι στα αγγλικά</div><p>Το Arduino IDE δεν έχει ελληνικά μενού. Στον πίνακα θα βρεις τι σημαίνει το καθένα.</p></div>
+<h3>Το παράθυρο του IDE</h3>
+<figure><img src="img/ide_window.png" alt="ide_window" style="width:832px" loading="lazy"></figure>
+<h3>Τα κουμπιά που χρησιμοποιούμε συνέχεια</h3>
+<table>
+<thead>
+  <tr><th>Κουμπί</th><th>Όνομα</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>✓</td><td>Verify</td><td>Ελέγχει τον κώδικα για λάθη (δεν τον στέλνει στο Arduino)</td></tr>
+  <tr><td>→</td><td>Upload</td><td>Ελέγχει τον κώδικα και τον <b>ανεβάζει</b> στο Arduino</td></tr>
+  <tr><td>λίστα επάνω</td><td>Select Board</td><td>Γρήγορη επιλογή πλακέτας και θύρας</td></tr>
+  <tr><td>μεγεθυντικός φακός (δεξιά)</td><td>Serial Monitor</td><td>Σειριακή Οθόνη – θα τη χρησιμοποιήσουμε σε επόμενο μάθημα</td></tr>
+</tbody>
+</table>
+<h3>Τα μενού και τι σημαίνουν</h3>
+<table>
+<thead>
+  <tr><th>Μενού</th><th>Ελληνικά</th><th>Τι θα χρειαστούμε από εκεί</th></tr>
+</thead>
+<tbody>
+  <tr><td>File</td><td>Αρχείο</td><td><b>New Sketch</b> (νέο) · <b>Open</b> (άνοιγμα) · <b>Save / Save As</b> (αποθήκευση) · <b>Examples</b> (έτοιμα παραδείγματα)</td></tr>
+  <tr><td>Edit</td><td>Επεξεργασία</td><td><b>Copy / Paste</b> (αντιγραφή / επικόλληση) · <b>Undo</b> (αναίρεση)</td></tr>
+  <tr><td>Sketch</td><td>Σχέδιο</td><td><b>Verify/Compile</b> (έλεγχος) · <b>Upload</b> (ανέβασμα)</td></tr>
+  <tr><td>Tools</td><td>Εργαλεία</td><td><b>Board</b> (πλακέτα) · <b>Port</b> (θύρα) · <b>Serial Monitor</b> (σειριακή οθόνη)</td></tr>
+  <tr><td>Help</td><td>Βοήθεια</td><td>Οδηγίες και πληροφορίες</td></tr>
+</tbody>
+</table>
+<h3>Επιλογή πλακέτας και θύρας</h3>
+<p>Πριν ανεβάσουμε πρόγραμμα, λέμε στο IDE <b>ποια πλακέτα</b> έχουμε και <b>σε ποια θύρα</b> είναι συνδεδεμένη:</p>
+<ul>
+  <li><b>Tools → Board → Arduino AVR Boards → Arduino Uno</b></li>
+</ul>
+<figure><img src="img/ide_board_menu.png" alt="ide_board_menu" style="width:752px" loading="lazy"></figure>
+<ul>
+  <li><b>Tools → Port →</b> η θύρα COM του Arduino (π.χ. COM4)</li>
+</ul>
+<figure><img src="img/ide_port_menu.png" alt="ide_port_menu" style="width:752px" loading="lazy"></figure>
+<h3>Τα μηνύματα κάτω από τον κώδικα</h3>
+<p>Στο κάτω μέρος του παραθύρου (<b>Output</b>) εμφανίζονται μηνύματα. Τα πιο σημαντικά:</p>
+<table>
+<thead>
+  <tr><th>Μήνυμα</th><th>Τι σημαίνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>Done compiling</td><td>Ο έλεγχος τελείωσε χωρίς λάθη</td></tr>
+  <tr><td>Done uploading</td><td>Το πρόγραμμα ανέβηκε στο Arduino</td></tr>
+  <tr><td>Μήνυμα με κόκκινα γράμματα (error)</td><td>Υπάρχει λάθος. Το μήνυμα δείχνει σε ποια γραμμή</td></tr>
+</tbody>
+</table>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Σύνδεση και ρυθμίσεις</h3>
+<ol>
+  <li>Συνδέστε το Arduino στον υπολογιστή με το καλώδιο USB. Ελέγξτε ότι ανάβει το LED <b>ON</b> της πλακέτας.</li>
+  <li>Ανοίξτε τη Διαχείριση Συσκευών και βρείτε σε ποια θύρα COM είναι το Arduino (π.χ. COM4). Θα τη χρειαστείτε στο βήμα 5.</li>
+  <li>Ανοίξτε το Arduino IDE (διπλό κλικ στο εικονίδιο της επιφάνειας εργασίας).</li>
+  <li>Επιλέξτε πλακέτα: <b>Tools → Board → Arduino AVR Boards → Arduino Uno</b>.</li>
+  <li>Επιλέξτε θύρα: <b>Tools → Port →</b> τη θύρα που βρήκατε.</li>
+</ol>
+<h3>Εφαρμογή 2 – Blink: το πρώτο πρόγραμμα</h3>
+<p>Θα ανεβάσουμε ένα <b>έτοιμο παράδειγμα</b> που αναβοσβήνει το LED που υπάρχει πάνω στην πλακέτα (δίπλα στο pin 13, με το γράμμα <b>L</b>).</p>
+<ol>
+  <li>Ανοίξτε το παράδειγμα: <b>File → Examples → 01.Basics → Blink</b>. Ανοίγει νέο παράθυρο με τον κώδικα.</li>
+  <li>Πατήστε <b>Verify</b> (✓). Περιμένετε το μήνυμα <b>Done compiling</b>.</li>
+  <li>Πατήστε <b>Upload</b> (→). Τα LED <b>TX</b> και <b>RX</b> της πλακέτας αναβοσβήνουν γρήγορα. Περιμένετε το μήνυμα <b>Done uploading</b>.</li>
+  <li>Το LED <b>L</b> της πλακέτας αναβοσβήνει: 1 δευτερόλεπτο αναμμένο, 1 δευτερόλεπτο σβηστό.</li>
+</ol>
+<p>Ο κώδικας του Blink (χωρίς τα σχόλια στα αγγλικά). Στο επόμενο μάθημα θα μάθουμε τι κάνει κάθε εντολή:</p>
+<div class="codebox"><div class="cap">💾 Blink</div><button type="button">Αντιγραφή</button><pre>void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);       // το LED της πλακέτας είναι έξοδος
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);    // άναψε το LED
+  delay(1000);                        // περίμενε 1000 ms = 1 s
+  digitalWrite(LED_BUILTIN, LOW);     // σβήσε το LED
+  delay(1000);                        // περίμενε 1 s
+}</pre></div>
+<div class="box ok"><div class="bt">✔️ Το πρόγραμμα μένει στο Arduino</div><p>Αποσυνδέστε το καλώδιο USB και συνδέστε το ξανά: το LED συνεχίζει να αναβοσβήνει. Το πρόγραμμα έχει αποθηκευτεί στη μνήμη Flash του Arduino και τρέχει κάθε φορά που η πλακέτα παίρνει ρεύμα.</p></div>
+<h3>Εφαρμογή 3 – Αλλάζω το πρόγραμμα</h3>
+<ol>
+  <li>Αλλάξτε <b>και τα δύο</b> <code>delay(1000)</code> σε <code>delay(200)</code>. Πατήστε <b>Upload</b>. Τι αλλάζει στο LED;</li>
+  <li>Δοκιμάστε <code>delay(2000)</code> στο πρώτο και <code>delay(200)</code> στο δεύτερο. Τι παρατηρείτε;</li>
+  <li>Αποθηκεύστε το πρόγραμμα με δικό σας όνομα: <b>File → Save As</b>, π.χ. <b>Blink_omada3</b>. Τα ονόματα γράφονται με λατινικούς χαρακτήρες και χωρίς κενά.</li>
+</ol>
+<h3>Εφαρμογή 4 – Βρίσκω και διορθώνω ένα λάθος</h3>
+<ol>
+  <li>Σβήστε το ερωτηματικό <code>;</code> στο τέλος της γραμμής <code>delay(200);</code>.</li>
+  <li>Πατήστε <b>Verify</b>. Εμφανίζεται μήνυμα λάθους (error) με κόκκινα γράμματα. Δείτε σε ποια γραμμή δείχνει το λάθος: συνήθως είναι η αμέσως επόμενη από εκείνη όπου λείπει το ερωτηματικό.</li>
+  <li>Βάλτε ξανά το <code>;</code> και πατήστε <b>Verify</b>. Το μήνυμα πρέπει να είναι <b>Done compiling</b>.</li>
+</ol>
+<div class="box tc"><div class="bt">💻 Tinkercad</div><p>Στην <b>Άσκηση 5</b> θα γνωρίσουμε το <b>Tinkercad</b>, ένα δωρεάν πρόγραμμα στο διαδίκτυο όπου φτιάχνουμε και δοκιμάζουμε κυκλώματα Arduino χωρίς πραγματικό υλικό.</p></div>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>sketch</td><td>ένα πρόγραμμα του Arduino (αρχείο .ino)</td></tr>
+  <tr><td>Tools → Board / Port</td><td>επιλέγω πλακέτα Arduino Uno και θύρα COM</td></tr>
+  <tr><td>Verify ✓</td><td>ελέγχει για λάθη</td></tr>
+  <tr><td>Upload →</td><td>ανεβάζει το πρόγραμμα στο Arduino</td></tr>
+  <tr><td>File → Examples</td><td>έτοιμα παραδείγματα, π.χ. Blink</td></tr>
+  <tr><td>File → Save As</td><td>αποθήκευση με δικό μας όνομα</td></tr>
+  <tr><td>error</td><td>μήνυμα λάθους· δείχνει τη γραμμή με το λάθος</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+</script>
+</body>
+</html>

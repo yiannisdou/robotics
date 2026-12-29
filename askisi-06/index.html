@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 6 – Φανάρι οχημάτων και πεζών</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:900px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 6</h1><p>Φανάρι οχημάτων και πεζών</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Εξάρτημα</td><td>συνδέεις 5 LED με κοινή γείωση και ένα μπουτόν πεζών</td></tr>
+  <tr><td>Εντολές</td><td>περιμένεις ένα γεγονός με την εντολή while</td></tr>
+  <tr><td>Μέθοδος</td><td>οργανώνεις ένα μεγάλο πρόγραμμα με τον πίνακα χρονισμού</td></tr>
+  <tr><td>Εφαρμογή</td><td>φανάρι οχημάτων → φανάρι οχημάτων και πεζών → φανάρι με κουμπί πεζών</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE, Arduino Uno και καλώδιο USB</li>
+  <li>Breadboard και καλώδια σύνδεσης</li>
+  <li>5 LED (2 κόκκινα, 2 πράσινα, 1 πορτοκαλί) και 5 αντιστάσεις 220 Ω</li>
+  <li>1 μπουτόν και 1 αντίσταση 10 kΩ</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις Ασκήσεις 3 και 4</div><p><code>pinMode()</code>   <code>digitalWrite()</code>   <code>delay()</code>   μεταβλητές <code>int</code>   <code>digitalRead()</code>   <code>==</code>   διάγραμμα ροής (οβάλ, ορθογώνιο, ρόμβος, βέλος)</p></div>
+<h2>Μέρος 1 – Τα εξαρτήματα: 5 LED και μπουτόν</h2>
+<p>Χρησιμοποιούμε τα ίδια LED της Άσκησης 3, τώρα πέντε μαζί: τρία για το φανάρι των <b>οχημάτων</b> και δύο για το φανάρι των <b>πεζών</b>. Κάθε LED έχει <b>τη δική του αντίσταση 220 Ω</b> και το δικό του pin.</p>
+<table>
+<thead>
+  <tr><th>Φανάρι</th><th>Χρώμα</th><th>Pin</th><th>Μεταβλητή</th></tr>
+</thead>
+<tbody>
+  <tr><td>Οχημάτων</td><td>κόκκινο</td><td>13</td><td>carRed</td></tr>
+  <tr><td>Οχημάτων</td><td>πορτοκαλί</td><td>12</td><td>carOrange</td></tr>
+  <tr><td>Οχημάτων</td><td>πράσινο</td><td>11</td><td>carGreen</td></tr>
+  <tr><td>Πεζών</td><td>κόκκινο</td><td>10</td><td>pedRed</td></tr>
+  <tr><td>Πεζών</td><td>πράσινο</td><td>9</td><td>pedGreen</td></tr>
+  <tr><td>Πεζών</td><td>μπουτόν</td><td>2</td><td>button</td></tr>
+</tbody>
+</table>
+<div class="box info"><div class="bt">💡 Κοινή γείωση στο breadboard</div><p>Συνδέστε <b>μία</b> φορά το GND του Arduino στη γραμμή <b>−</b> του breadboard. Η κάθοδος (κοντό ποδαράκι) κάθε LED πηγαίνει σε αυτή τη γραμμή. Έτσι δεν χρειάζονται 5 καλώδια μέχρι το Arduino.</p></div>
+<p>Το <b>μπουτόν πεζών</b> συνδέεται όπως στην Άσκηση 4: στο <b>pin 2</b>, με αντίσταση <b>pull-down 10 kΩ</b> προς τη GND. Πατημένο = HIGH, αφημένο = LOW.</p>
+<h2>Μέρος 2 – Η νέα εντολή και η μέθοδος</h2>
+<h3>Η μέθοδος: ο πίνακας χρονισμού</h3>
+<p>Όταν ένα πρόγραμμα έχει πολλά βήματα, πρώτα τα <b>οργανώνουμε</b> σε έναν πίνακα. Για κάθε <b>φάση</b> γράφουμε ποια LED είναι αναμμένα (HIGH) ή σβηστά (LOW) και για πόσο χρόνο. Παράδειγμα με τα δύο LED της Άσκησης 3:</p>
+<table>
+<thead>
+  <tr><th>Φάση</th><th>LED 13</th><th>LED 12</th><th>Χρόνος</th></tr>
+</thead>
+<tbody>
+  <tr><td>1</td><td>HIGH</td><td>LOW</td><td>1 s</td></tr>
+  <tr><td>2</td><td>LOW</td><td>HIGH</td><td>1 s</td></tr>
+</tbody>
+</table>
+<div class="box ok"><div class="bt">✔️ Από τον πίνακα στον κώδικα</div><p>Κάθε <b>γραμμή</b> του πίνακα γίνεται <b>μία ομάδα εντολών</b>: ένα <code>digitalWrite</code> για κάθε LED και ένα <code>delay</code> για τον χρόνο.</p></div>
+<h3>Η νέα εντολή: while (περίμενε όσο…)</h3>
+<p>Η εντολή <b>while</b> επαναλαμβάνει ό,τι υπάρχει μέσα στις αγκύλες <b>όσο</b> ισχύει η συνθήκη. Αν οι αγκύλες είναι άδειες, το πρόγραμμα απλώς <b>περιμένει</b> σε εκείνο το σημείο.</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>while (digitalRead(button) == LOW) {
+  // όσο το μπουτόν ΔΕΝ είναι πατημένο, μένε εδώ
+}
+// μόλις πατηθεί το μπουτόν, το πρόγραμμα συνεχίζει από εδώ</pre></div>
+<table>
+<thead>
+  <tr><th>Εντολή</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>if (…) { … }</code></td><td>ελέγχει <b>μία φορά</b> και αποφασίζει (Άσκηση 4)</td></tr>
+  <tr><td><code>while (…) { … }</code></td><td>ελέγχει <b>ξανά και ξανά</b> και μένει εκεί <b>όσο</b> ισχύει η συνθήκη</td></tr>
+</tbody>
+</table>
+<p>Στο διάγραμμα ροής, η while σχεδιάζεται με <b>ρόμβο</b> του οποίου το βέλος «όχι» γυρίζει <b>πίσω στον ίδιο τον ρόμβο</b>: «ρώτα ξανά».</p>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Φανάρι οχημάτων</h3>
+<ol>
+  <li>Συνδέστε τα 3 LED των οχημάτων με τις αντιστάσεις τους στα pin 13, 12, 11, όπως στο σχήμα.</li>
+</ol>
+<figure><img src="img/sch_3led_car.png" alt="Σχηματικό" style="width:608px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_3led_car.png" alt="Στο breadboard" style="width:576px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<ol start="2">
+  <li>Γράψτε και ανεβάστε το πρόγραμμα: πράσινο <b>8 s</b>, πορτοκαλί <b>2 s</b>, κόκκινο <b>5 s</b>.</li>
+</ol>
+<table>
+<thead>
+  <tr><th>Φάση</th><th>Κόκκινο (13)</th><th>Πορτοκαλί (12)</th><th>Πράσινο (11)</th><th>Χρόνος</th></tr>
+</thead>
+<tbody>
+  <tr><td>1</td><td>LOW</td><td>LOW</td><td>HIGH</td><td>8 s</td></tr>
+  <tr><td>2</td><td>LOW</td><td>HIGH</td><td>LOW</td><td>2 s</td></tr>
+  <tr><td>3</td><td>HIGH</td><td>LOW</td><td>LOW</td><td>5 s</td></tr>
+</tbody>
+</table>
+<div class="codebox"><div class="cap">💾 Fanari_oximaton</div><button type="button">Αντιγραφή</button><pre>int carRed = 13;
+int carOrange = 12;
+int carGreen = 11;
+
+void setup() {
+  pinMode(carRed, OUTPUT);
+  pinMode(carOrange, OUTPUT);
+  pinMode(carGreen, OUTPUT);
+}
+
+void loop() {
+  // Φάση 1: πράσινο – 8 s
+  digitalWrite(carRed, LOW);
+  digitalWrite(carOrange, LOW);
+  digitalWrite(carGreen, HIGH);
+  delay(8000);
+
+  // Φάση 2: πορτοκαλί – 2 s
+  digitalWrite(carRed, LOW);
+  digitalWrite(carOrange, HIGH);
+  digitalWrite(carGreen, LOW);
+  delay(2000);
+
+  // Φάση 3: κόκκινο – 5 s
+  digitalWrite(carRed, HIGH);
+  digitalWrite(carOrange, LOW);
+  digitalWrite(carGreen, LOW);
+  delay(5000);
+}</pre></div>
+<ol start="3">
+  <li>Ελέγξτε με ένα ρολόι (ή το κινητό) ότι οι χρόνοι είναι σωστοί.</li>
+</ol>
+<h3>Εφαρμογή 2 – Φανάρι οχημάτων και πεζών</h3>
+<p>Προσθέστε τα 2 LED των πεζών στα pin 10 και 9. Το φανάρι επαναλαμβάνει συνέχεια 5 φάσεις:</p>
+<figure><img src="img/sch_5led.png" alt="Σχηματικό" style="width:860px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_5led.png" alt="Στο breadboard" style="width:576px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<ol>
+  <li>Ανάβει το <b>πράσινο οχημάτων</b> για <b>8 s</b>. Οι πεζοί έχουν <b>κόκκινο</b>.</li>
+  <li>Ανάβει το <b>πορτοκαλί οχημάτων</b> για <b>2 s</b>. Οι πεζοί έχουν ακόμη κόκκινο.</li>
+  <li>Ανάβει το <b>κόκκινο οχημάτων</b>. Για <b>1 s</b> έχουν κόκκινο και οι πεζοί (για ασφάλεια).</li>
+  <li>Οι πεζοί παίρνουν <b>πράσινο</b> για <b>3 s</b>. Τα οχήματα έχουν κόκκινο.</li>
+  <li>Οι πεζοί παίρνουν ξανά <b>κόκκινο</b> και για <b>1 s</b> έχουν όλοι κόκκινο. Μετά ξεκινά από την αρχή.</li>
+</ol>
+<p>Πρώτα οργανώνουμε τις φάσεις στον <b>πίνακα χρονισμού</b>:</p>
+<table>
+<thead>
+  <tr><th>Φάση</th><th>Κόκκινο οχημ. (13)</th><th>Πορτοκαλί οχημ. (12)</th><th>Πράσινο οχημ. (11)</th><th>Κόκκινο πεζών (10)</th><th>Πράσινο πεζών (9)</th><th>Χρόνος</th></tr>
+</thead>
+<tbody>
+  <tr><td>Α</td><td>LOW</td><td>LOW</td><td>HIGH</td><td>HIGH</td><td>LOW</td><td>8 s</td></tr>
+  <tr><td>Β</td><td>LOW</td><td>HIGH</td><td>LOW</td><td>HIGH</td><td>LOW</td><td>2 s</td></tr>
+  <tr><td>Γ</td><td>HIGH</td><td>LOW</td><td>LOW</td><td>HIGH</td><td>LOW</td><td>1 s</td></tr>
+  <tr><td>Δ</td><td>HIGH</td><td>LOW</td><td>LOW</td><td>LOW</td><td>HIGH</td><td>3 s</td></tr>
+  <tr><td>Ε</td><td>HIGH</td><td>LOW</td><td>LOW</td><td>HIGH</td><td>LOW</td><td>1 s</td></tr>
+</tbody>
+</table>
+<p>Το διάγραμμα ροής είναι το παρακάτω· κάθε κουτί είναι μία γραμμή του πίνακα:</p>
+<figure><img src="img/flow_traffic.png" alt="flow_traffic" style="width:480px" loading="lazy"></figure>
+<p>Γράψτε το πρόγραμμα. Οι μεταβλητές, η setup() και η Φάση Α δίνονται. Γράψτε τις φάσεις Β έως Ε με τον ίδιο τρόπο.</p>
+<div class="codebox"><div class="cap">💾 Fanari_pezon</div><button type="button">Αντιγραφή</button><pre>int carRed = 13;      // κόκκινο οχημάτων
+int carOrange = 12;   // πορτοκαλί οχημάτων
+int carGreen = 11;    // πράσινο οχημάτων
+int pedRed = 10;      // κόκκινο πεζών
+int pedGreen = 9;     // πράσινο πεζών
+
+void setup() {
+  pinMode(carRed, OUTPUT);
+  pinMode(carOrange, OUTPUT);
+  pinMode(carGreen, OUTPUT);
+  pinMode(pedRed, OUTPUT);
+  pinMode(pedGreen, OUTPUT);
+}
+
+void loop() {
+  // Φάση Α: πράσινο οχημάτων, κόκκινο πεζών – 8 s
+  digitalWrite(carRed, LOW);
+  digitalWrite(carOrange, LOW);
+  digitalWrite(carGreen, HIGH);
+  digitalWrite(pedRed, HIGH);
+  digitalWrite(pedGreen, LOW);
+  delay(8000);
+
+  // Φάση Β: πορτοκαλί οχημάτων, κόκκινο πεζών – 2 s
+  // ... γράψτε εδώ
+
+  // Φάση Γ: κόκκινο οχημάτων, κόκκινο πεζών – 1 s
+  // ... γράψτε εδώ
+
+  // Φάση Δ: κόκκινο οχημάτων, πράσινο πεζών – 3 s
+  // ... γράψτε εδώ
+
+  // Φάση Ε: κόκκινο οχημάτων, κόκκινο πεζών – 1 s
+  // ... γράψτε εδώ
+}</pre></div>
+<div class="box tip"><div class="bt">🛠️ Συμβουλή</div><p>Αντιγράψτε τις 7 γραμμές της Φάσης Α (<b>Ctrl+C</b>, <b>Ctrl+V</b>) και αλλάξτε μόνο ό,τι διαφέρει: HIGH ή LOW και τον χρόνο στο delay. Αποθηκεύστε με <b>File → Save As</b> πριν από την Εφαρμογή 3.</p></div>
+<h3>Εφαρμογή 3 – Φανάρι με κουμπί πεζών</h3>
+<p>Στα πραγματικά φανάρια ο πεζός <b>πατάει ένα κουμπί</b> για να πάρει πράσινο. Θέλουμε: τα οχήματα έχουν πράσινο για <b>τουλάχιστον 5 s</b> και μετά <b>περιμένουν</b> μέχρι να πατηθεί το κουμπί. Τότε εκτελούνται οι φάσεις Β έως Ε.</p>
+<ol>
+  <li>Προσθέστε το μπουτόν στο <b>pin 2</b> με την αντίσταση <b>10 kΩ</b> προς τη GND, όπως στην Άσκηση 4.</li>
+</ol>
+<figure><img src="img/pulldown.png" alt="Μπουτόν με pull-down" style="width:272px" loading="lazy"><figcaption>Μπουτόν με pull-down</figcaption></figure>
+<figure><img src="img/bb_5led_btn.png" alt="Ολόκληρο το κύκλωμα στο breadboard" style="width:608px" loading="lazy"><figcaption>Ολόκληρο το κύκλωμα στο breadboard</figcaption></figure>
+<ol start="2">
+  <li>Στο πρόγραμμα της Εφαρμογής 2 κάντε <b>τρεις αλλαγές</b>:</li>
+</ol>
+<table>
+<tbody>
+  <tr><td>1</td><td>Στις μεταβλητές προσθέστε: <code>int button = 2;</code></td></tr>
+  <tr><td>2</td><td>Στη setup() προσθέστε: <code>pinMode(button, INPUT);</code></td></tr>
+  <tr><td>3</td><td>Στη Φάση Α αλλάξτε το <code>delay(8000);</code> σε <code>delay(5000);</code> και ακριβώς από κάτω προσθέστε τη while:</td></tr>
+</tbody>
+</table>
+<div class="codebox"><div class="cap">💾 Fanari_koumpi</div><button type="button">Αντιγραφή</button><pre>  // Φάση Α: πράσινο οχημάτων, κόκκινο πεζών – τουλάχιστον 5 s
+  digitalWrite(carRed, LOW);
+  digitalWrite(carOrange, LOW);
+  digitalWrite(carGreen, HIGH);
+  digitalWrite(pedRed, HIGH);
+  digitalWrite(pedGreen, LOW);
+  delay(5000);
+
+  while (digitalRead(button) == LOW) {
+    // περίμενε τον πεζό
+  }
+
+  // Φάση Β ... (όπως πριν)</pre></div>
+<ol start="3">
+  <li>Ανεβάστε το πρόγραμμα. Μην πατήσετε το κουμπί: το πράσινο οχημάτων μένει αναμμένο. Πατήστε το: αρχίζουν οι φάσεις Β–Ε.</li>
+</ol>
+<p>Το διάγραμμα ροής της Εφαρμογής 3:</p>
+<figure><img src="img/flow_traffic_btn.png" alt="flow_traffic_btn" style="width:480px" loading="lazy"></figure>
+<div class="box warn"><div class="bt">⚠️ Προσοχή</div><p>Το κουμπί ελέγχεται <b>μόνο μετά</b> τα 5 s της Φάσης Α. Αν το πατήσουμε νωρίτερα και το αφήσουμε, το Arduino δεν το «βλέπει». Γι’ αυτό το πατάμε όταν τελειώσουν τα 5 s.</p></div>
+<h3>Tinkercad (αν περισσέψει χρόνος ή για το σπίτι)</h3>
+<p>Φτιάξτε το φανάρι με το κουμπί στο Tinkercad, όπως μάθατε στην Άσκηση 5: εξαρτήματα από τη λίστα <b>Basic</b>, ο κώδικας στο <b>Code → Text</b>, δοκιμή με <b>Start Simulation</b>. Στην προσομοίωση πατήστε το μπουτόν με το ποντίκι.</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>Πίνακας χρονισμού</td><td>μία γραμμή για κάθε φάση: ποια LED είναι HIGH ή LOW και για πόσο</td></tr>
+  <tr><td>Από τον πίνακα στον κώδικα</td><td>μία γραμμή του πίνακα = ένα digitalWrite για κάθε LED + ένα delay</td></tr>
+  <tr><td><code>while (…) { }</code></td><td>μένει εκεί <b>όσο</b> ισχύει η συνθήκη· με άδειες αγκύλες = «περίμενε»</td></tr>
+  <tr><td>Κοινή γείωση</td><td>ένα καλώδιο GND στη γραμμή − και όλες οι κάθοδοι εκεί</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+</script>
+</body>
+</html>

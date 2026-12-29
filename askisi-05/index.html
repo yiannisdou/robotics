@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 5 – Γνωριμία με το Tinkercad</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:900px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 5</h1><p>Γνωριμία με το Tinkercad</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Εργαλείο</td><td>μπαίνεις στην εικονική τάξη του Tinkercad με κωδικό τάξης και nickname</td></tr>
+  <tr><td>Περιβάλλον</td><td>βρίσκεις εξαρτήματα, κάνεις συνδέσεις, αλλάζεις τιμές και γράφεις κώδικα</td></tr>
+  <tr><td>Εφαρμογή</td><td>φτιάχνεις στον υπολογιστή το κύκλωμα του μπουτόν της Άσκησης 4 και το δοκιμάζεις</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με σύνδεση στο διαδίκτυο και φυλλομετρητή (Chrome, Firefox, Opera, Brave κ.ά.)</li>
+  <li>Ο κωδικός τάξης και το nickname που θα σας δώσει ο εκπαιδευτικός</li>
+  <li>Το πρόγραμμα της Εφαρμογής 3 της Άσκησης 4 (μπουτόν με δύο LED)</li>
+</ul>
+<h2>Μέρος 1 – Το εργαλείο: τι είναι το Tinkercad</h2>
+<p>Το <b>Tinkercad</b> είναι ένα δωρεάν εργαλείο που λειτουργεί μέσα από τον φυλλομετρητή, χωρίς εγκατάσταση. Έχει σχεδίαση 3D αντικειμένων και <b>σχεδίαση και προσομοίωση ηλεκτρονικών κυκλωμάτων</b> (Circuits). Εμείς χρησιμοποιούμε το δεύτερο: φτιάχνουμε στην οθόνη ένα κύκλωμα με Arduino, γράφουμε τον κώδικα και βλέπουμε αν δουλεύει, <b>χωρίς πραγματικό υλικό</b>.</p>
+<table>
+<thead>
+  <tr><th>Πότε το χρησιμοποιούμε</th><th>Παράδειγμα</th></tr>
+</thead>
+<tbody>
+  <tr><td>Για δοκιμή πριν από την κατασκευή</td><td>ελέγχουμε το πρόγραμμα πριν το ανεβάσουμε στο πραγματικό Arduino</td></tr>
+  <tr><td>Για εξάσκηση στο σπίτι</td><td>ξαναφτιάχνουμε ένα κύκλωμα του εργαστηρίου</td></tr>
+  <tr><td>Όταν χάσουμε ένα μάθημα</td><td>κάνουμε τις εφαρμογές της άσκησης στον υπολογιστή</td></tr>
+</tbody>
+</table>
+<div class="box warn"><div class="bt">⚠️ Προσοχή: η προσομοίωση δεν είναι το πραγματικό κύκλωμα</div><p>Στο Tinkercad δεν καίγεται τίποτα και δεν υπάρχουν χαλαρά καλώδια. Στο εργαστήριο πρέπει να προσέχουμε τη σωστή φορά του LED, τις αντιστάσεις και τις συνδέσεις στο breadboard.</p></div>
+<h3>Είσοδος στην εικονική τάξη</h3>
+<p>Μπορούμε να μπούμε και με λογαριασμό Google, όμως στο μάθημα χρησιμοποιούμε τον <b>κωδικό τάξης</b> και το <b>nickname</b> που μας δίνει ο εκπαιδευτικός. Έτσι ο εκπαιδευτικός βλέπει τα σχέδια όλων των ομάδων.</p>
+<table>
+<tbody>
+  <tr><td>Κωδικός τάξης</td><td></td></tr>
+  <tr><td>Nickname</td><td></td></tr>
+</tbody>
+</table>
+<ol>
+  <li>Ανοίξτε τον φυλλομετρητή και πληκτρολογήστε τη διεύθυνση <b>www.tinkercad.com</b>. Πατήστε επάνω δεξιά <b>Log In</b>.</li>
+</ol>
+<figure><img src="img/tc1.png" alt="tc1" style="width:144px" loading="lazy"></figure>
+<ol start="2">
+  <li>Στο πλαίσιο που ανοίγει επιλέξτε το πράσινο κουμπί <b>Students with Class Code</b> (μαθητές με κωδικό τάξης).</li>
+</ol>
+<figure><img src="img/tc2.png" alt="tc2" style="width:416px" loading="lazy"></figure>
+<ol start="3">
+  <li>Πληκτρολογήστε τον κωδικό τάξης και πατήστε <b>Go to my class</b>.</li>
+</ol>
+<figure><img src="img/tc3.png" alt="tc3" style="width:480px" loading="lazy"></figure>
+<ol start="4">
+  <li>Πατήστε <b>Join with Nickname</b>, πληκτρολογήστε το nickname σας και πατήστε <b>That's me!</b></li>
+</ol>
+<figure><img src="img/tc4.png" alt="tc4" style="width:320px" loading="lazy"></figure>
+<figure><img src="img/tc5.png" alt="tc5" style="width:384px" loading="lazy"></figure>
+<ol start="5">
+  <li>Εμφανίζεται η αρχική σελίδα του προφίλ σας. Για νέο σχέδιο πατήστε δεξιά <b>+ New</b> και επιλέξτε <b>Circuit</b>.</li>
+</ol>
+<figure><img src="img/tc6.png" alt="tc6" style="width:160px" loading="lazy"></figure>
+<figure><img src="img/tc7.png" alt="tc7" style="width:160px" loading="lazy"></figure>
+<p>Ανοίγει η οθόνη σχεδίασης με ό,τι χρειαζόμαστε: εξαρτήματα, περιοχή σχεδίασης, κώδικα και προσομοίωση.</p>
+<h2>Μέρος 2 – Το περιβάλλον εργασίας</h2>
+<h3>Τα εξαρτήματα</h3>
+<p>Τα εξαρτήματα βρίσκονται στη <b>δεξιά στήλη</b>. Ελέγξτε ότι είναι επιλεγμένη η λίστα <b>Components → Basic</b> (βασικά εξαρτήματα).</p>
+<figure><img src="img/tc8.png" alt="tc8" style="width:416px" loading="lazy"></figure>
+<p>Για να βάλετε ένα εξάρτημα: <b>κλικ</b> πάνω του στη λίστα, μετακινήστε το ποντίκι στην περιοχή σχεδίασης και <b>κλικ</b> ξανά για να το αφήσετε. Τα ονόματα είναι στα αγγλικά:</p>
+<table>
+<thead>
+  <tr><th>Στη λίστα Basic</th><th>Στα ελληνικά</th><th>Τι αλλάζουμε</th></tr>
+</thead>
+<tbody>
+  <tr><td>Arduino Uno R3</td><td>Arduino Uno</td><td>—</td></tr>
+  <tr><td>Breadboard Small</td><td>μικρό breadboard (ράστερ)</td><td>—</td></tr>
+  <tr><td>LED</td><td>LED</td><td>Color: Red / Green</td></tr>
+  <tr><td>Resistor</td><td>αντίσταση</td><td>Resistance: 220 Ω ή 10 kΩ</td></tr>
+  <tr><td>Pushbutton</td><td>μπουτόν</td><td>—</td></tr>
+</tbody>
+</table>
+<h3>Η μπάρα εργαλείων (επάνω αριστερά)</h3>
+<figure><img src="img/tc9.png" alt="tc9" style="width:860px" loading="lazy"></figure>
+<table>
+<thead>
+  <tr><th>Κουμπί</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>Copy / Paste</td><td>αντιγραφή / επικόλληση εξαρτήματος</td></tr>
+  <tr><td>Delete (κάδος)</td><td>διαγραφή του επιλεγμένου εξαρτήματος ή καλωδίου</td></tr>
+  <tr><td>Undo / Redo (βέλη)</td><td>αναίρεση / επανάληψη της τελευταίας ενέργειας</td></tr>
+  <tr><td>Notes (σημειώσεις)</td><td>προσθήκη σημείωσης / εμφάνιση ή απόκρυψη σημειώσεων</td></tr>
+  <tr><td>Χρώμα καλωδίου</td><td>αλλάζει το χρώμα του επιλεγμένου καλωδίου</td></tr>
+  <tr><td>Τύπος καλωδίου</td><td>αλλάζει τη μορφή του καλωδίου</td></tr>
+  <tr><td>Rotate / Flip</td><td>περιστροφή / κατοπτρισμός εξαρτήματος</td></tr>
+</tbody>
+</table>
+<h3>Συνδέσεις με καλώδιο</h3>
+<p><b>Κλικ</b> σε μια ακίδα του Arduino ή σε μια τρύπα του breadboard, μετά <b>κλικ</b> στο σημείο που θέλετε να φτάσει το καλώδιο. Με κλικ στη μέση της διαδρομής το καλώδιο κάνει γωνία.</p>
+<div class="box tip"><div class="bt">🛠️ Συμβουλή: χρώματα καλωδίων</div><p>Όπως στο εργαστήριο: <b>κόκκινο</b> για τα 5 V, <b>μαύρο</b> για τη GND και άλλα χρώματα για τα σήματα. Έτσι το κύκλωμα διαβάζεται εύκολα.</p></div>
+<h3>Αλλαγή τιμής ενός εξαρτήματος</h3>
+<p>Κάντε <b>κλικ</b> πάνω στο εξάρτημα. Ανοίγει ένα μικρό παράθυρο με τις ιδιότητές του. Η αντίσταση, για παράδειγμα, μπαίνει με τιμή 1 kΩ και την αλλάζουμε σε 220 Ω (μονάδα <b>Ω</b>) ή 10 kΩ (μονάδα <b>kΩ</b>).</p>
+<figure><img src="img/tc10.png" alt="tc10" style="width:448px" loading="lazy"></figure>
+<h3>Κώδικας και προσομοίωση (επάνω δεξιά)</h3>
+<figure><img src="img/tc12.png" alt="tc12" style="width:528px" loading="lazy"></figure>
+<table>
+<thead>
+  <tr><th>Κουμπί</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>Code</td><td>ανοίγει τον κώδικα του Arduino</td></tr>
+  <tr><td>Start Simulation</td><td>ξεκινά την προσομοίωση (γίνεται <b>Stop Simulation</b> για να σταματήσει)</td></tr>
+  <tr><td>Send To</td><td>εξαγωγή ή κοινοποίηση του σχεδίου</td></tr>
+</tbody>
+</table>
+<p>Ο κώδικας γράφεται με 3 τρόπους: <b>Blocks</b> (τουβλάκια), <b>Blocks + Text</b> και <b>Text</b>. Εμείς επιλέγουμε <b>Text</b>, για να γράφουμε τις ίδιες εντολές με το Arduino IDE.</p>
+<figure><img src="img/tc11.png" alt="tc11" style="width:608px" loading="lazy"></figure>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Η πρώτη προσομοίωση</h3>
+<ol>
+  <li>Δημιουργήστε νέο σχέδιο (<b>+ New → Circuit</b>) και βάλτε ένα <b>Arduino Uno R3</b>.</li>
+  <li>Πατήστε <b>Code</b>. Αν εμφανιστούν τουβλάκια, επιλέξτε <b>Text</b> και πατήστε <b>Continue</b>. Ο κώδικας που εμφανίζεται είναι το <b>Blink</b>.</li>
+  <li>Πατήστε <b>Start Simulation</b>: το LED <b>L</b> της πλακέτας αναβοσβήνει. Πατήστε <b>Stop Simulation</b>.</li>
+</ol>
+<h3>Εφαρμογή 2 – Το κύκλωμα του μπουτόν</h3>
+<p>Θα φτιάξουμε το κύκλωμα της <b>Εφαρμογής 3 της Άσκησης 4</b>: όταν το μπουτόν είναι πατημένο ανάβει το πράσινο LED, αλλιώς το κόκκινο. Στόχος είναι το κύκλωμα να μοιάζει με την εικόνα.</p>
+<figure><img src="img/sch_btn_2led.png" alt="Σχηματικό" style="width:752px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_btn_2led.png" alt="Ο στόχος" style="width:576px" loading="lazy"><figcaption>Ο στόχος</figcaption></figure>
+<ol>
+  <li>Βάλτε ένα <b>Breadboard Small</b> πάνω από το Arduino.</li>
+  <li>Βάλτε <b>2 LED</b> στο breadboard. Κάντε κλικ στο δεύτερο και αλλάξτε το <b>Color</b> σε <b>Green</b>. Το λυγισμένο ποδαράκι είναι η <b>άνοδος (+)</b>.</li>
+  <li>Βάλτε <b>2 αντιστάσεις</b> από την κάθοδο κάθε LED προς τη γραμμή <b>−</b> και αλλάξτε την τιμή τους σε <b>220 Ω</b>.</li>
+  <li>Βάλτε ένα <b>Pushbutton</b> πάνω από το κανάλι στη μέση του breadboard και μια αντίσταση <b>10 kΩ</b> από το ένα ποδαράκι του προς τη γραμμή <b>−</b>.</li>
+  <li>Κάντε τις συνδέσεις: <b>GND → γραμμή −</b> (μαύρο), <b>5V → γραμμή +</b> (κόκκινο), άλλο ποδαράκι μπουτόν <b>→ γραμμή +</b>, ποδαράκι μπουτόν με την 10 kΩ <b>→ pin 2</b>, κόκκινο LED <b>→ pin 13</b>, πράσινο LED <b>→ pin 12</b>.</li>
+  <li>Πατήστε <b>Code → Text</b>, σβήστε τον κώδικα που υπάρχει και γράψτε (ή επικολλήστε) το πρόγραμμα:</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Mpouton_2LED</div><button type="button">Αντιγραφή</button><pre>int button = 2;
+int rled = 13;        // κόκκινο
+int gled = 12;        // πράσινο
+int buttonState;
+
+void setup() {
+  pinMode(button, INPUT);
+  pinMode(rled, OUTPUT);
+  pinMode(gled, OUTPUT);
+}
+
+void loop() {
+  buttonState = digitalRead(button);
+
+  if (buttonState == HIGH) {
+    digitalWrite(gled, HIGH);   // πατημένο: πράσινο
+    digitalWrite(rled, LOW);
+  } else {
+    digitalWrite(rled, HIGH);   // αφημένο: κόκκινο
+    digitalWrite(gled, LOW);
+  }
+}</pre></div>
+<ol start="7">
+  <li>Πατήστε <b>Start Simulation</b>. Κάντε κλικ στο μπουτόν και κρατήστε το πατημένο με το ποντίκι: ανάβει το πράσινο. Αφήστε το: ανάβει το κόκκινο.</li>
+</ol>
+<div class="box tip"><div class="bt">🛠️ Αν δεν δουλεύει</div><p>Ελέγξτε τη φορά των LED (λυγισμένο ποδαράκι = +), τις τιμές των αντιστάσεων και αν κάθε καλώδιο καταλήγει στη σωστή τρύπα. Στο Tinkercad, όταν περνάτε το ποντίκι πάνω από μια τρύπα, ανάβουν πράσινες όλες οι τρύπες που είναι ενωμένες μαζί της.</p></div>
+<h3>Εφαρμογή 3 – Όνομα και αποθήκευση</h3>
+<ol>
+  <li>Επάνω αριστερά, κάντε κλικ στο τυχαίο όνομα που έδωσε το Tinkercad στο σχέδιο και γράψτε <b>Askisi4_Mpouton</b>.</li>
+  <li>Το Tinkercad αποθηκεύει μόνο του. Γυρίστε στην αρχική σελίδα του προφίλ σας (λογότυπο Tinkercad επάνω αριστερά) και βρείτε το σχέδιο.</li>
+  <li>Ανοίξτε το ξανά και πατήστε <b>Start Simulation</b> για να δείτε ότι όλα κρατήθηκαν.</li>
+</ol>
+<h3>Για το σπίτι</h3>
+<p>Μπείτε με τον ίδιο κωδικό τάξης και nickname και φτιάξτε τα κυκλώματα των Ασκήσεων 3 και 4. Από εδώ και πέρα, κάθε άσκηση έχει στο τέλος ενότητα <b>Tinkercad</b> για εξάσκηση.</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>Log In → Students with Class Code</td><td>είσοδος με κωδικό τάξης και nickname</td></tr>
+  <tr><td>+ New → Circuit</td><td>νέο σχέδιο κυκλώματος</td></tr>
+  <tr><td>Components → Basic</td><td>η λίστα με τα βασικά εξαρτήματα</td></tr>
+  <tr><td>Κλικ στο εξάρτημα</td><td>αλλάζω τιμή, π.χ. αντίσταση ή χρώμα LED</td></tr>
+  <tr><td>Code → Text</td><td>γράφω τον κώδικα με εντολές, όπως στο Arduino IDE</td></tr>
+  <tr><td>Start Simulation</td><td>ξεκινά η προσομοίωση</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+</script>
+</body>
+</html>

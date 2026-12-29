@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 7 – Τρεχαντήρι με LED (Knight Rider) – η εντολή for</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:900px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 7</h1><p>Τρεχαντήρι με LED (Knight Rider) – η εντολή for</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Εξάρτημα</td><td>συνδέεις μια σειρά από 6 LED σε διαδοχικά pin</td></tr>
+  <tr><td>Εντολές</td><td>επαναλαμβάνεις εντολές με μετρητή: η εντολή for</td></tr>
+  <tr><td>Μέθοδος</td><td>ακολουθείς έναν βρόχο βήμα-βήμα με πίνακα τιμών</td></tr>
+  <tr><td>Εφαρμογή</td><td>φτιάχνεις «κουκίδα» φωτός που τρέχει δεξιά, αριστερά και πέρα-δώθε</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE, Arduino Uno και καλώδιο USB</li>
+  <li>Breadboard και καλώδια σύνδεσης</li>
+  <li>6 LED (ίδιου χρώματος) και 6 αντιστάσεις 220 Ω</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p><code>pinMode()</code>   <code>digitalWrite()</code>   <code>delay()</code>   μεταβλητές <code>int</code>   <code>while</code> (Άσκηση 6)   διάγραμμα ροής με ρόμβο</p></div>
+<h2>Μέρος 1 – Τα εξαρτήματα: μια σειρά από 6 LED</h2>
+<p>Το «τρεχαντήρι» είναι μια σειρά από LED όπου ανάβει <b>ένα τη φορά</b> και μετά το επόμενο. Το μάτι βλέπει μια <b>κουκίδα φωτός που τρέχει</b>, όπως στις διαφημιστικές πινακίδες ή στο αυτοκίνητο της σειράς Knight Rider.</p>
+<p>Συνδέουμε 6 LED, το καθένα με τη δική του αντίσταση 220 Ω, στα <b>διαδοχικά pin 8 έως 13</b>. Επειδή τα pin είναι διαδοχικοί αριθμοί, μπορούμε να τα χειριστούμε με <b>έναν μετρητή</b> που μετράει από το 8 ως το 13.</p>
+<figure><img src="img/sch_6led.png" alt="Σχηματικό" style="width:860px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_6led.png" alt="Στο breadboard" style="width:608px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<h2>Μέρος 2 – Η νέα εντολή και η μέθοδος</h2>
+<h3>Χωρίς for: πολλές ίδιες γραμμές</h3>
+<p>Για να ορίσουμε 6 pin ως εξόδους, χωρίς for, γράφουμε 6 σχεδόν ίδιες γραμμές:</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>pinMode(8, OUTPUT);
+pinMode(9, OUTPUT);
+pinMode(10, OUTPUT);
+pinMode(11, OUTPUT);
+pinMode(12, OUTPUT);
+pinMode(13, OUTPUT);</pre></div>
+<h3>Με for: μία γραμμή που επαναλαμβάνεται</h3>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>for (int led = 8; led &lt;= 13; led++) {
+  pinMode(led, OUTPUT);       // εκτελείται για led = 8, 9, 10, 11, 12, 13
+}</pre></div>
+<p>Η εντολή <b>for</b> επαναλαμβάνει τις εντολές μέσα στις αγκύλες, <b>μετρώντας</b> τις επαναλήψεις με μια μεταβλητή-μετρητή. Μέσα στην παρένθεση έχει <b>τρία μέρη</b>, χωρισμένα με ερωτηματικό:</p>
+<table>
+<thead>
+  <tr><th>Μέρος</th><th>Παράδειγμα</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>1. Αρχική τιμή</td><td><code>int led = 8</code></td><td>ο μετρητής ξεκινά από το 8 (μία φορά, στην αρχή)</td></tr>
+  <tr><td>2. Συνθήκη</td><td><code>led &lt;= 13</code></td><td>όσο ισχύει, η επανάληψη συνεχίζει</td></tr>
+  <tr><td>3. Βήμα</td><td><code>led++</code></td><td>μετά από κάθε επανάληψη ο μετρητής αυξάνεται κατά 1</td></tr>
+</tbody>
+</table>
+<table>
+<thead>
+  <tr><th>Γράφουμε</th><th>Σημαίνει</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>led++</code></td><td>led = led + 1 (μετράμε προς τα πάνω)</td></tr>
+  <tr><td><code>led--</code></td><td>led = led − 1 (μετράμε προς τα κάτω)</td></tr>
+  <tr><td><code>&lt;=</code>  και  <code>&gt;=</code></td><td>μικρότερο ή ίσο  /  μεγαλύτερο ή ίσο</td></tr>
+</tbody>
+</table>
+<div class="box info"><div class="bt">💡 for ή while;</div><p><b>for</b>: όταν ξέρουμε <b>πόσες φορές</b> θα γίνει η επανάληψη (π.χ. 6 LED).</p><p><b>while</b>: όταν επαναλαμβάνουμε <b>όσο ισχύει μια συνθήκη</b> που δεν ξέρουμε πότε θα αλλάξει (π.χ. όσο δεν πατήθηκε το κουμπί, Άσκηση 6).</p></div>
+<h3>Η μέθοδος: ο πίνακας τιμών</h3>
+<p>Για να καταλάβουμε τι κάνει ένας βρόχος, τον ακολουθούμε <b>βήμα-βήμα</b> και γράφουμε σε έναν πίνακα την τιμή του μετρητή και τι γίνεται σε κάθε επανάληψη:</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>for (int led = 8; led &lt;= 13; led++) {
+  digitalWrite(led, HIGH);
+  delay(200);
+  digitalWrite(led, LOW);
+}</pre></div>
+<table>
+<thead>
+  <tr><th>Επανάληψη</th><th>led</th><th>led &lt;= 13;</th><th>Τι γίνεται</th></tr>
+</thead>
+<tbody>
+  <tr><td>1η</td><td>8</td><td>ναι</td><td>ανάβει 0,2 s το LED στο pin 8</td></tr>
+  <tr><td>2η</td><td>9</td><td>ναι</td><td>ανάβει 0,2 s το LED στο pin 9</td></tr>
+  <tr><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+  <tr><td>6η</td><td>13</td><td>ναι</td><td>ανάβει 0,2 s το LED στο pin 13</td></tr>
+  <tr><td>—</td><td>14</td><td>όχι</td><td>τέλος του for· η loop() ξαναρχίζει</td></tr>
+</tbody>
+</table>
+<div class="box ok"><div class="bt">✔️ Θυμήσου</div><p>Η τελευταία τιμή του μετρητή (<b>14</b>) <b>δεν</b> εκτελεί τις εντολές: η συνθήκη είναι πια ψευδής και το for τελειώνει.</p></div>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Κύκλωμα και έλεγχος</h3>
+<ol>
+  <li>Συνδέστε τα 6 LED με τις αντιστάσεις τους στα pin 8 έως 13, όπως στο σχήμα. Όλες οι κάθοδοι στη γραμμή − του breadboard.</li>
+  <li>Ανεβάστε το πρόγραμμα ελέγχου: πρέπει να ανάψουν και τα 6 LED. Αν κάποιο δεν ανάβει, ελέγξτε τη φορά του και το καλώδιό του.</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Elegxos_6LED</div><button type="button">Αντιγραφή</button><pre>void setup() {
+  for (int led = 8; led &lt;= 13; led++) {
+    pinMode(led, OUTPUT);
+    digitalWrite(led, HIGH);    // έλεγχος: ανάβουν όλα
+  }
+}
+
+void loop() {
+}</pre></div>
+<h3>Εφαρμογή 2 – Η κουκίδα τρέχει από το pin 8 στο 13</h3>
+<p>Συμπληρώστε τα κενά (____) και ανεβάστε. Αποθηκεύστε ως <b>led_shift_left</b>.</p>
+<div class="codebox"><div class="cap">💾 led_shift_left</div><button type="button">Αντιγραφή</button><pre>void setup() {
+  for (int led = ____; led &lt;= ____; led++) {   // pin 8 έως 13
+    pinMode(led, ________);                     // έξοδοι
+    digitalWrite(led, ____);                    // όλα σβηστά
+  }
+}
+
+void loop() {
+  for (int led = ____; led &lt;= ____; led++) {
+    digitalWrite(led, ____);                    // άναψε
+    delay(200);
+    digitalWrite(led, ____);                    // σβήσε
+  }
+}</pre></div>
+<p>Δοκιμάστε <code>delay(50)</code> και <code>delay(500)</code>. Πώς αλλάζει η ταχύτητα της κουκίδας;</p>
+<h3>Εφαρμογή 3 – Ανάποδα: από το pin 13 στο 8</h3>
+<p>Χωρίς να αλλάξετε το κύκλωμα, αλλάξτε <b>μόνο το for της loop()</b> ώστε η κουκίδα να τρέχει ανάποδα. Χρειάζεται να αλλάξουν <b>και τα τρία μέρη</b>: ξεκινά από το 13, συνεχίζει όσο <code>led &gt;= 8</code> και μετράει με <code>led--</code>. Αποθηκεύστε ως <b>led_shift_right</b>.</p>
+<h3>Εφαρμογή 4 – Knight Rider: πέρα-δώθε</h3>
+<p>Η κουκίδα πηγαίνει από το 8 στο 13 και <b>επιστρέφει</b> από το 13 στο 8, συνέχεια. Μέσα στη loop() βάλτε <b>δύο for, το ένα μετά το άλλο</b>: το for της Εφαρμογής 2 και το for της Εφαρμογής 3. Αποθηκεύστε ως <b>led_Knight_rider</b>.</p>
+<div class="codebox"><div class="cap">💾 led_Knight_rider</div><button type="button">Αντιγραφή</button><pre>void loop() {
+  for (int led = 8; led &lt;= 13; led++) {   // πήγαινε
+    // ... όπως στην Εφαρμογή 2
+  }
+  for (int led = 13; led &gt;= 8; led--) {   // γύρνα
+    // ... γράψτε εδώ τις 3 γραμμές
+  }
+}</pre></div>
+<h3>Tinkercad (αν περισσέψει χρόνος ή για το σπίτι)</h3>
+<p>Φτιάξτε το τρεχαντήρι στο Tinkercad, όπως μάθατε στην Άσκηση 5. Δοκιμάστε να αλλάξετε το βήμα σε <code>led = led + 2</code>: ποια LED ανάβουν τώρα;</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>for (αρχή; συνθήκη; βήμα) { }</code></td><td>επανάληψη με μετρητή</td></tr>
+  <tr><td><code>led++</code>  /  <code>led--</code></td><td>μετρητής +1  /  −1</td></tr>
+  <tr><td><code>&lt;=</code>  <code>&gt;=</code></td><td>μικρότερο ή ίσο  /  μεγαλύτερο ή ίσο</td></tr>
+  <tr><td>for ή while</td><td>for: ξέρω πόσες φορές · while: όσο ισχύει μια συνθήκη</td></tr>
+  <tr><td>Πίνακας τιμών</td><td>ακολουθώ τον βρόχο βήμα-βήμα: τιμή μετρητή, συνθήκη, τι γίνεται</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+</script>
+</body>
+</html>

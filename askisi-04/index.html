@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 4 – Το μπουτόν: το Arduino «διαβάζει» μια είσοδο</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:900px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 4</h1><p>Το μπουτόν: το Arduino «διαβάζει» μια είσοδο</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Εξάρτημα</td><td>συνδέεις ένα μπουτόν με αντίσταση pull-down 10 kΩ</td></tr>
+  <tr><td>Εντολές</td><td>διαβάζεις μια είσοδο με digitalRead() και παίρνεις απόφαση με if…else</td></tr>
+  <tr><td>Μέθοδος</td><td>χρησιμοποιείς τον ρόμβο (απόφαση) στο διάγραμμα ροής</td></tr>
+  <tr><td>Εφαρμογή</td><td>ελέγχεις ένα και δύο LED με ένα μπουτόν</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE, Arduino Uno και καλώδιο USB</li>
+  <li>Breadboard και καλώδια σύνδεσης</li>
+  <li>1 μπουτόν, 1 αντίσταση 10 kΩ</li>
+  <li>2 LED (κόκκινο, πράσινο) και 2 αντιστάσεις 220 Ω</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από την Άσκηση 3</div><p><code>pinMode(pin, OUTPUT);</code>   <code>digitalWrite(pin, HIGH / LOW);</code>   <code>delay(ms);</code>   μεταβλητές <code>int</code>   διάγραμμα ροής</p></div>
+<h2>Μέρος 1 – Το εξάρτημα: μπουτόν</h2>
+<p>Το <b>μπουτόν</b> είναι ένας διακόπτης που κλείνει <b>μόνο όσο τον πατάμε</b>. Όταν τον αφήνουμε, ανοίγει ξανά. Το μπουτόν του εργαστηρίου έχει 4 ποδαράκια, ενωμένα ανά δύο:</p>
+<figure><img src="img/button_parts.png" alt="button_parts" style="width:752px" loading="lazy"></figure>
+<div class="box info"><div class="bt">💡 Πώς το τοποθετώ στο breadboard</div><p>Βάζουμε το μπουτόν <b>πάνω από το κανάλι</b> στη μέση του breadboard. Έτσι τα ποδαράκια 1–2 βρίσκονται στο επάνω μισό και τα 3–4 στο κάτω μισό, και δεν βραχυκυκλώνονται.</p></div>
+<h3>Τι «βλέπει» το Arduino</h3>
+<p>Το μπουτόν συνδέεται σε ένα pin του Arduino που λειτουργεί ως <b>είσοδος</b> (εδώ το <b>pin 2</b>):</p>
+<table>
+<thead>
+  <tr><th>Μπουτόν</th><th>Τάση στο pin 2</th><th>Το Arduino διαβάζει</th></tr>
+</thead>
+<tbody>
+  <tr><td>πατημένο</td><td>5 V</td><td>HIGH</td></tr>
+  <tr><td>αφημένο</td><td>0 V</td><td>LOW</td></tr>
+</tbody>
+</table>
+<figure><img src="img/pulldown.png" alt="pulldown" style="width:368px" loading="lazy"></figure>
+<div class="box info"><div class="bt">💡 Γιατί χρειάζεται η αντίσταση 10 kΩ (pull-down);</div><p>Όταν το μπουτόν είναι αφημένο, η αντίσταση συνδέει το pin 2 με τη <b>γείωση (0 V)</b>, ώστε το Arduino να διαβάζει σίγουρα <b>LOW</b>.</p><p>Χωρίς αυτήν, το pin «κρέμεται» στον αέρα και το Arduino διαβάζει τυχαία HIGH ή LOW. Στο εργαστήριο βάζουμε πάντα <b>10 kΩ</b>.</p></div>
+<h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
+<table>
+<thead>
+  <tr><th>Εντολή</th><th>Τι κάνει</th><th>Παράδειγμα</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>pinMode(pin, INPUT);</code></td><td>Ορίζει ένα pin ως <b>είσοδο</b>. Γράφεται στη setup().</td><td><code>pinMode(2, INPUT);</code></td></tr>
+  <tr><td><code>digitalRead(pin)</code></td><td><b>Διαβάζει</b> την είσοδο: δίνει HIGH (πατημένο) ή LOW (αφημένο).</td><td><code>buttonState = digitalRead(2);</code></td></tr>
+  <tr><td><code>if (…) { … } else { … }</code></td><td><b>Αν</b> ισχύει η συνθήκη, κάνει το πρώτο· <b>αλλιώς</b> κάνει το δεύτερο.</td><td>βλέπε παρακάτω</td></tr>
+</tbody>
+</table>
+<h3>Η τιμή του μπουτόν σε μεταβλητή</h3>
+<p>Την τιμή που διαβάζουμε την κρατάμε σε μια μεταβλητή, για να τη χρησιμοποιήσουμε μετά:</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>int buttonState;                  // εδώ κρατάμε την κατάσταση του μπουτόν
+...
+buttonState = digitalRead(2);     // διάβασε το μπουτόν</pre></div>
+<h3>Η απόφαση: if…else</h3>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>if (buttonState == HIGH) {        // ΑΝ το μπουτόν είναι πατημένο
+  digitalWrite(13, HIGH);         //    άναψε το LED
+} else {                          // ΑΛΛΙΩΣ
+  digitalWrite(13, LOW);          //    σβήσε το LED
+}</pre></div>
+<div class="box warn"><div class="bt">⚠️ Προσοχή: δύο ίσον ==</div><p>Στη συνθήκη του if γράφουμε <b>==</b> (δύο ίσον), που σημαίνει «είναι ίσο με;».</p><p>Το <b>=</b> (ένα ίσον) σημαίνει «βάλε την τιμή», όπως στο <code>buttonState = digitalRead(2);</code>. Αν γράψουμε ένα ίσον μέσα στο if, το πρόγραμμα δεν θα δουλεύει σωστά.</p></div>
+<h3>Η μέθοδος: ο ρόμβος στο διάγραμμα ροής</h3>
+<p>Μια ερώτηση με απάντηση <b>ναι ή όχι</b> σχεδιάζεται με <b>ρόμβο</b>. Από τον ρόμβο βγαίνουν δύο βέλη: ένα για το «ναι» και ένα για το «όχι». Ο ρόμβος γίνεται στον κώδικα <b>if…else</b>.</p>
+<figure><img src="img/flow_button.png" alt="flow_button" style="width:448px" loading="lazy"></figure>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Το LED ανάβει όσο πατάμε το μπουτόν</h3>
+<ol>
+  <li>Συνδέστε το μπουτόν στο <b>pin 2</b> με την αντίσταση 10 kΩ προς τη GND, και ένα LED με 220 Ω στο <b>pin 13</b>, όπως στο σχήμα.</li>
+</ol>
+<figure><img src="img/sch_btn_led.png" alt="Σχηματικό" style="width:640px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_btn_led.png" alt="Στο breadboard" style="width:576px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<ol start="2">
+  <li>Ανοίξτε νέο sketch (<b>File → New Sketch</b>), γράψτε τον κώδικα και ανεβάστε τον (<b>Upload</b>).</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Mpouton_LED</div><button type="button">Αντιγραφή</button><pre>int button = 2;       // μπουτόν στο pin 2
+int led = 13;         // LED στο pin 13
+int buttonState;      // κατάσταση του μπουτόν
+
+void setup() {
+  pinMode(button, INPUT);
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  buttonState = digitalRead(button);   // διάβασε το μπουτόν
+
+  if (buttonState == HIGH) {           // πατημένο;
+    digitalWrite(led, HIGH);           // ναι: άναψε
+  } else {
+    digitalWrite(led, LOW);            // όχι: σβήσε
+  }
+}</pre></div>
+<ol start="3">
+  <li>Πατήστε το μπουτόν: το LED ανάβει. Αφήστε το: το LED σβήνει.</li>
+</ol>
+<h3>Εφαρμογή 2 – Ανάποδα: το LED σβήνει όταν πατάμε</h3>
+<p>Αλλάξτε το πρόγραμμα ώστε το LED να είναι <b>αναμμένο</b> και να <b>σβήνει</b> όσο πατάμε το μπουτόν. Χρειάζεται να αλλάξετε μόνο <b>δύο λέξεις</b> μέσα στο if…else. Ανεβάστε και ελέγξτε.</p>
+<h3>Εφαρμογή 3 – Δύο LED: πράσινο ή κόκκινο</h3>
+<p>Προσθέστε ένα πράσινο LED με 220 Ω στο <b>pin 12</b>. Θέλουμε:</p>
+<table>
+<thead>
+  <tr><th>Μπουτόν</th><th>LED</th></tr>
+</thead>
+<tbody>
+  <tr><td>πατημένο</td><td>ανάβει το <b>πράσινο</b>, σβήνει το κόκκινο</td></tr>
+  <tr><td>αφημένο</td><td>ανάβει το <b>κόκκινο</b>, σβήνει το πράσινο</td></tr>
+</tbody>
+</table>
+<figure><img src="img/sch_btn_2led.png" alt="Σχηματικό" style="width:752px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_btn_2led.png" alt="Στο breadboard" style="width:576px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<p>Συμπληρώστε το πρόγραμμα:</p>
+<div class="codebox"><div class="cap">💾 Mpouton_2LED</div><button type="button">Αντιγραφή</button><pre>int button = 2;
+int rled = 13;        // κόκκινο
+int gled = 12;        // πράσινο
+int buttonState;
+
+void setup() {
+  pinMode(button, INPUT);
+  pinMode(rled, OUTPUT);
+  pinMode(gled, OUTPUT);
+}
+
+void loop() {
+  buttonState = digitalRead(button);
+
+  if (buttonState == HIGH) {
+    // πατημένο: γράψτε εδώ 2 γραμμές
+  } else {
+    // αφημένο: γράψτε εδώ 2 γραμμές
+  }
+}</pre></div>
+<h3>Εφαρμογή 4 – Χωρίς εξωτερική αντίσταση: INPUT_PULLUP</h3>
+<p>Το Arduino έχει <b>μέσα του</b> μια αντίσταση pull-up σε κάθε pin. Την ενεργοποιούμε με <code>pinMode(button, INPUT_PULLUP);</code> και τότε <b>δεν χρειάζεται</b> η εξωτερική 10 kΩ. Το μπουτόν συνδέεται ανάμεσα στο pin 2 και στη <b>GND</b>.</p>
+<table>
+<thead>
+  <tr><th>Μπουτόν</th><th>Τάση στο pin 2</th><th>Το Arduino διαβάζει</th></tr>
+</thead>
+<tbody>
+  <tr><td>αφημένο</td><td>5 V (από την εσωτερική pull-up)</td><td><b>HIGH</b></td></tr>
+  <tr><td>πατημένο</td><td>0 V (ενώνεται με τη GND)</td><td><b>LOW</b></td></tr>
+</tbody>
+</table>
+<div class="box warn"><div class="bt">⚠️ Προσοχή: ανάποδη λογική</div><p>Με INPUT_PULLUP το <b>πατημένο</b> μπουτόν δίνει <b>LOW</b>, ανάποδα από την pull-down. Γι’ αυτό στο if ελέγχουμε <code>== LOW</code>.</p></div>
+<ol>
+  <li>Βγάλτε την αντίσταση 10 kΩ και το καλώδιο των 5 V. Συνδέστε το άλλο ποδαράκι του μπουτόν στη γραμμή <b>−</b> (GND), όπως στο σχήμα. Κρατήστε μόνο το κόκκινο LED στο pin 13.</li>
+</ol>
+<figure><img src="img/sch_btn_pullup.png" alt="Σχηματικό" style="width:688px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_btn_pullup.png" alt="Στο breadboard" style="width:576px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<ol start="2">
+  <li>Ανεβάστε το πρόγραμμα. Το LED πρέπει να ανάβει <b>όσο πατάμε</b> το μπουτόν.</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Mpouton_pullup</div><button type="button">Αντιγραφή</button><pre>int button = 2;
+int led = 13;
+int buttonState;
+
+void setup() {
+  pinMode(button, INPUT_PULLUP);   // είσοδος με εσωτερική pull-up
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  buttonState = digitalRead(button);
+
+  if (buttonState == LOW) {        // LOW = πατημένο!
+    digitalWrite(led, HIGH);
+  } else {
+    digitalWrite(led, LOW);
+  }
+}</pre></div>
+<ol start="3">
+  <li>Αλλάξτε το <code>== LOW</code> σε <code>== HIGH</code> και ανεβάστε ξανά. Τι κάνει τώρα το LED; Γιατί;</li>
+</ol>
+<div class="box tc"><div class="bt">💻 Tinkercad</div><p>Στην <b>Άσκηση 5</b> θα φτιάξουμε <b>αυτό ακριβώς το κύκλωμα</b> (Εφαρμογή 3) στο Tinkercad. Κρατήστε το πρόγραμμά σας: <b>File → Save As</b>.</p></div>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>pinMode(pin, INPUT);</code></td><td>ορίζει το pin ως είσοδο (με εξωτερική pull-down 10 kΩ)</td></tr>
+  <tr><td><code>pinMode(pin, INPUT_PULLUP);</code></td><td>είσοδος με εσωτερική pull-up: πατημένο = LOW</td></tr>
+  <tr><td><code>digitalRead(pin)</code></td><td>διαβάζει την είσοδο: HIGH ή LOW</td></tr>
+  <tr><td><code>if (…) {…} else {…}</code></td><td>αν ισχύει κάνε αυτό, αλλιώς κάνε το άλλο</td></tr>
+  <tr><td><code>==</code></td><td>σύγκριση «είναι ίσο με;» (δύο ίσον)</td></tr>
+  <tr><td>Μπουτόν</td><td>πατημένο = HIGH, αφημένο = LOW, με pull-down 10 kΩ</td></tr>
+  <tr><td>Ρόμβος</td><td>ερώτηση ναι/όχι στο διάγραμμα ροής → if…else στον κώδικα</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+</script>
+</body>
+</html>

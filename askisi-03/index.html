@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 3 – Το LED: ανάβω, σβήνω, αναβοσβήνω</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:900px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 3</h1><p>Το LED: ανάβω, σβήνω, αναβοσβήνω</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Εξάρτημα</td><td>συνδέεις σωστά ένα LED με αντίσταση στο Arduino</td></tr>
+  <tr><td>Εντολές</td><td>γράφεις πρόγραμμα με setup(), loop(), pinMode(), digitalWrite(), delay()</td></tr>
+  <tr><td>Μέθοδος</td><td>σχεδιάζεις ένα απλό διάγραμμα ροής</td></tr>
+  <tr><td>Εφαρμογή</td><td>κάνεις ένα και δύο LED να ανάβουν με τη σειρά και τους χρόνους που θέλεις</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE, Arduino Uno και καλώδιο USB</li>
+  <li>Breadboard και καλώδια σύνδεσης (jumpers)</li>
+  <li>2 LED (κόκκινο, πράσινο) και 2 αντιστάσεις 220 Ω</li>
+</ul>
+<h2>Μέρος 1 – Το εξάρτημα: LED</h2>
+<p>Το <b>LED</b> (Light Emitting Diode – δίοδος εκπομπής φωτός) είναι μια δίοδος που <b>ανάβει</b> όταν περνά ρεύμα από μέσα της. Όπως κάθε δίοδος, έχει <b>πολικότητα</b>: περνά ρεύμα μόνο προς μία κατεύθυνση. Αν τη συνδέσουμε ανάποδα, δεν ανάβει.</p>
+<figure><img src="img/led_parts.png" alt="led_parts" style="width:368px" loading="lazy"></figure>
+<table>
+<thead>
+  <tr><th>Ακροδέκτης</th><th>Πώς τον αναγνωρίζω</th></tr>
+</thead>
+<tbody>
+  <tr><td>Άνοδος (+)</td><td>Το <b>μακρύ</b> ποδαράκι. Συνδέεται προς το pin του Arduino.</td></tr>
+  <tr><td>Κάθοδος (−)</td><td>Το <b>κοντό</b> ποδαράκι, στην πλευρά όπου το περίβλημα είναι <b>επίπεδο</b>. Συνδέεται προς τη γείωση (GND).</td></tr>
+</tbody>
+</table>
+<p>Το σύμβολο του LED στα κυκλώματα:</p>
+<figure><img src="img/led_symbol.png" alt="led_symbol" style="width:528px" loading="lazy"></figure>
+<div class="box warn"><div class="bt">⚠️ Πάντα με αντίσταση!</div><p>Το LED <b>δεν</b> συνδέεται ποτέ απευθείας στο Arduino. Χωρίς αντίσταση περνά πολύ ρεύμα και το LED (ή το Arduino) καταστρέφεται.</p><p>Στο εργαστήριο βάζουμε πάντα <b>αντίσταση 220 Ω</b> σε σειρά με κάθε LED. Έτσι περνά ρεύμα περίπου 15 mA και το LED ανάβει καλά.</p></div>
+<h3>Πώς είναι ενωμένο το breadboard</h3>
+<p>Στο breadboard (πλακέτα δοκιμών) τοποθετούμε τα εξαρτήματα χωρίς κόλληση. Πρέπει να ξέρουμε ποιες τρύπες είναι ενωμένες μεταξύ τους:</p>
+<figure><img src="img/breadboard.png" alt="breadboard" style="width:860px" loading="lazy"></figure>
+<h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
+<h3>Η δομή κάθε προγράμματος</h3>
+<p>Κάθε πρόγραμμα Arduino (λέγεται <b>sketch</b>) έχει δύο υποχρεωτικά μέρη:</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>void setup() {
+  // εδώ γράφουμε ό,τι θέλουμε να γίνει ΜΙΑ φορά, στην αρχή
+}
+
+void loop() {
+  // εδώ γράφουμε ό,τι θέλουμε να γίνεται ΞΑΝΑ ΚΑΙ ΞΑΝΑ
+}</pre></div>
+<ul>
+  <li><b>setup()</b>: τρέχει <b>μία φορά</b>, όταν ανάβει το Arduino ή όταν πατάμε το κουμπί RESET. Εδώ λέμε ποια pin είναι έξοδοι.</li>
+  <li><b>loop()</b>: τρέχει <b>συνέχεια</b>, ξανά και ξανά, όσο έχει ρεύμα το Arduino.</li>
+</ul>
+<h3>Οι εντολές του μαθήματος</h3>
+<table>
+<thead>
+  <tr><th>Εντολή</th><th>Τι κάνει</th><th>Παράδειγμα</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>pinMode(pin, OUTPUT);</code></td><td>Ορίζει ένα pin ως <b>έξοδο</b>. Γράφεται μέσα στη setup().</td><td><code>pinMode(13, OUTPUT);</code></td></tr>
+  <tr><td><code>digitalWrite(pin, HIGH);</code></td><td>Δίνει <b>5 V</b> στο pin: το LED <b>ανάβει</b>.</td><td><code>digitalWrite(13, HIGH);</code></td></tr>
+  <tr><td><code>digitalWrite(pin, LOW);</code></td><td>Δίνει <b>0 V</b> στο pin: το LED <b>σβήνει</b>.</td><td><code>digitalWrite(13, LOW);</code></td></tr>
+  <tr><td><code>delay(ms);</code></td><td>Περιμένει όσα <b>χιλιοστά του δευτερολέπτου</b> (ms) γράψουμε. 1000 ms = 1 s.</td><td><code>delay(1000);</code></td></tr>
+</tbody>
+</table>
+<h3>Η pinMode() ορίζει και εισόδους</h3>
+<p>Με την ίδια εντολή ένα pin μπορεί να γίνει και <b>είσοδος</b>, για να «διαβάζει» π.χ. ένα μπουτόν. Αλλάζει μόνο η δεύτερη λέξη μέσα στην παρένθεση:</p>
+<table>
+<thead>
+  <tr><th>Εντολή</th><th>Το pin γίνεται</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>pinMode(pin, OUTPUT);</code></td><td><b>έξοδος</b>: δίνει 5 V ή 0 V (LED, βομβητής, ρελέ)</td></tr>
+  <tr><td><code>pinMode(pin, INPUT);</code></td><td><b>είσοδος</b>: διαβάζει HIGH (5 V) ή LOW (0 V)· θέλει εξωτερική αντίσταση pull-down ή pull-up 10 kΩ</td></tr>
+  <tr><td><code>pinMode(pin, INPUT_PULLUP);</code></td><td><b>είσοδος με εσωτερική αντίσταση pull-up</b>: δεν χρειάζεται εξωτερική αντίσταση, αλλά η λογική είναι ανάποδη: αφημένο μπουτόν = HIGH, πατημένο = LOW</td></tr>
+</tbody>
+</table>
+<p>Σε αυτή την άσκηση χρησιμοποιούμε μόνο το <b>OUTPUT</b>. Τις εισόδους θα τις δούμε στην <b>Άσκηση 4</b> με το μπουτόν.</p>
+<h3>Σχόλια</h3>
+<p>Ό,τι γράφουμε μετά από <code>//</code> είναι <b>σχόλιο</b>: το Arduino το αγνοεί. Τα σχόλια βοηθούν εμάς να θυμόμαστε τι κάνει κάθε γραμμή.</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>digitalWrite(13, HIGH);   // ανάβει το LED</pre></div>
+<h3>Μεταβλητή για το pin</h3>
+<p>Αντί να γράφουμε παντού τον αριθμό του pin, μπορούμε να του δώσουμε ένα <b>όνομα</b> με μια μεταβλητή. Το <code>int</code> σημαίνει «ακέραιος αριθμός». Οι μεταβλητές γράφονται <b>πριν</b> από τη setup().</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>int rled = 13;    // το κόκκινο LED είναι στο pin 13
+
+void setup() {
+  pinMode(rled, OUTPUT);
+}</pre></div>
+<p>Αν αργότερα συνδέσουμε το LED σε άλλο pin, αλλάζουμε τον αριθμό <b>μόνο σε ένα σημείο</b>.</p>
+<div class="box warn"><div class="bt">⚠️ Προσοχή στη γραφή</div><p>Κάθε εντολή τελειώνει με <b>ερωτηματικό</b> <code>;</code></p><p>Τα κεφαλαία και τα πεζά μετράνε: <code>HIGH</code> και όχι <code>high</code>, <code>pinMode</code> και όχι <code>pinmode</code>.</p><p>Κάθε <code>{</code> που ανοίγει πρέπει να κλείνει με <code>}</code>.</p></div>
+<h3>Η μέθοδος: διάγραμμα ροής</h3>
+<p>Πριν γράψουμε κώδικα, σχεδιάζουμε τα βήματα με ένα <b>διάγραμμα ροής</b>: σχήματα που δείχνουν τι κάνει το πρόγραμμα και με ποια σειρά. Σε αυτό το μάθημα χρειαζόμαστε τρία σχήματα:</p>
+<table>
+<thead>
+  <tr><th>Σχήμα</th><th>Πότε το χρησιμοποιούμε</th></tr>
+</thead>
+<tbody>
+  <tr><td>Οβάλ</td><td>Αρχή του προγράμματος</td></tr>
+  <tr><td>Ορθογώνιο</td><td>Μια ενέργεια, π.χ. «Άναψε το LED», «Περίμενε 1 s»</td></tr>
+  <tr><td>Βέλος</td><td>Δείχνει ποιο βήμα ακολουθεί</td></tr>
+</tbody>
+</table>
+<p>Παράδειγμα: το διάγραμμα ροής του Blink. Κάθε ορθογώνιο γίνεται <b>μία εντολή</b> στον κώδικα. Το βέλος που γυρίζει προς τα επάνω δείχνει ότι η loop() ξεκινά ξανά από την αρχή.</p>
+<figure><img src="img/flow_blink.png" alt="flow_blink" style="width:368px" loading="lazy"></figure>
+<p>Στο επόμενο μάθημα θα μάθουμε και τον <b>ρόμβο</b>, για τις ερωτήσεις με απάντηση ναι ή όχι.</p>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Ένα εξωτερικό LED</h3>
+<ol>
+  <li>Συνδέστε ένα κόκκινο LED με αντίσταση 220 Ω στο <b>pin 13</b>, όπως στο σχήμα. Το μακρύ ποδαράκι προς την αντίσταση, το κοντό στη <b>GND</b>.</li>
+</ol>
+<figure><img src="img/sch_led13.png" alt="Σχηματικό" style="width:320px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_led13.png" alt="Στο breadboard" style="width:576px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<ol start="2">
+  <li>Ανοίξτε νέο πρόγραμμα: <b>File → New Sketch</b>. Σβήστε ό,τι υπάρχει και γράψτε τον κώδικα:</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Ena_LED</div><button type="button">Αντιγραφή</button><pre>int rled = 13;              // το κόκκινο LED είναι στο pin 13
+
+void setup() {
+  pinMode(rled, OUTPUT);    // το pin 13 είναι έξοδος
+}
+
+void loop() {
+  digitalWrite(rled, HIGH); // άναψε
+  delay(500);               // περίμενε 0,5 s
+  digitalWrite(rled, LOW);  // σβήσε
+  delay(500);               // περίμενε 0,5 s
+}</pre></div>
+<ol start="3">
+  <li>Ελέγξτε τη ρύθμιση <b>Tools → Board</b> (Arduino Uno) και <b>Tools → Port</b>. Πατήστε <b>Upload</b> (→).</li>
+  <li>Το εξωτερικό LED αναβοσβήνει μαζί με το LED <b>L</b> της πλακέτας (είναι και τα δύο στο pin 13).</li>
+  <li>Αλλάξτε τη μεταβλητή σε <code>int rled = 12;</code> και μετακινήστε το καλώδιο στο pin 12. Ανεβάστε ξανά: τώρα αναβοσβήνει μόνο το εξωτερικό LED.</li>
+</ol>
+<h3>Εφαρμογή 2 – Δύο LED που ανάβουν εναλλάξ</h3>
+<p>Βάλτε το κόκκινο LED πίσω στο <b>pin 13</b> και προσθέστε ένα πράσινο LED με αντίσταση 220 Ω στο <b>pin 12</b>. Γράψτε το πρόγραμμα σε νέο sketch (<b>File → New Sketch</b>) και ανεβάστε το.</p>
+<figure><img src="img/two_leds.png" alt="Σχηματικό" style="width:528px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_2led.png" alt="Στο breadboard" style="width:576px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<div class="codebox"><div class="cap">💾 Dyo_LED</div><button type="button">Αντιγραφή</button><pre>void setup() {
+  pinMode(13, OUTPUT);
+  pinMode(12, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(13, HIGH);   // ανάβει το κόκκινο
+  digitalWrite(12, LOW);    // σβήνει το πράσινο
+  delay(1000);
+  digitalWrite(13, LOW);    // σβήνει το κόκκινο
+  digitalWrite(12, HIGH);   // ανάβει το πράσινο
+  delay(1000);
+}</pre></div>
+<h3>Εφαρμογή 3 – Διπλό φλας</h3>
+<p>Με το ίδιο κύκλωμα, το <b>κόκκινο</b> LED πρέπει να κάνει <b>δύο γρήγορα φλας</b> και μετά να μένει σβηστό για 1 s, όπως τα φώτα ενός αεροπλάνου:</p>
+<table>
+<thead>
+  <tr><th>Βήμα</th><th>Κόκκινο LED</th><th>Χρόνος</th></tr>
+</thead>
+<tbody>
+  <tr><td>1</td><td>αναμμένο</td><td>0,2 s</td></tr>
+  <tr><td>2</td><td>σβηστό</td><td>0,2 s</td></tr>
+  <tr><td>3</td><td>αναμμένο</td><td>0,2 s</td></tr>
+  <tr><td>4</td><td>σβηστό</td><td>1 s</td></tr>
+</tbody>
+</table>
+<p>Το πρώτο φλας είναι γραμμένο. Συμπληρώστε τη loop() για το δεύτερο φλας και την παύση:</p>
+<div class="codebox"><div class="cap">💾 Dipla_flas</div><button type="button">Αντιγραφή</button><pre>int rled = 13;
+
+void setup() {
+  pinMode(rled, OUTPUT);
+}
+
+void loop() {
+  // 1ο φλας
+  digitalWrite(rled, HIGH);
+  delay(200);
+  digitalWrite(rled, LOW);
+  delay(200);
+
+  // 2ο φλας και παύση 1 s
+  // ... γράψτε εδώ τις 4 γραμμές
+}</pre></div>
+<div class="box tc"><div class="bt">💻 Tinkercad</div><p>Το Tinkercad θα το γνωρίσουμε στην <b>Άσκηση 5</b>. Από εκεί και πέρα μπορείτε να ξαναφτιάξετε αυτό το κύκλωμα στον υπολογιστή, για εξάσκηση ή αν χάσατε το μάθημα.</p></div>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>setup()</code></td><td>τρέχει μία φορά στην αρχή</td></tr>
+  <tr><td><code>loop()</code></td><td>τρέχει συνέχεια, ξανά και ξανά</td></tr>
+  <tr><td><code>pinMode(pin, OUTPUT);</code></td><td>ορίζει το pin ως έξοδο</td></tr>
+  <tr><td><code>digitalWrite(pin, HIGH / LOW);</code></td><td>HIGH = 5 V (ανάβει), LOW = 0 V (σβήνει)</td></tr>
+  <tr><td><code>delay(ms);</code></td><td>περιμένει, 1000 ms = 1 s</td></tr>
+  <tr><td><code>int rled = 13;</code></td><td>δίνει όνομα στο pin</td></tr>
+  <tr><td><code>// σχόλιο</code></td><td>σημείωση που αγνοεί το Arduino</td></tr>
+  <tr><td>LED</td><td>μακρύ ποδαράκι (+) προς το pin, πάντα με 220 Ω</td></tr>
+  <tr><td>Διάγραμμα ροής</td><td>οβάλ = αρχή, ορθογώνιο = ενέργεια, βέλος = σειρά</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+</script>
+</body>
+</html>
