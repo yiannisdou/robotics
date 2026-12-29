@@ -188,6 +188,35 @@ document.querySelectorAll('.codebox').forEach(function(b){
       btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
   });
 });
+
+// Στέλνει το ύψος της σελίδας στη σελίδα που την ενσωματώνει (iframe), για αυτόματο ύψος
+(function(){
+  if (window.parent === window) return;
+  var last = 0;
+  function send(){
+    var h = document.documentElement.scrollHeight;
+    if (Math.abs(h - last) > 4) { last = h; window.parent.postMessage({type: 'idou-height', h: h}, '*'); }
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+  document.querySelectorAll('img').forEach(function(i){ i.addEventListener('load', send); });
+  setTimeout(send, 500);
+})();
+// Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
+if (window.parent !== window) {
+  var lastH = 0;
+  var post = function () {
+    var m = document.querySelector('main') || document.body;
+    var h = Math.ceil(m.getBoundingClientRect().bottom + window.scrollY + 8);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { window.parent.postMessage({ qzHeight: h }, '*'); } catch (e) {}
+  };
+  try { new ResizeObserver(post).observe(document.querySelector('main') || document.body); } catch (e) { setInterval(post, 1000); }
+  window.addEventListener('load', post);
+  post();
+}
 </script>
 </body>
 </html>
