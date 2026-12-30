@@ -115,7 +115,7 @@ html.embedded,html.embedded body{overflow:hidden}
   <li>Συνδέστε ένα LED με 220 Ω στο <b>pin 3</b> (~).</li>
 </ol>
 <figure><img src="img/sch_pwm.png" alt="Σχηματικό" style="width:368px"><figcaption>Σχηματικό</figcaption></figure>
-<figure><img src="img/bb_pwm_led.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/bb_pwm_led.png" alt="Στο breadboard" style="width:800px"><figcaption>Στο breadboard</figcaption></figure>
 <ol start="2">
   <li>Ανεβάστε το πρόγραμμα. Με δύο for, το LED ανάβει σιγά-σιγά και μετά σβήνει σιγά-σιγά.</li>
 </ol>
@@ -141,7 +141,7 @@ void loop() {
 </ol>
 <h3>Εφαρμογή 2 – Ρυθμίζω τη φωτεινότητα με το ποτενσιόμετρο</h3>
 <p>Βάλτε πάλι το LED στο <b>pin 3</b> και προσθέστε το ποτενσιόμετρο όπως στην Άσκηση 8: άκρα στα 5V και στη GND, δρομέας στο <b>A0</b>. Αποθηκεύστε το πρόγραμμα με το όνομα <b>fade_led</b>.</p>
-<figure><img src="img/bb_pot_pwm.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/bb_pot_pwm.png" alt="Στο breadboard" style="width:800px"><figcaption>Στο breadboard</figcaption></figure>
 <div class="codebox"><div class="cap">💾 fade_led</div><button type="button">Αντιγραφή</button><pre>int potpin = A0;      // ποτενσιόμετρο
 int led1pin = 3;      // LED σε pin PWM
 int potvalue;         // Η τιμή του ποτενσιόμετρου (από 0 έως 1023)
@@ -166,7 +166,7 @@ void loop() {
 <h3>Εφαρμογή 3 – Δύο LED αντίθετα</h3>
 <p>Προσθέστε ένα δεύτερο LED με 220 Ω στο <b>pin 5</b> (~). Η φωτεινότητά του πρέπει να αλλάζει <b>αντίθετα</b> από το πρώτο: όταν το LED 1 ανάβει, το LED 2 σβήνει.</p>
 <figure><img src="img/sch_pot_2pwm.png" alt="Σχηματικό" style="width:870px"><figcaption>Σχηματικό</figcaption></figure>
-<figure><img src="img/bb_pot_2pwm.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/bb_pot_2pwm.png" alt="Στο breadboard" style="width:800px"><figcaption>Στο breadboard</figcaption></figure>
 <ol>
   <li>Ορίστε δύο νέες μεταβλητές: <code>int led2pin = 5;</code> και <code>int led2value;</code>.</li>
   <li>Στη setup() προσθέστε <code>pinMode(led2pin, OUTPUT);</code>.</li>
