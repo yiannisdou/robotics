@@ -41,6 +41,8 @@ figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
 ol,ul{padding-left:26px}li{margin:3px 0}
 .foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
 @media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
 </style>
 </head>
 <body>
@@ -67,7 +69,7 @@ ol,ul{padding-left:26px}li{margin:3px 0}
 <p>Το <b>Arduino</b> είναι μια πλακέτα «ανοικτού κώδικα» με την οποία φτιάχνουμε εύκολα εφαρμογές ρομποτικής και αυτοματισμού, χωρίς ιδιαίτερες γνώσεις προγραμματισμού. Στις εισόδους του συνδέουμε <b>αισθητήρες</b> (θερμοκρασίας, φωτός, απόστασης κ.ά.) και στις εξόδους του <b>συσκευές</b> (LED, οθόνες, κινητήρες, ρελέ).</p>
 <p>Η «καρδιά» του Arduino Uno είναι ο <b>μικροελεγκτής ATmega328P</b>. Ο μικροελεγκτής είναι ένας μικρός υπολογιστής σε ένα ολοκληρωμένο: έχει μέσα του <b>επεξεργαστή, μνήμες και ακροδέκτες εισόδου/εξόδου</b>. Γι’ αυτό λέγεται μικρο<b>ελεγκτής</b> και όχι μικροεπεξεργαστής, που έχει μόνο τον επεξεργαστή.</p>
 <h3>Τα μέρη της πλακέτας</h3>
-<figure><img src="img/u_parts.png" alt="u_parts" style="width:860px" loading="lazy"></figure>
+<figure><img src="img/u_parts.png" alt="u_parts" style="width:860px"></figure>
 <h3>Τα βασικά χαρακτηριστικά</h3>
 <table>
 <thead>
@@ -75,47 +77,47 @@ ol,ul{padding-left:26px}li{margin:3px 0}
 </thead>
 <tbody>
   <tr><td>Μικροελεγκτής</td><td>ATmega328P</td><td>εκτελεί το πρόγραμμά μας</td></tr>
-  <tr><td>Τάση λειτουργίας</td><td>5 V</td><td>HIGH = 5 V, LOW = 0 V στους ακροδέκτες</td></tr>
-  <tr><td>Τάση τροφοδοσίας (υποδοχή ή Vin)</td><td>7 – 12 V</td><td>ιδανικά 9 V· από USB παίρνει 5 V</td></tr>
-  <tr><td>Ψηφιακοί ακροδέκτες</td><td>14 (0 – 13)</td><td>είσοδοι ή έξοδοι, 6 από αυτούς με PWM (~)</td></tr>
-  <tr><td>Αναλογικές είσοδοι</td><td>6 (A0 – A5)</td><td>μετρούν τάση 0 – 5 V και δίνουν αριθμό 0 – 1023</td></tr>
-  <tr><td>Ρεύμα ανά ακροδέκτη</td><td>20 mA (μέγιστο 40 mA)</td><td>αρκεί για ένα LED με αντίσταση 220 Ω</td></tr>
-  <tr><td>Ρολόι</td><td>16 MHz</td><td>16 εκατομμύρια παλμοί το δευτερόλεπτο</td></tr>
+  <tr><td>Τάση λειτουργίας</td><td>5 V</td><td>Στους ακροδέκτες, το HIGH είναι 5 V και το LOW είναι 0 V.</td></tr>
+  <tr><td>Τάση τροφοδοσίας (υποδοχή ή Vin)</td><td>7 – 12 V</td><td>Η καλύτερη τιμή είναι 9 V. Από τη θύρα USB η πλακέτα παίρνει 5 V.</td></tr>
+  <tr><td>Ψηφιακοί ακροδέκτες</td><td>14 (0 – 13)</td><td>Ο καθένας γίνεται είσοδος ή έξοδος. Οι 6 από αυτούς έχουν και PWM (~).</td></tr>
+  <tr><td>Αναλογικές είσοδοι</td><td>6 (A0 – A5)</td><td>Μετρούν τάση από 0 έως 5 V και τη μετατρέπουν σε αριθμό από 0 έως 1023.</td></tr>
+  <tr><td>Ρεύμα ανά ακροδέκτη</td><td>20 mA (μέγιστο 40 mA)</td><td>Αρκεί για να ανάψει ένα LED με αντίσταση 220 Ω.</td></tr>
+  <tr><td>Ρολόι</td><td>16 MHz</td><td>Ο μικροελεγκτής δέχεται 16 εκατομμύρια παλμούς κάθε δευτερόλεπτο. Με αυτόν τον ρυθμό εκτελεί τις εντολές.</td></tr>
 </tbody>
 </table>
 <div class="box warn"><div class="bt">⚠️ Προσοχή στο ρεύμα</div><p>Τα <b>40 mA</b> είναι το <b>απόλυτο όριο</b>, όχι η κανονική τιμή. Πάνω από αυτό ο ακροδέκτης καταστρέφεται. Γι’ αυτό βάζουμε <b>πάντα αντίσταση</b> με κάθε LED, και κινητήρες ή ρελέ δεν τους συνδέουμε απευθείας.</p></div>
 <h2>Μέρος 2 – Οι ακροδέκτες, οι μνήμες και η τροφοδοσία</h2>
 <h3>Οι ακροδέκτες (pins)</h3>
-<figure><img src="img/u_pins.png" alt="u_pins" style="width:832px" loading="lazy"></figure>
+<figure><img src="img/u_pins.png" alt="u_pins" style="width:832px"></figure>
 <table>
 <thead>
   <tr><th>Ακροδέκτες</th><th>Χρήση</th></tr>
 </thead>
 <tbody>
-  <tr><td>Ψηφιακοί 0 – 13</td><td>είσοδοι (π.χ. μπουτόν) ή έξοδοι (π.χ. LED): μόνο HIGH ή LOW</td></tr>
-  <tr><td>Αναλογικοί A0 – A5</td><td>είσοδοι που μετρούν τάση (π.χ. ποτενσιόμετρο, φωτοαντίσταση)</td></tr>
+  <tr><td>Ψηφιακοί 0 – 13</td><td>Γίνονται είσοδοι (π.χ. για μπουτόν) ή έξοδοι (π.χ. για LED). Έχουν μόνο δύο καταστάσεις: HIGH ή LOW.</td></tr>
+  <tr><td>Αναλογικοί A0 – A5</td><td>Είναι είσοδοι που μετρούν τάση, π.χ. από ένα ποτενσιόμετρο ή μια φωτοαντίσταση.</td></tr>
   <tr><td>Τροφοδοσίας</td><td><b>5V</b>, <b>3.3V</b>, <b>GND</b> (γείωση), <b>Vin</b> (εξωτερική τροφοδοσία 7 – 12 V)</td></tr>
 </tbody>
 </table>
 <h3>Ακροδέκτες με ειδική λειτουργία</h3>
 <p>Μερικοί ακροδέκτες κάνουν και κάτι επιπλέον. Θα τους χρησιμοποιήσουμε σε επόμενες ασκήσεις:</p>
-<figure><img src="img/u_special.png" alt="u_special" style="width:832px" loading="lazy"></figure>
+<figure><img src="img/u_special.png" alt="u_special" style="width:832px"></figure>
 <table>
 <thead>
   <tr><th>Ακροδέκτες</th><th>Ειδική λειτουργία</th></tr>
 </thead>
 <tbody>
   <tr><td>13</td><td>έχει πάνω στην πλακέτα το LED <b>L</b></td></tr>
-  <tr><td>0 (RX) και 1 (TX)</td><td>σειριακή επικοινωνία με τον υπολογιστή· τους αφήνουμε ελεύθερους</td></tr>
-  <tr><td>3, 5, 6, 9, 10, 11 (~)</td><td><b>PWM</b>: ρύθμιση φωτεινότητας LED ή ταχύτητας κινητήρα</td></tr>
-  <tr><td>A4 (SDA), A5 (SCL)</td><td><b>I²C</b>: σύνδεση οθόνης LCD και αισθητήρων με 2 καλώδια</td></tr>
-  <tr><td>10, 11, 12, 13</td><td><b>SPI</b>: σύνδεση με άλλες ψηφιακές συσκευές</td></tr>
+  <tr><td>0 (RX) και 1 (TX)</td><td>Με αυτούς το Arduino επικοινωνεί με τον υπολογιστή. Γι’ αυτό δεν συνδέουμε τίποτα σε αυτούς.</td></tr>
+  <tr><td>3, 5, 6, 9, 10, 11 (~)</td><td><b>PWM</b>: με αυτούς ρυθμίζουμε τη φωτεινότητα ενός LED ή την ταχύτητα ενός κινητήρα.</td></tr>
+  <tr><td>A4 (SDA), A5 (SCL)</td><td><b>I²C</b>: σε αυτούς συνδέουμε οθόνη LCD και αισθητήρες, με μόνο 2 καλώδια.</td></tr>
+  <tr><td>10, 11, 12, 13</td><td><b>SPI</b>: σε αυτούς συνδέουμε άλλες ψηφιακές συσκευές.</td></tr>
 </tbody>
 </table>
 <h3>Οι μνήμες</h3>
 <table>
 <thead>
-  <tr><th>Μνήμη</th><th>Μέγεθος</th><th>Τι αποθηκεύει</th><th>Χωρίς ρεύμα;</th></tr>
+  <tr><th>Μνήμη</th><th>Μέγεθος</th><th>Τι αποθηκεύει</th><th>Όταν κοπεί το ρεύμα</th></tr>
 </thead>
 <tbody>
   <tr><td>Flash</td><td>32 KB</td><td>το πρόγραμμά μας (sketch)</td><td>μένει</td></tr>
@@ -130,9 +132,9 @@ ol,ul{padding-left:26px}li{margin:3px 0}
   <tr><th>Τρόπος</th><th>Πώς</th></tr>
 </thead>
 <tbody>
-  <tr><td>Θύρα USB</td><td>από τον υπολογιστή, 5 V· έτσι δουλεύουμε στο εργαστήριο</td></tr>
-  <tr><td>Υποδοχή (jack 2,1 mm)</td><td>τροφοδοτικό 7 – 12 V, με τον θετικό πόλο στο κέντρο</td></tr>
-  <tr><td>Ακροδέκτης Vin</td><td>μπαταρία 9 V: + στο Vin, − στο GND</td></tr>
+  <tr><td>Θύρα USB</td><td>Η πλακέτα παίρνει 5 V από τον υπολογιστή. Έτσι δουλεύουμε στο εργαστήριο.</td></tr>
+  <tr><td>Υποδοχή (jack 2,1 mm)</td><td>Συνδέουμε τροφοδοτικό 7 – 12 V. Ο θετικός πόλος (+) πρέπει να είναι στο κέντρο του βύσματος.</td></tr>
+  <tr><td>Ακροδέκτης Vin</td><td>Συνδέουμε μπαταρία 9 V: τον θετικό πόλο (+) στο Vin και τον αρνητικό (−) στο GND.</td></tr>
 </tbody>
 </table>
 <p>Το Arduino διαλέγει <b>μόνο του</b> την πηγή: αν υπάρχει εξωτερική τροφοδοσία (υποδοχή ή Vin), παίρνει από εκεί, αλλιώς από το USB. Η εξωτερική τάση πρέπει να είναι <b>7 – 12 V</b>. Με λιγότερα από 7 V, η τάση στον ακροδέκτη 5V βγαίνει <b>χαμηλότερη από 5 V</b> και η πλακέτα μπορεί να δουλεύει ασταθώς. Με περισσότερα από 12 V, ο <b>σταθεροποιητής τάσης</b> της πλακέτας ζεσταίνεται υπερβολικά και μπορεί να καταστραφεί.</p>
@@ -173,13 +175,13 @@ ol,ul{padding-left:26px}li{margin:3px 0}
   <tr><th>Έννοια</th><th>Θυμάμαι</th></tr>
 </thead>
 <tbody>
-  <tr><td>Μικροελεγκτής</td><td>επεξεργαστής + μνήμες + είσοδοι/έξοδοι σε ένα ολοκληρωμένο (ATmega328P)</td></tr>
-  <tr><td>Ψηφιακοί ακροδέκτες</td><td>0 – 13: HIGH (5 V) ή LOW (0 V)</td></tr>
-  <tr><td>Αναλογικές είσοδοι</td><td>A0 – A5: μετρούν τάση 0 – 5 V</td></tr>
-  <tr><td>PWM (~)</td><td>3, 5, 6, 9, 10, 11</td></tr>
-  <tr><td>Flash</td><td>εκεί μένει το πρόγραμμα, και χωρίς ρεύμα</td></tr>
-  <tr><td>Τροφοδοσία</td><td>USB 5 V ή 7 – 12 V από υποδοχή / Vin</td></tr>
-  <tr><td>Ρεύμα ακροδέκτη</td><td>20 mA κανονικά, 40 mA το απόλυτο όριο</td></tr>
+  <tr><td>Μικροελεγκτής</td><td>Είναι ένα ολοκληρωμένο (ο ATmega328P) που έχει μέσα επεξεργαστή, μνήμες, εισόδους και εξόδους.</td></tr>
+  <tr><td>Ψηφιακοί ακροδέκτες</td><td>Είναι οι 0 έως 13. Έχουν δύο καταστάσεις: HIGH (5 V) ή LOW (0 V).</td></tr>
+  <tr><td>Αναλογικές είσοδοι</td><td>Είναι οι A0 έως A5. Μετρούν τάση από 0 έως 5 V.</td></tr>
+  <tr><td>PWM (~)</td><td>Είναι οι 3, 5, 6, 9, 10 και 11. Τους αναγνωρίζουμε από το σύμβολο ~.</td></tr>
+  <tr><td>Flash</td><td>Εκεί αποθηκεύεται το πρόγραμμα. Δεν σβήνεται όταν κοπεί το ρεύμα.</td></tr>
+  <tr><td>Τροφοδοσία</td><td>Από τη θύρα USB (5 V) ή από την υποδοχή ή το Vin (7 – 12 V).</td></tr>
+  <tr><td>Ρεύμα ακροδέκτη</td><td>Κάθε ακροδέκτης δίνει κανονικά έως 20 mA. Πάνω από 40 mA μπορεί να καεί.</td></tr>
 </tbody>
 </table>
 <!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
@@ -195,9 +197,23 @@ document.querySelectorAll('.codebox').forEach(function(b){
   });
 });
 
-
+// Στέλνει το ύψος της σελίδας στη σελίδα που την ενσωματώνει (iframe), για αυτόματο ύψος
+(function(){
+  if (window.parent === window) return;
+  var last = 0;
+  function send(){
+    var h = document.documentElement.scrollHeight;
+    if (Math.abs(h - last) > 4) { last = h; window.parent.postMessage({type: 'idou-height', h: h}, '*'); }
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+  document.querySelectorAll('img').forEach(function(i){ i.addEventListener('load', send); });
+  setTimeout(send, 500);
+})();
 // Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
 if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
   var lastH = 0;
   var post = function () {
     var m = document.querySelector('main') || document.body;
