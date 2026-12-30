@@ -83,7 +83,7 @@ html.embedded,html.embedded body{overflow:hidden}
 </table>
 <h3>Διαιρέτης τάσης</h3>
 <p>Το Arduino <b>δεν μετρά αντίσταση</b>, μετρά <b>τάση</b>. Γι’ αυτό βάζουμε τη LDR σε σειρά με μια σταθερή αντίσταση <b>10 kΩ</b>, ανάμεσα στα 5 V και στη GND. Στο σημείο που ενώνονται παίρνουμε μια τάση που αλλάζει με το φως και τη συνδέουμε στο <b>A0</b>.</p>
-<figure><img src="img/sch_ldr.png" alt="Ο διαιρέτης τάσης με τη LDR" style="width:320px"><figcaption>Ο διαιρέτης τάσης με τη LDR</figcaption></figure>
+<figure><img src="img/sch_ldr.png" alt="Ο διαιρέτης τάσης με τη LDR" style="width:160px"><figcaption>Ο διαιρέτης τάσης με τη LDR</figcaption></figure>
 <p>Σε αυτή τη σύνδεση η αντίσταση 10 kΩ πάει προς τα 5 V και η LDR προς τη GND. Έτσι, <b>όσο σκοτεινιάζει, τόσο μεγαλώνει η τιμή της analogRead()</b>.</p>
 <div class="box ok"><div class="bt">✔️ Θυμήσου</div><p>Αν αλλάξουμε θέση στη LDR και στην 10 kΩ, όλα γίνονται ανάποδα: στο σκοτάδι η τιμή <b>μικραίνει</b>. Γι’ αυτό πρώτα <b>μετράμε</b> και μετά γράφουμε το πρόγραμμα.</p></div>
 <h2>Μέρος 2 – Η νέα εντολή και η μέθοδος</h2>
@@ -144,7 +144,7 @@ void loop() {
 </ol>
 <h3>Εφαρμογή 2 – Φωτάκι νυκτός με ένα κατώφλι</h3>
 <p>Προσθέστε ένα LED με 220 Ω στο <b>pin 3</b>. Το LED ανάβει όταν η LDR «βλέπει» σκοτάδι. Αποθηκεύστε ως <b>LDR</b>. Στη θέση του 700 βάλτε το κατώφλι που βρήκατε.</p>
-<figure><img src="img/sch_ldr_led.png" alt="Σχηματικό" style="width:870px"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/sch_ldr_led.png" alt="Σχηματικό" style="width:400px"><figcaption>Σχηματικό</figcaption></figure>
 <figure><img src="img/bb_ldr_led.png" alt="Στο breadboard" style="width:800px"><figcaption>Στο breadboard</figcaption></figure>
 <div class="codebox"><div class="cap">💾 LDR</div><button type="button">Αντιγραφή</button><pre>int LDR1 = A0;
 int ledpin = 3;
