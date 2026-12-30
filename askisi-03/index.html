@@ -117,9 +117,9 @@ void loop() {
   <tr><th>Εντολή</th><th>Το pin γίνεται</th></tr>
 </thead>
 <tbody>
-  <tr><td><code>pinMode(pin, OUTPUT);</code></td><td><b>έξοδος</b>: δίνει 5 V ή 0 V (LED, βομβητής, ρελέ)</td></tr>
-  <tr><td><code>pinMode(pin, INPUT);</code></td><td><b>είσοδος</b>: διαβάζει HIGH (5 V) ή LOW (0 V)· θέλει εξωτερική αντίσταση pull-down ή pull-up 10 kΩ</td></tr>
-  <tr><td><code>pinMode(pin, INPUT_PULLUP);</code></td><td><b>είσοδος με εσωτερική αντίσταση pull-up</b>: δεν χρειάζεται εξωτερική αντίσταση, αλλά η λογική είναι ανάποδη: αφημένο μπουτόν = HIGH, πατημένο = LOW</td></tr>
+  <tr><td><code>pinMode(pin, OUTPUT);</code></td><td><b>έξοδος</b>: δίνει 5 V ή 0 V. Σε έξοδο συνδέουμε π.χ. LED, βομβητή ή ρελέ.</td></tr>
+  <tr><td><code>pinMode(pin, INPUT);</code></td><td><b>είσοδος</b>: διαβάζει HIGH (5 V) ή LOW (0 V). Χρειάζεται μια εξωτερική αντίσταση 10 kΩ (pull-down ή pull-up).</td></tr>
+  <tr><td><code>pinMode(pin, INPUT_PULLUP);</code></td><td><b>είσοδος με εσωτερική αντίσταση pull-up</b>: δεν χρειάζεται εξωτερική αντίσταση. Η λογική όμως είναι ανάποδη: όταν το μπουτόν είναι αφημένο, το Arduino διαβάζει HIGH. Όταν είναι πατημένο, διαβάζει LOW.</td></tr>
 </tbody>
 </table>
 <p>Σε αυτή την άσκηση χρησιμοποιούμε μόνο το <b>OUTPUT</b>. Τις εισόδους θα τις δούμε στην <b>Άσκηση 4</b> με το μπουτόν.</p>
@@ -156,7 +156,7 @@ void setup() {
   <li>Συνδέστε ένα κόκκινο LED με αντίσταση 220 Ω στο <b>pin 13</b>, όπως στο σχήμα. Το μακρύ ποδαράκι προς την αντίσταση, το κοντό στη <b>GND</b>.</li>
 </ol>
 <figure><img src="img/sch_led13.png" alt="Σχηματικό" style="width:320px"><figcaption>Σχηματικό</figcaption></figure>
-<figure><img src="img/bb_led13.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/bb_led13.png" alt="Στο breadboard" style="width:870px"><figcaption>Στο breadboard</figcaption></figure>
 <ol start="2">
   <li>Ανοίξτε νέο πρόγραμμα: <b>File → New Sketch</b>. Σβήστε ό,τι υπάρχει και γράψτε τον κώδικα:</li>
 </ol>
@@ -167,10 +167,10 @@ void setup() {
 }
 
 void loop() {
-  digitalWrite(rled, HIGH); // άναψε
-  delay(500);               // περίμενε 0,5 s
-  digitalWrite(rled, LOW);  // σβήσε
-  delay(500);               // περίμενε 0,5 s
+  digitalWrite(rled, HIGH); // άναψε το LED
+  delay(500);               // Περίμενε 0,5 s.
+  digitalWrite(rled, LOW);  // σβήσε το LED
+  delay(500);               // Περίμενε 0,5 s.
 }</pre></div>
 <ol start="3">
   <li>Ελέγξτε τη ρύθμιση <b>Tools → Board</b> (Arduino Uno) και <b>Tools → Port</b>. Πατήστε <b>Upload</b> (→).</li>
@@ -180,7 +180,7 @@ void loop() {
 <h3>Εφαρμογή 2 – Δύο LED που ανάβουν εναλλάξ</h3>
 <p>Βάλτε το κόκκινο LED πίσω στο <b>pin 13</b> και προσθέστε ένα πράσινο LED με αντίσταση 220 Ω στο <b>pin 12</b>. Γράψτε το πρόγραμμα σε νέο sketch (<b>File → New Sketch</b>) και ανεβάστε το.</p>
 <figure><img src="img/two_leds.png" alt="Σχηματικό" style="width:528px"><figcaption>Σχηματικό</figcaption></figure>
-<figure><img src="img/bb_2led.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/bb_2led.png" alt="Στο breadboard" style="width:870px"><figcaption>Στο breadboard</figcaption></figure>
 <div class="codebox"><div class="cap">💾 Dyo_LED</div><button type="button">Αντιγραφή</button><pre>void setup() {
   pinMode(13, OUTPUT);
   pinMode(12, OUTPUT);
@@ -221,7 +221,7 @@ void loop() {
   digitalWrite(rled, LOW);
   delay(200);
 
-  // 2ο φλας και παύση 1 s
+  // 2ο φλας και μετά παύση 1 s
   // ... γράψτε εδώ τις 4 γραμμές
 }</pre></div>
 <div class="box tc"><div class="bt">💻 Tinkercad</div><p>Το Tinkercad θα το γνωρίσουμε στην <b>Άσκηση 5</b>. Από εκεί και πέρα μπορείτε να ξαναφτιάξετε αυτό το κύκλωμα στον υπολογιστή, για εξάσκηση ή αν χάσατε το μάθημα.</p></div>
@@ -231,15 +231,15 @@ void loop() {
   <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
 </thead>
 <tbody>
-  <tr><td><code>setup()</code></td><td>τρέχει μία φορά στην αρχή</td></tr>
-  <tr><td><code>loop()</code></td><td>τρέχει συνέχεια, ξανά και ξανά</td></tr>
-  <tr><td><code>pinMode(pin, OUTPUT);</code></td><td>ορίζει το pin ως έξοδο</td></tr>
-  <tr><td><code>digitalWrite(pin, HIGH / LOW);</code></td><td>HIGH = 5 V (ανάβει), LOW = 0 V (σβήνει)</td></tr>
-  <tr><td><code>delay(ms);</code></td><td>περιμένει, 1000 ms = 1 s</td></tr>
-  <tr><td><code>int rled = 13;</code></td><td>δίνει όνομα στο pin</td></tr>
-  <tr><td><code>// σχόλιο</code></td><td>σημείωση που αγνοεί το Arduino</td></tr>
-  <tr><td>LED</td><td>μακρύ ποδαράκι (+) προς το pin, πάντα με 220 Ω</td></tr>
-  <tr><td>Διάγραμμα ροής</td><td>οβάλ = αρχή, ορθογώνιο = ενέργεια, βέλος = σειρά</td></tr>
+  <tr><td><code>setup()</code></td><td>Τρέχει μία φορά, στην αρχή του προγράμματος.</td></tr>
+  <tr><td><code>loop()</code></td><td>Τρέχει συνέχεια, ξανά και ξανά, όσο έχει ρεύμα το Arduino.</td></tr>
+  <tr><td><code>pinMode(pin, OUTPUT);</code></td><td>Ορίζει το pin ως έξοδο. Γράφεται στη setup().</td></tr>
+  <tr><td><code>digitalWrite(pin, HIGH / LOW);</code></td><td>Με HIGH το pin δίνει 5 V και το LED ανάβει. Με LOW δίνει 0 V και το LED σβήνει.</td></tr>
+  <tr><td><code>delay(ms);</code></td><td>Περιμένει όσα ms γράψουμε. Τα 1000 ms είναι 1 δευτερόλεπτο.</td></tr>
+  <tr><td><code>int rled = 13;</code></td><td>Δίνει το όνομα rled στο pin 13. Μετά γράφουμε rled αντί για 13.</td></tr>
+  <tr><td><code>// σχόλιο</code></td><td>Είναι σημείωση για εμάς. Το Arduino την αγνοεί.</td></tr>
+  <tr><td>LED</td><td>Το μακρύ ποδαράκι (+) πάει προς το pin. Βάζουμε πάντα σε σειρά μια αντίσταση 220 Ω.</td></tr>
+  <tr><td>Διάγραμμα ροής</td><td>Το οβάλ δείχνει την αρχή, το ορθογώνιο μια ενέργεια και το βέλος ποιο βήμα ακολουθεί.</td></tr>
 </tbody>
 </table>
 <!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
