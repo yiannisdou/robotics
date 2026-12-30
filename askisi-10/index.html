@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 10 – Ανιχνευτής σκότους με φωτοαντίσταση (LDR)</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 10</h1><p>Ανιχνευτής σκότους με φωτοαντίσταση (LDR)</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Αισθητήρας</td><td>συνδέεις μια φωτοαντίσταση (LDR) σε διαιρέτη τάσης</td></tr>
+  <tr><td>Εντολές</td><td>παίρνεις απόφαση με ένα ή με δύο κατώφλια, με την εντολή if … else if</td></tr>
+  <tr><td>Μέθοδος</td><td>βρίσκεις το κατώφλι με μετρήσεις στη Σειριακή Οθόνη (βαθμονόμηση)</td></tr>
+  <tr><td>Εφαρμογή</td><td>φωτάκι νυκτός που ανάβει στο σκοτάδι, χωρίς να τρεμοπαίζει στο σούρουπο</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE, Arduino Uno και καλώδιο USB</li>
+  <li>Breadboard και καλώδια σύνδεσης</li>
+  <li>1 φωτοαντίσταση (LDR) και 1 αντίσταση 10 kΩ</li>
+  <li>1 LED και 1 αντίσταση 220 Ω</li>
+  <li>Πολύμετρο (προαιρετικά)</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p><code>if … else</code> (Άσκηση 4)   <code>analogRead()</code>   <code>Serial.println()</code>   συγκρίσεις <code>&gt;</code> <code>&lt;</code> (Άσκηση 8)</p></div>
+<h2>Μέρος 1 – Ο αισθητήρας: φωτοαντίσταση (LDR)</h2>
+<p>Η <b>φωτοαντίσταση</b> (LDR, Light Dependent Resistor) είναι μια αντίσταση που <b>αλλάζει τιμή με το φως</b>. Όσο περισσότερο φως πέφτει πάνω της, τόσο <b>μικρότερη</b> γίνεται η αντίστασή της. Δεν έχει πολικότητα: μπαίνει με οποιαδήποτε φορά.</p>
+<table>
+<thead>
+  <tr><th>Φως</th><th>Αντίσταση LDR (ενδεικτικά)</th><th>Τάση στο A0</th></tr>
+</thead>
+<tbody>
+  <tr><td>δυνατό φως</td><td>λίγα kΩ</td><td>χαμηλή</td></tr>
+  <tr><td>φως δωματίου</td><td>περίπου 10 kΩ</td><td>περίπου 2,5 V</td></tr>
+  <tr><td>σκοτάδι</td><td>εκατοντάδες kΩ</td><td>υψηλή</td></tr>
+</tbody>
+</table>
+<h3>Διαιρέτης τάσης</h3>
+<p>Το Arduino <b>δεν μετρά αντίσταση</b>, μετρά <b>τάση</b>. Γι’ αυτό βάζουμε τη LDR σε σειρά με μια σταθερή αντίσταση <b>10 kΩ</b>, ανάμεσα στα 5 V και στη GND. Στο σημείο που ενώνονται παίρνουμε μια τάση που αλλάζει με το φως και τη συνδέουμε στο <b>A0</b>.</p>
+<figure><img src="img/sch_ldr.png" alt="Ο διαιρέτης τάσης με τη LDR" style="width:320px"><figcaption>Ο διαιρέτης τάσης με τη LDR</figcaption></figure>
+<p>Σε αυτή τη σύνδεση η αντίσταση 10 kΩ πάει προς τα 5 V και η LDR προς τη GND. Έτσι, <b>όσο σκοτεινιάζει, τόσο μεγαλώνει η τιμή της analogRead()</b>.</p>
+<div class="box ok"><div class="bt">✔️ Θυμήσου</div><p>Αν αλλάξουμε θέση στη LDR και στην 10 kΩ, όλα γίνονται ανάποδα: στο σκοτάδι η τιμή <b>μικραίνει</b>. Γι’ αυτό πρώτα <b>μετράμε</b> και μετά γράφουμε το πρόγραμμα.</p></div>
+<h2>Μέρος 2 – Η νέα εντολή και η μέθοδος</h2>
+<h3>Η μέθοδος: βαθμονόμηση με τη Σειριακή Οθόνη</h3>
+<p>Κάθε LDR και κάθε δωμάτιο δίνουν <b>διαφορετικές τιμές</b>. Το κατώφλι (η τιμή πάνω από την οποία λέμε «είναι σκοτάδι») δεν το μαντεύουμε: το <b>βρίσκουμε</b> με μετρήσεις.</p>
+<table>
+<tbody>
+  <tr><td>1</td><td>Τρέχουμε ένα πρόγραμμα που απλώς στέλνει την τιμή της LDR στη Σειριακή Οθόνη.</td></tr>
+  <tr><td>2</td><td>Σημειώνουμε την τιμή με <b>φως</b> και την τιμή με <b>σκοτάδι</b> (καλύπτουμε τη LDR με το χέρι).</td></tr>
+  <tr><td>3</td><td>Διαλέγουμε ένα κατώφλι <b>ανάμεσα</b> στις δύο τιμές. Για παράδειγμα, αν με φως η τιμή είναι 400 και στο σκοτάδι 850, διαλέγουμε κατώφλι 700.</td></tr>
+</tbody>
+</table>
+<h3>Το πρόβλημα του σούρουπου</h3>
+<p>Με <b>ένα</b> κατώφλι, όταν η τιμή είναι κοντά σε αυτό (στο σούρουπο), τρεμοπαίζει λίγο πάνω-κάτω και το LED <b>αναβοσβήνει</b>. Η λύση είναι η <b>υστέρηση</b>: δύο κατώφλια, ένα για να ανάψει και ένα χαμηλότερο για να σβήσει.</p>
+<figure><img src="img/hysteresis.png" alt="hysteresis" style="width:860px"></figure>
+<h3>Η νέα εντολή: else if</h3>
+<p>Με το <b>else if</b> ελέγχουμε μια <b>δεύτερη</b> συνθήκη, μόνο αν η πρώτη δεν ισχύει. Αν δεν ισχύει καμία, δεν γίνεται τίποτα και το LED μένει όπως ήταν.</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>if (ldrValue &gt; 700) {             // Αν έχει πολύ σκοτάδι (τιμή πάνω από 700)
+  digitalWrite(ledpin, HIGH);     //   άναψε
+} else if (ldrValue &lt; 600) {      // Αλλιώς, αν έχει αρκετό φως (τιμή κάτω από 600)
+  digitalWrite(ledpin, LOW);      //   σβήσε
+}
+// Αν η τιμή είναι από 600 έως 700, το LED μένει όπως ήταν.</pre></div>
+<table>
+<thead>
+  <tr><th>Τιμή LDR</th><th>Ποια συνθήκη ισχύει</th><th>LED</th></tr>
+</thead>
+<tbody>
+  <tr><td>πάνω από 700</td><td>η πρώτη (if)</td><td>ανάβει</td></tr>
+  <tr><td>κάτω από 600</td><td>η δεύτερη (else if)</td><td>σβήνει</td></tr>
+  <tr><td>600 – 700</td><td>καμία</td><td>μένει όπως ήταν</td></tr>
+</tbody>
+</table>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Μετρώ το φως</h3>
+<ol>
+  <li>Κατασκευάστε τον διαιρέτη τάσης: <b>10 kΩ</b> από τα 5V στο A0, <b>LDR</b> από το A0 στη GND.</li>
+</ol>
+<figure><img src="img/bb_ldr.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
+<ol start="2">
+  <li>Ανεβάστε το πρόγραμμα <b>LDR_Test</b> και ανοίξτε τη Σειριακή Οθόνη (9600 baud).</li>
+</ol>
+<div class="codebox"><div class="cap">💾 LDR_Test</div><button type="button">Αντιγραφή</button><pre>int LDR1 = A0;
+int ldrValue;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  ldrValue = analogRead(LDR1);
+  Serial.println(ldrValue);
+  delay(200);
+}</pre></div>
+<ol start="3">
+  <li>Σημειώστε την τιμή με το φως του δωματίου, με έναν φακό πάνω στη LDR και με τη LDR καλυμμένη με το χέρι.</li>
+  <li>Διαλέξτε ένα κατώφλι ανάμεσα στην τιμή του δωματίου και στην τιμή του σκοταδιού.</li>
+</ol>
+<h3>Εφαρμογή 2 – Φωτάκι νυκτός με ένα κατώφλι</h3>
+<p>Προσθέστε ένα LED με 220 Ω στο <b>pin 3</b>. Το LED ανάβει όταν η LDR «βλέπει» σκοτάδι. Αποθηκεύστε ως <b>LDR</b>. Στη θέση του 700 βάλτε το κατώφλι που βρήκατε.</p>
+<figure><img src="img/sch_ldr_led.png" alt="Σχηματικό" style="width:870px"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_ldr_led.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
+<div class="codebox"><div class="cap">💾 LDR</div><button type="button">Αντιγραφή</button><pre>int LDR1 = A0;
+int ledpin = 3;
+int ldrValue;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(ledpin, OUTPUT);
+}
+
+void loop() {
+  ldrValue = analogRead(LDR1);
+  Serial.println(ldrValue);
+
+  if (ldrValue &gt; 700) {          // Είναι σκοτάδι (τιμή πάνω από 700);
+    digitalWrite(ledpin, HIGH);
+  } else {
+    digitalWrite(ledpin, LOW);
+  }
+  delay(100);
+}</pre></div>
+<p>Καλύψτε τη LDR <b>σιγά-σιγά</b> με το χέρι, ώστε η τιμή να φτάσει κοντά στο κατώφλι. Τι κάνει το LED;</p>
+<h3>Εφαρμογή 3 – Χωρίς τρεμόπαιγμα: δύο κατώφλια</h3>
+<p>Αντικαταστήστε το if … else της Εφαρμογής 2 με το if … else if του Μέρους 2: ανάβει <b>πάνω από 700</b>, σβήνει <b>κάτω από 600</b>. Χρησιμοποιήστε τα δικά σας κατώφλια, με απόσταση περίπου 100 μεταξύ τους. Κάντε ξανά τη δοκιμή με το χέρι: το LED δεν τρεμοπαίζει πια.</p>
+<div class="box warn"><div class="bt">⚠️ Προσοχή</div><p>Το κατώφλι για να <b>ανάψει</b> πρέπει να είναι <b>μεγαλύτερο</b> από το κατώφλι για να <b>σβήσει</b>. Αν τα βάλετε ανάποδα, η υστέρηση δεν δουλεύει.</p></div>
+<h3>Εφαρμογή 4 – Δύο LDR, δύο LED (για όσους τελειώσουν)</h3>
+<p>Προσθέστε μια δεύτερη LDR με 10 kΩ στο <b>A1</b> και ένα δεύτερο LED στο <b>pin 5</b>. Όταν η LDR1 «βλέπει» σκοτάδι ανάβει το LED1 και όταν η LDR2 «βλέπει» σκοτάδι ανάβει το LED2, ανεξάρτητα. Χρειάζονται δύο μεταβλητές τιμών και δύο if … else if. Αποθηκεύστε ως <b>2LDR</b>.</p>
+<h3>Tinkercad (αν περισσέψει χρόνος ή για το σπίτι)</h3>
+<p>Στο Tinkercad η LDR είναι το <b>Photoresistor</b>. Στην προσομοίωση κάντε κλικ πάνω της και αλλάξτε το φως με τη μπάρα που εμφανίζεται.</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>LDR</td><td>Όσο περισσότερο φως πέφτει πάνω της, τόσο μικραίνει η αντίστασή της.</td></tr>
+  <tr><td>Διαιρέτης τάσης</td><td>Η LDR μαζί με μια αντίσταση 10 kΩ. Όταν αλλάζει η αντίσταση της LDR, αλλάζει η τάση στο A0.</td></tr>
+  <tr><td>Βαθμονόμηση</td><td>Μετράω στη Σειριακή Οθόνη την τιμή με φως και την τιμή στο σκοτάδι. Μετά διαλέγω ένα κατώφλι ανάμεσά τους.</td></tr>
+  <tr><td><code>else if</code></td><td>Ελέγχει μια δεύτερη συνθήκη, μόνο αν η πρώτη δεν ισχύει.</td></tr>
+  <tr><td>Υστέρηση</td><td>Χρησιμοποιούμε δύο κατώφλια, π.χ. 700 για να ανάψει και 600 για να σβήσει. Έτσι το LED δεν τρεμοπαίζει.</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+
+// Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
+if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
+  var lastH = 0;
+  var post = function () {
+    var m = document.querySelector('main') || document.body;
+    var h = Math.ceil(m.getBoundingClientRect().bottom + window.scrollY + 8);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { window.parent.postMessage({ qzHeight: h }, '*'); } catch (e) {}
+  };
+  try { new ResizeObserver(post).observe(document.querySelector('main') || document.body); } catch (e) { setInterval(post, 1000); }
+  window.addEventListener('load', post);
+  post();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 9 – Ρύθμιση φωτεινότητας LED με PWM</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 9</h1><p>Ρύθμιση φωτεινότητας LED με PWM</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Εξάρτημα</td><td>ρυθμίζεις τη φωτεινότητα ενός LED σε έξοδο PWM (~)</td></tr>
+  <tr><td>Εντολές</td><td>δίνεις «ενδιάμεση» τάση με analogWrite() και μετατρέπεις περιοχές τιμών με map()</td></tr>
+  <tr><td>Μέθοδος</td><td>μετατρέπεις τιμές από 0 έως 1023 σε τιμές από 0 έως 255</td></tr>
+  <tr><td>Εφαρμογή</td><td>κάνεις ένα LED να ανάβει και να σβήνει απαλά, ρυθμίζεις τη φωτεινότητα με ποτενσιόμετρο και ελέγχεις δύο LED που αλλάζουν αντίθετα</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE, Arduino Uno και καλώδιο USB</li>
+  <li>Breadboard και καλώδια σύνδεσης</li>
+  <li>2 LED και 2 αντιστάσεις 220 Ω</li>
+  <li>1 ποτενσιόμετρο 10 kΩ</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p><code>for</code> (Άσκηση 7)   <code>analogRead()</code>   <code>Serial.begin()</code>   <code>Serial.println()</code> (Άσκηση 8)</p></div>
+<h2>Μέρος 1 – Η συσκευή: LED σε έξοδο PWM</h2>
+<p>Μια ψηφιακή έξοδος δίνει μόνο <b>5 V</b> (HIGH) ή <b>0 V</b> (LOW): το LED είναι αναμμένο ή σβηστό. Για να το κάνουμε <b>πιο αμυδρό</b>, το Arduino ανάβει και σβήνει την έξοδο <b>πολύ γρήγορα</b>, περίπου 490 φορές το δευτερόλεπτο. Το μάτι δεν βλέπει το αναβόσβημα, αλλά τη <b>μέση φωτεινότητα</b>.</p>
+<p>Αυτό λέγεται <b>PWM</b> (Pulse Width Modulation, διαμόρφωση εύρους παλμών). Όσο περισσότερο χρόνο μένει η έξοδος στα 5 V σε κάθε παλμό, τόσο πιο φωτεινό είναι το LED. Το ποσοστό αυτό λέγεται <b>κύκλος λειτουργίας (duty cycle)</b>.</p>
+<figure><img src="img/pwm_wave.png" alt="pwm_wave" style="width:870px"></figure>
+<table>
+<thead>
+  <tr><th>Ακροδέκτες PWM</th><th>Πώς τους αναγνωρίζω</th></tr>
+</thead>
+<tbody>
+  <tr><td><b>3, 5, 6, 9, 10, 11</b></td><td>έχουν το σύμβολο <b>~</b> δίπλα στον αριθμό πάνω στην πλακέτα</td></tr>
+</tbody>
+</table>
+<div class="box warn"><div class="bt">⚠️ Προσοχή: μόνο στα pin με ~</div><p>Σε pin χωρίς ~ (π.χ. 4 ή 13) η analogWrite() δεν ρυθμίζει τη φωτεινότητα: το LED μόνο ανάβει ή σβήνει.</p></div>
+<h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
+<h3>analogWrite(): «ενδιάμεση» τάση</h3>
+<table>
+<thead>
+  <tr><th>Εντολή</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>analogWrite(pin, τιμή);</code></td><td>Δίνει στο pin σήμα PWM με τιμή από <b>0 έως 255</b>. Με 0 το LED είναι σβηστό (0 V). Με 255 είναι πλήρως αναμμένο (5 V). Με 127 έχει περίπου μισή φωτεινότητα (μέση τάση περίπου 2,5 V).</td></tr>
+</tbody>
+</table>
+<p>Για τα pin που χρησιμοποιούμε με analogWrite() αρκεί <code>pinMode(pin, OUTPUT);</code> στη setup().</p>
+<h3>map(): από μια περιοχή τιμών σε άλλη</h3>
+<p>Το ποτενσιόμετρο δίνει τιμές <b>0 – 1023</b> (Άσκηση 8), ενώ η analogWrite() θέλει <b>0 – 255</b>. Η συνάρτηση <b>map()</b> κάνει τη μετατροπή:</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>ledValue = map(potValue, 0, 1023, 0, 255);
+// Μετατρέπει την τιμή potValue από την περιοχή 0 – 1023 στην περιοχή 0 – 255.</pre></div>
+<h3>Η μέθοδος: πίνακας αντιστοίχισης</h3>
+<p>Πριν χρησιμοποιήσουμε τη map(), γράφουμε σε έναν πίνακα ποια τιμή της μίας περιοχής αντιστοιχεί στην άλλη. Έτσι ελέγχουμε ότι βάλαμε σωστά τα όρια:</p>
+<table>
+<thead>
+  <tr><th>potValue (0 – 1023)</th><th>ledValue (0 – 255)</th><th>LED</th></tr>
+</thead>
+<tbody>
+  <tr><td>0</td><td>0</td><td>σβηστό</td></tr>
+  <tr><td>512</td><td>127</td><td>μισή φωτεινότητα</td></tr>
+  <tr><td>1023</td><td>255</td><td>πλήρως αναμμένο</td></tr>
+</tbody>
+</table>
+<div class="box info"><div class="bt">💡 Αντίστροφη αντιστοίχιση</div><p>Αν γράψουμε τα όρια ανάποδα, <code>map(potValue, 0, 1023, 255, 0)</code>, το 0 γίνεται 255 και το 1023 γίνεται 0: όσο γυρίζουμε το κουμπί, το LED <b>σβήνει</b> αντί να ανάβει.</p></div>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Το LED «αναπνέει»</h3>
+<ol>
+  <li>Συνδέστε ένα LED με 220 Ω στο <b>pin 3</b> (~).</li>
+</ol>
+<figure><img src="img/sch_pwm.png" alt="Σχηματικό" style="width:368px"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_pwm_led.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
+<ol start="2">
+  <li>Ανεβάστε το πρόγραμμα. Με δύο for, το LED ανάβει σιγά-σιγά και μετά σβήνει σιγά-σιγά.</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Fade</div><button type="button">Αντιγραφή</button><pre>int led = 3;          // pin PWM (~)
+
+void setup() {
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  for (int b = 0; b &lt;= 255; b++) {     // ανάβει σιγά-σιγά
+    analogWrite(led, b);
+    delay(5);
+  }
+  for (int b = 255; b &gt;= 0; b--) {     // σβήνει σιγά-σιγά
+    analogWrite(led, b);
+    delay(5);
+  }
+}</pre></div>
+<ol start="3">
+  <li>Αλλάξτε το <code>delay(5)</code> σε <code>delay(20)</code>. Τι αλλάζει;</li>
+  <li>Μετακινήστε το LED και το καλώδιο στο <b>pin 4</b> (χωρίς ~) και αλλάξτε το <code>led = 4;</code>. Τι κάνει τώρα το LED;</li>
+</ol>
+<h3>Εφαρμογή 2 – Ρυθμίζω τη φωτεινότητα με το ποτενσιόμετρο</h3>
+<p>Βάλτε πάλι το LED στο <b>pin 3</b> και προσθέστε το ποτενσιόμετρο όπως στην Άσκηση 8: άκρα στα 5V και στη GND, δρομέας στο <b>A0</b>. Αποθηκεύστε το πρόγραμμα με το όνομα <b>fade_led</b>.</p>
+<figure><img src="img/bb_pot_pwm.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
+<div class="codebox"><div class="cap">💾 fade_led</div><button type="button">Αντιγραφή</button><pre>int potpin = A0;      // ποτενσιόμετρο
+int led1pin = 3;      // LED σε pin PWM
+int potvalue;         // Η τιμή του ποτενσιόμετρου (από 0 έως 1023)
+int led1value;        // φωτεινότητα 0 – 255
+
+void setup() {
+  pinMode(led1pin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  potvalue = analogRead(potpin);
+  led1value = map(potvalue, 0, 1023, 0, 255);
+  analogWrite(led1pin, led1value);
+
+  Serial.print(potvalue);        // έλεγχος στη Σειριακή Οθόνη
+  Serial.print("  -&gt;  ");
+  Serial.println(led1value);
+  delay(30);
+}</pre></div>
+<p>Ανοίξτε τη Σειριακή Οθόνη και γυρίστε το κουμπί. Ελέγξτε ότι οι τιμές συμφωνούν με τον πίνακα αντιστοίχισης του Μέρους 2.</p>
+<h3>Εφαρμογή 3 – Δύο LED αντίθετα</h3>
+<p>Προσθέστε ένα δεύτερο LED με 220 Ω στο <b>pin 5</b> (~). Η φωτεινότητά του πρέπει να αλλάζει <b>αντίθετα</b> από το πρώτο: όταν το LED 1 ανάβει, το LED 2 σβήνει.</p>
+<figure><img src="img/sch_pot_2pwm.png" alt="Σχηματικό" style="width:870px"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_pot_2pwm.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
+<ol>
+  <li>Ορίστε δύο νέες μεταβλητές: <code>int led2pin = 5;</code> και <code>int led2value;</code>.</li>
+  <li>Στη setup() προσθέστε <code>pinMode(led2pin, OUTPUT);</code>.</li>
+  <li>Στη loop(), μετά τη γραμμή του led1value, προσθέστε τις δύο γραμμές:</li>
+</ol>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>  led2value = map(potvalue, 0, 1023, 255, 0);   // ανάποδα όρια
+  analogWrite(led2pin, led2value);</pre></div>
+<ol start="4">
+  <li>Ανεβάστε και γυρίστε το κουμπί. Στη μέση της διαδρομής, πώς είναι τα δύο LED;</li>
+</ol>
+<h3>Tinkercad (αν περισσέψει χρόνος ή για το σπίτι)</h3>
+<p>Φτιάξτε την Εφαρμογή 3 στο Tinkercad. Στην προσομοίωση, κάντε κλικ στο ποτενσιόμετρο και γυρίστε το με το ποντίκι: η φωτεινότητα των LED αλλάζει.</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>PWM</td><td>Το pin ανάβει και σβήνει πολύ γρήγορα. Όσο περισσότερο χρόνο μένει αναμμένο, τόσο πιο φωτεινό βλέπουμε το LED.</td></tr>
+  <tr><td>Pin PWM</td><td>Είναι οι 3, 5, 6, 9, 10 και 11. Έχουν το σύμβολο ~ πάνω στην πλακέτα.</td></tr>
+  <tr><td><code>analogWrite(pin, 0 – 255);</code></td><td>Με τιμή 0 το LED είναι σβηστό. Με τιμή 255 είναι πλήρως αναμμένο.</td></tr>
+  <tr><td><code>map(x, 0, 1023, 0, 255)</code></td><td>Μετατρέπει μια τιμή από την περιοχή 0 – 1023 στην περιοχή 0 – 255.</td></tr>
+  <tr><td><code>map(x, 0, 1023, 255, 0)</code></td><td>Κάνει την ίδια μετατροπή ανάποδα: το 0 γίνεται 255 και το 1023 γίνεται 0.</td></tr>
+  <tr><td>analogRead / analogWrite</td><td>Η analogRead δίνει τιμές από 0 έως 1023. Η analogWrite δέχεται τιμές από 0 έως 255.</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+
+// Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
+if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
+  var lastH = 0;
+  var post = function () {
+    var m = document.querySelector('main') || document.body;
+    var h = Math.ceil(m.getBoundingClientRect().bottom + window.scrollY + 8);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { window.parent.postMessage({ qzHeight: h }, '*'); } catch (e) {}
+  };
+  try { new ResizeObserver(post).observe(document.querySelector('main') || document.body); } catch (e) { setInterval(post, 1000); }
+  window.addEventListener('load', post);
+  post();
+}
+</script>
+</body>
+</html>
