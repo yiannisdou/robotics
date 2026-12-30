@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Εργαστηριακή Άσκηση 3 – Έλεγχος LED με Arduino</title>
+<title>Εργαστηριακή Άσκηση 3 – Το LED: ανάβω, σβήνω, αναβοσβήνω</title>
 <style>
 :root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
 *{box-sizing:border-box}
@@ -41,12 +41,14 @@ figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
 ol,ul{padding-left:26px}li{margin:3px 0}
 .foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
 @media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
 </style>
 </head>
 <body>
 <main>
 <div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
-<div class="title"><h1>Εργαστηριακή Άσκηση 3</h1><p>Έλεγχος LED με Arduino</p></div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 3</h1><p>Το LED: ανάβω, σβήνω, αναβοσβήνω</p></div>
 
 <!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
 <table class="goals">
@@ -66,7 +68,7 @@ ol,ul{padding-left:26px}li{margin:3px 0}
 </ul>
 <h2>Μέρος 1 – Το εξάρτημα: LED</h2>
 <p>Το <b>LED</b> (Light Emitting Diode – δίοδος εκπομπής φωτός) είναι μια δίοδος που <b>ανάβει</b> όταν περνά ρεύμα από μέσα της. Όπως κάθε δίοδος, έχει <b>πολικότητα</b>: περνά ρεύμα μόνο προς μία κατεύθυνση. Αν τη συνδέσουμε ανάποδα, δεν ανάβει.</p>
-<figure><img src="img/led_parts.png" alt="led_parts" style="width:368px" loading="lazy"></figure>
+<figure><img src="img/led_parts.png" alt="led_parts" style="width:368px"></figure>
 <table>
 <thead>
   <tr><th>Ακροδέκτης</th><th>Πώς τον αναγνωρίζω</th></tr>
@@ -77,11 +79,11 @@ ol,ul{padding-left:26px}li{margin:3px 0}
 </tbody>
 </table>
 <p>Το σύμβολο του LED στα κυκλώματα:</p>
-<figure><img src="img/led_symbol.png" alt="led_symbol" style="width:528px" loading="lazy"></figure>
+<figure><img src="img/led_symbol.png" alt="led_symbol" style="width:528px"></figure>
 <div class="box warn"><div class="bt">⚠️ Πάντα με αντίσταση!</div><p>Το LED <b>δεν</b> συνδέεται ποτέ απευθείας στο Arduino. Χωρίς αντίσταση περνά πολύ ρεύμα και το LED (ή το Arduino) καταστρέφεται.</p><p>Στο εργαστήριο βάζουμε πάντα <b>αντίσταση 220 Ω</b> σε σειρά με κάθε LED. Έτσι περνά ρεύμα περίπου 15 mA και το LED ανάβει καλά.</p></div>
 <h3>Πώς είναι ενωμένο το breadboard</h3>
 <p>Στο breadboard (πλακέτα δοκιμών) τοποθετούμε τα εξαρτήματα χωρίς κόλληση. Πρέπει να ξέρουμε ποιες τρύπες είναι ενωμένες μεταξύ τους:</p>
-<figure><img src="img/breadboard.png" alt="breadboard" style="width:860px" loading="lazy"></figure>
+<figure><img src="img/breadboard.png" alt="breadboard" style="width:860px"></figure>
 <h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
 <h3>Η δομή κάθε προγράμματος</h3>
 <p>Κάθε πρόγραμμα Arduino (λέγεται <b>sketch</b>) έχει δύο υποχρεωτικά μέρη:</p>
@@ -146,15 +148,15 @@ void setup() {
 </tbody>
 </table>
 <p>Παράδειγμα: το διάγραμμα ροής του Blink. Κάθε ορθογώνιο γίνεται <b>μία εντολή</b> στον κώδικα. Το βέλος που γυρίζει προς τα επάνω δείχνει ότι η loop() ξεκινά ξανά από την αρχή.</p>
-<figure><img src="img/flow_blink.png" alt="flow_blink" style="width:368px" loading="lazy"></figure>
+<figure><img src="img/flow_blink.png" alt="flow_blink" style="width:368px"></figure>
 <p>Στο επόμενο μάθημα θα μάθουμε και τον <b>ρόμβο</b>, για τις ερωτήσεις με απάντηση ναι ή όχι.</p>
 <h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
 <h3>Εφαρμογή 1 – Ένα εξωτερικό LED</h3>
 <ol>
   <li>Συνδέστε ένα κόκκινο LED με αντίσταση 220 Ω στο <b>pin 13</b>, όπως στο σχήμα. Το μακρύ ποδαράκι προς την αντίσταση, το κοντό στη <b>GND</b>.</li>
 </ol>
-<figure><img src="img/sch_led13.png" alt="Σχηματικό" style="width:320px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
-<figure><img src="img/bb_led13.png" alt="Στο breadboard" style="width:576px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/sch_led13.png" alt="Σχηματικό" style="width:320px"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_led13.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
 <ol start="2">
   <li>Ανοίξτε νέο πρόγραμμα: <b>File → New Sketch</b>. Σβήστε ό,τι υπάρχει και γράψτε τον κώδικα:</li>
 </ol>
@@ -177,8 +179,8 @@ void loop() {
 </ol>
 <h3>Εφαρμογή 2 – Δύο LED που ανάβουν εναλλάξ</h3>
 <p>Βάλτε το κόκκινο LED πίσω στο <b>pin 13</b> και προσθέστε ένα πράσινο LED με αντίσταση 220 Ω στο <b>pin 12</b>. Γράψτε το πρόγραμμα σε νέο sketch (<b>File → New Sketch</b>) και ανεβάστε το.</p>
-<figure><img src="img/two_leds.png" alt="Σχηματικό" style="width:528px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
-<figure><img src="img/bb_2led.png" alt="Στο breadboard" style="width:576px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/two_leds.png" alt="Σχηματικό" style="width:528px"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_2led.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
 <div class="codebox"><div class="cap">💾 Dyo_LED</div><button type="button">Αντιγραφή</button><pre>void setup() {
   pinMode(13, OUTPUT);
   pinMode(12, OUTPUT);
@@ -222,7 +224,7 @@ void loop() {
   // 2ο φλας και παύση 1 s
   // ... γράψτε εδώ τις 4 γραμμές
 }</pre></div>
-<div class="box tc"><div class="bt">💻 Tinkercad</div><p>Το Tinkercad θα το γνωρίσουμε στην <b>Άσκηση 5</b>. Από εκεί και πέρα μπορείτε να ξαναφτιάξετε αυτό το κύκλωμα στον υπολογιστή για εξάσκηση.</p></div>
+<div class="box tc"><div class="bt">💻 Tinkercad</div><p>Το Tinkercad θα το γνωρίσουμε στην <b>Άσκηση 5</b>. Από εκεί και πέρα μπορείτε να ξαναφτιάξετε αυτό το κύκλωμα στον υπολογιστή, για εξάσκηση ή αν χάσατε το μάθημα.</p></div>
 <h2>Τι μάθαμε σήμερα</h2>
 <table>
 <thead>
@@ -269,6 +271,7 @@ document.querySelectorAll('.codebox').forEach(function(b){
 })();
 // Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
 if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
   var lastH = 0;
   var post = function () {
     var m = document.querySelector('main') || document.body;
