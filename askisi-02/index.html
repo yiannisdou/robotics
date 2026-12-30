@@ -41,6 +41,8 @@ figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
 ol,ul{padding-left:26px}li{margin:3px 0}
 .foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
 @media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
 </style>
 </head>
 <body>
@@ -64,14 +66,14 @@ ol,ul{padding-left:26px}li{margin:3px 0}
 </ul>
 <h2>Μέρος 1 – Η συσκευή: σύνδεση του Arduino στον υπολογιστή</h2>
 <p>Το Arduino συνδέεται στον υπολογιστή με <b>καλώδιο USB</b>. Το καλώδιο κάνει δύο δουλειές: <b>τροφοδοτεί</b> την πλακέτα και <b>μεταφέρει το πρόγραμμα</b> από τον υπολογιστή στο Arduino.</p>
-<figure><img src="img/ide_board.png" alt="ide_board" style="width:608px" loading="lazy"></figure>
+<figure><img src="img/ide_board.png" alt="ide_board" style="width:608px"></figure>
 <p>Όταν συνδέσουμε την πλακέτα, ανάβει το LED <b>ON</b> και τα Windows της δίνουν μια <b>θύρα COM</b> (π.χ. COM4). Τον αριθμό τον βλέπουμε στη <b>Διαχείριση Συσκευών → Θύρες (COM &amp; LPT)</b>. Σε κάθε υπολογιστή μπορεί να είναι διαφορετικός.</p>
-<figure><img src="img/ide_devmgr.png" alt="ide_devmgr" style="width:480px" loading="lazy"></figure>
+<figure><img src="img/ide_devmgr.png" alt="ide_devmgr" style="width:480px"></figure>
 <h2>Μέρος 2 – Το λογισμικό: Arduino IDE</h2>
 <p>Το <b>Arduino IDE</b> είναι το πρόγραμμα με το οποίο γράφουμε τον κώδικα και τον στέλνουμε στο Arduino. Ένα πρόγραμμα του Arduino λέγεται <b>sketch</b> και αποθηκεύεται σε αρχείο με κατάληξη <b>.ino</b>.</p>
 <div class="box warn"><div class="bt">⚠️ Προσοχή: τα μενού είναι στα αγγλικά</div><p>Το Arduino IDE δεν έχει ελληνικά μενού. Στον πίνακα θα βρεις τι σημαίνει το καθένα.</p></div>
 <h3>Το παράθυρο του IDE</h3>
-<figure><img src="img/ide_window.png" alt="ide_window" style="width:832px" loading="lazy"></figure>
+<figure><img src="img/ide_window.png" alt="ide_window" style="width:832px"></figure>
 <h3>Τα κουμπιά που χρησιμοποιούμε συνέχεια</h3>
 <table>
 <thead>
@@ -102,11 +104,11 @@ ol,ul{padding-left:26px}li{margin:3px 0}
 <ul>
   <li><b>Tools → Board → Arduino AVR Boards → Arduino Uno</b></li>
 </ul>
-<figure><img src="img/ide_board_menu.png" alt="ide_board_menu" style="width:752px" loading="lazy"></figure>
+<figure><img src="img/ide_board_menu.png" alt="ide_board_menu" style="width:752px"></figure>
 <ul>
   <li><b>Tools → Port →</b> η θύρα COM του Arduino (π.χ. COM4)</li>
 </ul>
-<figure><img src="img/ide_port_menu.png" alt="ide_port_menu" style="width:752px" loading="lazy"></figure>
+<figure><img src="img/ide_port_menu.png" alt="ide_port_menu" style="width:752px"></figure>
 <h3>Τα μηνύματα κάτω από τον κώδικα</h3>
 <p>Στο κάτω μέρος του παραθύρου (<b>Output</b>) εμφανίζονται μηνύματα. Τα πιο σημαντικά:</p>
 <table>
@@ -205,6 +207,7 @@ document.querySelectorAll('.codebox').forEach(function(b){
 })();
 // Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
 if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
   var lastH = 0;
   var post = function () {
     var m = document.querySelector('main') || document.body;
