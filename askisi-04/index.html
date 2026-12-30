@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Εργαστηριακή Άσκηση 4 – Σύνδεση push button σε Arduino</title>
+<title>Εργαστηριακή Άσκηση 4 – Το μπουτόν: το Arduino «διαβάζει» μια είσοδο</title>
 <style>
 :root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
 *{box-sizing:border-box}
@@ -41,12 +41,14 @@ figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
 ol,ul{padding-left:26px}li{margin:3px 0}
 .foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
 @media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
 </style>
 </head>
 <body>
 <main>
 <div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
-<div class="title"><h1>Εργαστηριακή Άσκηση 4</h1><p>Σύνδεση push button σε Arduino</p></div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 4</h1><p>Το μπουτόν: το Arduino «διαβάζει» μια είσοδο</p></div>
 
 <!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
 <table class="goals">
@@ -68,8 +70,8 @@ ol,ul{padding-left:26px}li{margin:3px 0}
 <div class="box prev"><div class="bt">📌 Χρειάζεσαι από την Άσκηση 3</div><p><code>pinMode(pin, OUTPUT);</code>   <code>digitalWrite(pin, HIGH / LOW);</code>   <code>delay(ms);</code>   μεταβλητές <code>int</code>   διάγραμμα ροής</p></div>
 <h2>Μέρος 1 – Το εξάρτημα: μπουτόν</h2>
 <p>Το <b>μπουτόν</b> είναι ένας διακόπτης που κλείνει <b>μόνο όσο τον πατάμε</b>. Όταν τον αφήνουμε, ανοίγει ξανά. Το μπουτόν του εργαστηρίου έχει 4 ποδαράκια, ενωμένα ανά δύο:</p>
-<figure><img src="img/button_parts.png" alt="button_parts" style="width:752px" loading="lazy"></figure>
-<div class="box info"><div class="bt">💡 Πώς το τοποθετώ στο breadboard</div><p>Βάζουμε το μπουτόν <b>πάνω από το κανάλι</b> στη μέση του breadboard. Έτσι τα ποδαράκια 1–2 βρίσκονται στο επάνω μισό και τα 3–4 στο κάτω μισό, και δεν βραχυκυκλώνονται.</p></div>
+<figure><img src="img/button_parts.png" alt="button_parts" style="width:752px"></figure>
+<div class="box info"><div class="bt">💡 Πώς το τοποθετώ στο breadboard</div><p>Βάζουμε το μπουτόν <b>πάνω από το κανάλι</b> στη μέση του breadboard, με τα ποδαράκια πάνω-κάτω. Τα δύο ποδαράκια κάθε στήλης (1–2 αριστερά, 3–4 δεξιά) είναι πάντα ενωμένα, οπότε ενώνουν τα δύο μισά του breadboard. Όταν πατάμε, ενώνεται η αριστερή στήλη με τη δεξιά.</p><p>Γι’ αυτό τα 5 V πάνε στη μία στήλη του μπουτόν και το pin 2 με την 10 kΩ στην άλλη. Αν το μπουτόν μπει στραμμένο 90°, τα ποδαράκια που ενώνει ο διακόπτης πέφτουν στην ίδια στήλη του breadboard και το Arduino διαβάζει HIGH συνέχεια, σαν να είναι πατημένο.</p></div>
 <h3>Τι «βλέπει» το Arduino</h3>
 <p>Το μπουτόν συνδέεται σε ένα pin του Arduino που λειτουργεί ως <b>είσοδος</b> (εδώ το <b>pin 2</b>):</p>
 <table>
@@ -81,7 +83,7 @@ ol,ul{padding-left:26px}li{margin:3px 0}
   <tr><td>αφημένο</td><td>0 V</td><td>LOW</td></tr>
 </tbody>
 </table>
-<figure><img src="img/pulldown.png" alt="pulldown" style="width:200px" loading="lazy"></figure>
+<figure><img src="img/pulldown.png" alt="pulldown" style="width:368px"></figure>
 <div class="box info"><div class="bt">💡 Γιατί χρειάζεται η αντίσταση 10 kΩ (pull-down);</div><p>Όταν το μπουτόν είναι αφημένο, η αντίσταση συνδέει το pin 2 με τη <b>γείωση (0 V)</b>, ώστε το Arduino να διαβάζει σίγουρα <b>LOW</b>.</p><p>Χωρίς αυτήν, το pin «κρέμεται» στον αέρα και το Arduino διαβάζει τυχαία HIGH ή LOW. Στο εργαστήριο βάζουμε πάντα <b>10 kΩ</b>.</p></div>
 <h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
 <table>
@@ -102,20 +104,20 @@ buttonState = digitalRead(2);     // διάβασε το μπουτόν</pre></d
 <h3>Η απόφαση: if…else</h3>
 <div class="codebox"><button type="button">Αντιγραφή</button><pre>if (buttonState == HIGH) {        // ΑΝ το μπουτόν είναι πατημένο
   digitalWrite(13, HIGH);         //    άναψε το LED
-} else {                          // ΑΛΛΙΩΣ
+} else {                          // ΑΛΛΙΩΣ (το μπουτόν είναι αφημένο)
   digitalWrite(13, LOW);          //    σβήσε το LED
 }</pre></div>
 <div class="box warn"><div class="bt">⚠️ Προσοχή: δύο ίσον ==</div><p>Στη συνθήκη του if γράφουμε <b>==</b> (δύο ίσον), που σημαίνει «είναι ίσο με;».</p><p>Το <b>=</b> (ένα ίσον) σημαίνει «βάλε την τιμή», όπως στο <code>buttonState = digitalRead(2);</code>. Αν γράψουμε ένα ίσον μέσα στο if, το πρόγραμμα δεν θα δουλεύει σωστά.</p></div>
 <h3>Η μέθοδος: ο ρόμβος στο διάγραμμα ροής</h3>
 <p>Μια ερώτηση με απάντηση <b>ναι ή όχι</b> σχεδιάζεται με <b>ρόμβο</b>. Από τον ρόμβο βγαίνουν δύο βέλη: ένα για το «ναι» και ένα για το «όχι». Ο ρόμβος γίνεται στον κώδικα <b>if…else</b>.</p>
-<figure><img src="img/flow_button.png" alt="flow_button" style="width:448px" loading="lazy"></figure>
+<figure><img src="img/flow_button.png" alt="flow_button" style="width:560px"></figure>
 <h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
 <h3>Εφαρμογή 1 – Το LED ανάβει όσο πατάμε το μπουτόν</h3>
 <ol>
-  <li>Συνδέστε το μπουτόν στο <b>pin 2</b> με την αντίσταση 10 kΩ προς τη GND, και ένα LED με 220 Ω στο <b>pin 13</b>, όπως στο σχήμα.</li>
+  <li>Συνδέστε το μπουτόν όπως στο σχήμα. Τα <b>5 V</b> πάνε στη μία στήλη του μπουτόν. Το <b>pin 2</b> και η αντίσταση <b>10 kΩ</b> (που πάει προς τη GND) πάνε στην <b>άλλη</b> στήλη. Βάλτε και ένα LED με 220 Ω στο <b>pin 13</b>.</li>
 </ol>
-<figure><img src="img/sch_btn_led.png" alt="Σχηματικό" style="width:640px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
-<figure><img src="img/bb_btn_led.png" alt="Στο breadboard" style="width:870px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/sch_btn_led.png" alt="Σχηματικό" style="width:640px"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_btn_led.png" alt="Στο breadboard" style="width:870px"><figcaption>Στο breadboard</figcaption></figure>
 <ol start="2">
   <li>Ανοίξτε νέο sketch (<b>File → New Sketch</b>), γράψτε τον κώδικα και ανεβάστε τον (<b>Upload</b>).</li>
 </ol>
@@ -131,10 +133,10 @@ void setup() {
 void loop() {
   buttonState = digitalRead(button);   // διάβασε το μπουτόν
 
-  if (buttonState == HIGH) {           // πατημένο;
-    digitalWrite(led, HIGH);           // ναι: άναψε
+  if (buttonState == HIGH) {           // Είναι πατημένο το μπουτόν;
+    digitalWrite(led, HIGH);           // Αν ναι, άναψε το LED.
   } else {
-    digitalWrite(led, LOW);            // όχι: σβήσε
+    digitalWrite(led, LOW);            // Αν όχι, σβήσε το LED.
   }
 }</pre></div>
 <ol start="3">
@@ -153,8 +155,8 @@ void loop() {
   <tr><td>αφημένο</td><td>ανάβει το <b>κόκκινο</b>, σβήνει το πράσινο</td></tr>
 </tbody>
 </table>
-<figure><img src="img/sch_btn_2led.png" alt="Σχηματικό" style="width:752px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
-<figure><img src="img/bb_btn_2led.png" alt="Στο breadboard" style="width:870px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/sch_btn_2led.png" alt="Σχηματικό" style="width:752px"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_btn_2led.png" alt="Στο breadboard" style="width:870px"><figcaption>Στο breadboard</figcaption></figure>
 <p>Συμπληρώστε το πρόγραμμα:</p>
 <div class="codebox"><div class="cap">💾 Mpouton_2LED</div><button type="button">Αντιγραφή</button><pre>int button = 2;
 int rled = 13;        // κόκκινο
@@ -189,10 +191,10 @@ void loop() {
 </table>
 <div class="box warn"><div class="bt">⚠️ Προσοχή: ανάποδη λογική</div><p>Με INPUT_PULLUP το <b>πατημένο</b> μπουτόν δίνει <b>LOW</b>, ανάποδα από την pull-down. Γι’ αυτό στο if ελέγχουμε <code>== LOW</code>.</p></div>
 <ol>
-  <li>Βγάλτε την αντίσταση 10 kΩ και το καλώδιο των 5 V. Συνδέστε το άλλο ποδαράκι του μπουτόν στη γραμμή <b>−</b> (GND), όπως στο σχήμα. Κρατήστε μόνο το κόκκινο LED στο pin 13.</li>
+  <li>Βγάλτε την αντίσταση 10 kΩ και τα κόκκινα καλώδια των 5 V. Συνδέστε τη μία στήλη του μπουτόν στη γραμμή <b>−</b> (GND) και το pin 2 στην άλλη στήλη, όπως στο σχήμα. Κρατήστε μόνο το κόκκινο LED στο pin 13.</li>
 </ol>
-<figure><img src="img/sch_btn_pullup.png" alt="Σχηματικό" style="width:688px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
-<figure><img src="img/bb_btn_pullup.png" alt="Στο breadboard" style="width:870px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/sch_btn_pullup.png" alt="Σχηματικό" style="width:688px"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_btn_pullup.png" alt="Στο breadboard" style="width:870px"><figcaption>Στο breadboard</figcaption></figure>
 <ol start="2">
   <li>Ανεβάστε το πρόγραμμα. Το LED πρέπει να ανάβει <b>όσο πατάμε</b> το μπουτόν.</li>
 </ol>
@@ -208,7 +210,7 @@ void setup() {
 void loop() {
   buttonState = digitalRead(button);
 
-  if (buttonState == LOW) {        // LOW = πατημένο!
+  if (buttonState == LOW) {        // Με INPUT_PULLUP, το LOW σημαίνει ότι το μπουτόν είναι πατημένο.
     digitalWrite(led, HIGH);
   } else {
     digitalWrite(led, LOW);
@@ -224,13 +226,13 @@ void loop() {
   <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
 </thead>
 <tbody>
-  <tr><td><code>pinMode(pin, INPUT);</code></td><td>ορίζει το pin ως είσοδο (με εξωτερική pull-down 10 kΩ)</td></tr>
-  <tr><td><code>pinMode(pin, INPUT_PULLUP);</code></td><td>είσοδος με εσωτερική pull-up: πατημένο = LOW</td></tr>
-  <tr><td><code>digitalRead(pin)</code></td><td>διαβάζει την είσοδο: HIGH ή LOW</td></tr>
-  <tr><td><code>if (…) {…} else {…}</code></td><td>αν ισχύει κάνε αυτό, αλλιώς κάνε το άλλο</td></tr>
-  <tr><td><code>==</code></td><td>σύγκριση «είναι ίσο με;» (δύο ίσον)</td></tr>
-  <tr><td>Μπουτόν</td><td>πατημένο = HIGH, αφημένο = LOW, με pull-down 10 kΩ</td></tr>
-  <tr><td>Ρόμβος</td><td>ερώτηση ναι/όχι στο διάγραμμα ροής → if…else στον κώδικα</td></tr>
+  <tr><td><code>pinMode(pin, INPUT);</code></td><td>Ορίζει το pin ως είσοδο. Χρειάζεται εξωτερική αντίσταση pull-down 10 kΩ.</td></tr>
+  <tr><td><code>pinMode(pin, INPUT_PULLUP);</code></td><td>Ορίζει το pin ως είσοδο με εσωτερική αντίσταση pull-up. Όταν πατάμε το μπουτόν, διαβάζει LOW.</td></tr>
+  <tr><td><code>digitalRead(pin)</code></td><td>Διαβάζει την είσοδο και δίνει HIGH ή LOW.</td></tr>
+  <tr><td><code>if (…) {…} else {…}</code></td><td>Αν ισχύει η συνθήκη, εκτελεί τις εντολές του if. Αν δεν ισχύει, εκτελεί τις εντολές του else.</td></tr>
+  <tr><td><code>==</code></td><td>Συγκρίνει δύο τιμές και ρωτά: «είναι ίσο με;». Γράφεται με δύο ίσον.</td></tr>
+  <tr><td>Μπουτόν</td><td>Με αντίσταση pull-down 10 kΩ, το πατημένο μπουτόν δίνει HIGH και το αφημένο δίνει LOW.</td></tr>
+  <tr><td>Ρόμβος</td><td>Στο διάγραμμα ροής δείχνει μια ερώτηση με απάντηση ναι ή όχι. Στον κώδικα γίνεται if…else.</td></tr>
 </tbody>
 </table>
 <!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
@@ -262,6 +264,7 @@ document.querySelectorAll('.codebox').forEach(function(b){
 })();
 // Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
 if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
   var lastH = 0;
   var post = function () {
     var m = document.querySelector('main') || document.body;
