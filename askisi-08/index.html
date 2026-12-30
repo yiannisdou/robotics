@@ -136,7 +136,7 @@ potValue = analogRead(potPin);   // Δίνει μια τιμή από 0 έως 1
   <li>Συνδέστε το ποτενσιόμετρο: το ένα άκρο στα <b>5V</b>, το άλλο στη <b>GND</b> και τον <b>δρομέα</b> (μεσαίο ακροδέκτη) στο <b>A0</b>.</li>
 </ol>
 <figure><img src="img/sch_pot.png" alt="Σχηματικό" style="width:320px"><figcaption>Σχηματικό</figcaption></figure>
-<figure><img src="img/bb_pot.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/bb_pot.png" alt="Στο breadboard" style="width:700px"><figcaption>Στο breadboard</figcaption></figure>
 <ol start="2">
   <li>Γράψτε και ανεβάστε το πρόγραμμα:</li>
 </ol>
@@ -174,7 +174,7 @@ Serial.println(volts);</pre></div>
 <h3>Εφαρμογή 4 – Ανάβω ένα LED πάνω από ένα κατώφλι</h3>
 <p>Προσθέστε ένα LED με 220 Ω στο <b>pin 13</b>. Το LED πρέπει να ανάβει όταν η τιμή είναι <b>μεγαλύτερη από 512</b>, δηλαδή όταν το κουμπί έχει περάσει τη μέση.</p>
 <figure><img src="img/sch_pot_led.png" alt="Σχηματικό" style="width:870px"><figcaption>Σχηματικό</figcaption></figure>
-<figure><img src="img/bb_pot_led.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/bb_pot_led.png" alt="Στο breadboard" style="width:700px"><figcaption>Στο breadboard</figcaption></figure>
 <div class="codebox"><div class="cap">💾 Pot_LED</div><button type="button">Αντιγραφή</button><pre>int potPin = A0;
 int led = 13;
 int potValue;
