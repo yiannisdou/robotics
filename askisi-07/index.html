@@ -41,6 +41,8 @@ figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
 ol,ul{padding-left:26px}li{margin:3px 0}
 .foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
 @media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
 </style>
 </head>
 <body>
@@ -64,12 +66,12 @@ ol,ul{padding-left:26px}li{margin:3px 0}
   <li>Breadboard και καλώδια σύνδεσης</li>
   <li>6 LED (ίδιου χρώματος) και 6 αντιστάσεις 220 Ω</li>
 </ul>
-<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p><code>pinMode(),</code>   <code>digitalWrite(),</code>   <code>delay(),</code>   μεταβλητές <code>int,</code>   <code>while,</code> (Άσκηση 6)   διάγραμμα ροής με ρόμβο</p></div>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p><code>pinMode()</code>   <code>digitalWrite()</code>   <code>delay()</code>   μεταβλητές <code>int</code>   <code>while</code> (Άσκηση 6)   διάγραμμα ροής με ρόμβο</p></div>
 <h2>Μέρος 1 – Τα εξαρτήματα: μια σειρά από 6 LED</h2>
 <p>Το «τρεχαντήρι» είναι μια σειρά από LED όπου ανάβει <b>ένα τη φορά</b> και μετά το επόμενο. Το μάτι βλέπει μια <b>κουκίδα φωτός που τρέχει</b>, όπως στις διαφημιστικές πινακίδες ή στο αυτοκίνητο της σειράς Knight Rider.</p>
 <p>Συνδέουμε 6 LED, το καθένα με τη δική του αντίσταση 220 Ω, στα <b>διαδοχικά pin 8 έως 13</b>. Επειδή τα pin είναι διαδοχικοί αριθμοί, μπορούμε να τα χειριστούμε με <b>έναν μετρητή</b> που μετράει από το 8 ως το 13.</p>
-<figure><img src="img/sch_6led.png" alt="Σχηματικό" style="width:860px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
-<figure><img src="img/bb_6led.png" alt="Στο breadboard" style="width:870px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/sch_6led.png" alt="Σχηματικό" style="width:860px"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_6led.png" alt="Στο breadboard" style="width:608px"><figcaption>Στο breadboard</figcaption></figure>
 <h2>Μέρος 2 – Η νέα εντολή και η μέθοδος</h2>
 <h3>Χωρίς for: πολλές ίδιες γραμμές</h3>
 <p>Για να ορίσουμε 6 pin ως εξόδους, χωρίς for, γράφουμε 6 σχεδόν ίδιες γραμμές:</p>
@@ -81,7 +83,7 @@ pinMode(12, OUTPUT);
 pinMode(13, OUTPUT);</pre></div>
 <h3>Με for: μία γραμμή που επαναλαμβάνεται</h3>
 <div class="codebox"><button type="button">Αντιγραφή</button><pre>for (int led = 8; led &lt;= 13; led++) {
-  pinMode(led, OUTPUT);       // εκτελείται για led = 8, 9, 10, 11, 12, 13
+  pinMode(led, OUTPUT);       // Εκτελείται 6 φορές: για led = 8, 9, 10, 11, 12 και 13.
 }</pre></div>
 <p>Η εντολή <b>for</b> επαναλαμβάνει τις εντολές μέσα στις αγκύλες, <b>μετρώντας</b> τις επαναλήψεις με μια μεταβλητή-μετρητή. Μέσα στην παρένθεση έχει <b>τρία μέρη</b>, χωρισμένα με ερωτηματικό:</p>
 <table>
@@ -89,8 +91,8 @@ pinMode(13, OUTPUT);</pre></div>
   <tr><th>Μέρος</th><th>Παράδειγμα</th><th>Τι κάνει</th></tr>
 </thead>
 <tbody>
-  <tr><td>1. Αρχική τιμή</td><td><code>int led = 8</code></td><td>ο μετρητής ξεκινά από το 8 (μία φορά, στην αρχή)</td></tr>
-  <tr><td>2. Συνθήκη</td><td><code>led &lt;= 13</code></td><td>όσο ισχύει, η επανάληψη συνεχίζει</td></tr>
+  <tr><td>1. Αρχική τιμή</td><td><code>int led = 8</code></td><td>Ο μετρητής παίρνει την τιμή 8. Αυτό γίνεται μία φορά, στην αρχή.</td></tr>
+  <tr><td>2. Συνθήκη</td><td><code>led &lt;= 13</code></td><td>Όσο ισχύει η συνθήκη, η επανάληψη συνεχίζει.</td></tr>
   <tr><td>3. Βήμα</td><td><code>led++</code></td><td>μετά από κάθε επανάληψη ο μετρητής αυξάνεται κατά 1</td></tr>
 </tbody>
 </table>
@@ -121,20 +123,20 @@ pinMode(13, OUTPUT);</pre></div>
   <tr><td>2η</td><td>9</td><td>ναι</td><td>ανάβει 0,2 s το LED στο pin 9</td></tr>
   <tr><td>…</td><td>…</td><td>…</td><td>…</td></tr>
   <tr><td>6η</td><td>13</td><td>ναι</td><td>ανάβει 0,2 s το LED στο pin 13</td></tr>
-  <tr><td>—</td><td>14</td><td>όχι</td><td>τέλος του for· η loop() ξαναρχίζει</td></tr>
+  <tr><td>—</td><td>14</td><td>όχι</td><td>Το for τελειώνει και η loop() ξαναρχίζει.</td></tr>
 </tbody>
 </table>
 <div class="box ok"><div class="bt">✔️ Θυμήσου</div><p>Η τελευταία τιμή του μετρητή (<b>14</b>) <b>δεν</b> εκτελεί τις εντολές: η συνθήκη είναι πια ψευδής και το for τελειώνει.</p></div>
 <h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
 <h3>Εφαρμογή 1 – Κύκλωμα και έλεγχος</h3>
 <ol>
-  <li>Συνδέστε τα 6 LED με τις αντιστάσεις τους στα pin 8 έως 13, όπως στο σχήμα. Όλες οι κάθοδοι στη γραμμή − του breadboard.</li>
+  <li>Συνδέστε τα 6 LED με τις αντιστάσεις τους στα pin 8 έως 13, όπως στο σχήμα. Όλες οι κάθοδοι συνδέονται στη γραμμή − του breadboard.</li>
   <li>Ανεβάστε το πρόγραμμα ελέγχου: πρέπει να ανάψουν και τα 6 LED. Αν κάποιο δεν ανάβει, ελέγξτε τη φορά του και το καλώδιό του.</li>
 </ol>
 <div class="codebox"><div class="cap">💾 Elegxos_6LED</div><button type="button">Αντιγραφή</button><pre>void setup() {
   for (int led = 8; led &lt;= 13; led++) {
     pinMode(led, OUTPUT);
-    digitalWrite(led, HIGH);    // έλεγχος: ανάβουν όλα
+    digitalWrite(led, HIGH);    // Δοκιμή: ανάβουν όλα τα LED.
   }
 }
 
@@ -144,16 +146,16 @@ void loop() {
 <p>Συμπληρώστε τα κενά (____) και ανεβάστε. Αποθηκεύστε ως <b>led_shift_left</b>.</p>
 <div class="codebox"><div class="cap">💾 led_shift_left</div><button type="button">Αντιγραφή</button><pre>void setup() {
   for (int led = ____; led &lt;= ____; led++) {   // pin 8 έως 13
-    pinMode(led, ________);                     // έξοδοι
-    digitalWrite(led, ____);                    // όλα σβηστά
+    pinMode(led, ________);                     // Τα pin γίνονται έξοδοι.
+    digitalWrite(led, ____);                    // Στην αρχή όλα τα LED είναι σβηστά.
   }
 }
 
 void loop() {
   for (int led = ____; led &lt;= ____; led++) {
-    digitalWrite(led, ____);                    // άναψε
+    digitalWrite(led, ____);                    // άναψε το LED
     delay(200);
-    digitalWrite(led, ____);                    // σβήσε
+    digitalWrite(led, ____);                    // σβήσε το LED
   }
 }</pre></div>
 <p>Δοκιμάστε <code>delay(50)</code> και <code>delay(500)</code>. Πώς αλλάζει η ταχύτητα της κουκίδας;</p>
@@ -162,10 +164,10 @@ void loop() {
 <h3>Εφαρμογή 4 – Knight Rider: πέρα-δώθε</h3>
 <p>Η κουκίδα πηγαίνει από το 8 στο 13 και <b>επιστρέφει</b> από το 13 στο 8, συνέχεια. Μέσα στη loop() βάλτε <b>δύο for, το ένα μετά το άλλο</b>: το for της Εφαρμογής 2 και το for της Εφαρμογής 3. Αποθηκεύστε ως <b>led_Knight_rider</b>.</p>
 <div class="codebox"><div class="cap">💾 led_Knight_rider</div><button type="button">Αντιγραφή</button><pre>void loop() {
-  for (int led = 8; led &lt;= 13; led++) {   // πήγαινε
+  for (int led = 8; led &lt;= 13; led++) {   // Η κουκίδα πηγαίνει από το 8 στο 13.
     // ... όπως στην Εφαρμογή 2
   }
-  for (int led = 13; led &gt;= 8; led--) {   // γύρνα
+  for (int led = 13; led &gt;= 8; led--) {   // Η κουκίδα γυρίζει από το 13 στο 8.
     // ... γράψτε εδώ τις 3 γραμμές
   }
 }</pre></div>
@@ -177,11 +179,11 @@ void loop() {
   <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
 </thead>
 <tbody>
-  <tr><td><code>for (αρχή; συνθήκη; βήμα) { }</code></td><td>επανάληψη με μετρητή</td></tr>
-  <tr><td><code>led++</code>  /  <code>led--</code></td><td>μετρητής +1  /  −1</td></tr>
+  <tr><td><code>for (αρχή; συνθήκη; βήμα) { }</code></td><td>Επαναλαμβάνει τις εντολές μέσα στις αγκύλες. Μετράει τις επαναλήψεις με μια μεταβλητή-μετρητή.</td></tr>
+  <tr><td><code>led++</code>  /  <code>led--</code></td><td>Το led++ αυξάνει τον μετρητή κατά 1. Το led-- τον μειώνει κατά 1.</td></tr>
   <tr><td><code>&lt;=</code>  <code>&gt;=</code></td><td>μικρότερο ή ίσο  /  μεγαλύτερο ή ίσο</td></tr>
-  <tr><td>for ή while</td><td>for: ξέρω πόσες φορές · while: όσο ισχύει μια συνθήκη</td></tr>
-  <tr><td>Πίνακας τιμών</td><td>ακολουθώ τον βρόχο βήμα-βήμα: τιμή μετρητή, συνθήκη, τι γίνεται</td></tr>
+  <tr><td>for ή while</td><td>Το for το βάζουμε όταν ξέρουμε πόσες φορές θα γίνει η επανάληψη. Το while το βάζουμε όταν η επανάληψη γίνεται όσο ισχύει μια συνθήκη.</td></tr>
+  <tr><td>Πίνακας τιμών</td><td>Ακολουθώ τον βρόχο βήμα-βήμα. Για κάθε επανάληψη γράφω την τιμή του μετρητή, αν ισχύει η συνθήκη και τι γίνεται.</td></tr>
 </tbody>
 </table>
 <!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
@@ -213,6 +215,7 @@ document.querySelectorAll('.codebox').forEach(function(b){
 })();
 // Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
 if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
   var lastH = 0;
   var post = function () {
     var m = document.querySelector('main') || document.body;
