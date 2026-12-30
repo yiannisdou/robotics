@@ -8,7 +8,7 @@
 :root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
-main{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+main{max-width:900px;margin:0 auto;padding:18px 16px 40px}
 .school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
 .school b{color:#333}
 .title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
@@ -41,6 +41,8 @@ figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
 ol,ul{padding-left:26px}li{margin:3px 0}
 .foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
 @media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
 </style>
 </head>
 <body>
@@ -117,8 +119,8 @@ ol,ul{padding-left:26px}li{margin:3px 0}
 <ol>
   <li>Συνδέστε τα 3 LED των οχημάτων με τις αντιστάσεις τους στα pin 13, 12, 11, όπως στο σχήμα.</li>
 </ol>
-<figure><img src="img/sch_3led_car.png" alt="Σχηματικό" style="width:608px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
-<figure><img src="img/bb_3led_car.png" alt="Στο breadboard" style="width:576px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/sch_3led_car.png" alt="Σχηματικό" style="width:608px"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_3led_car.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
 <ol start="2">
   <li>Γράψτε και ανεβάστε το πρόγραμμα: πράσινο <b>8 s</b>, πορτοκαλί <b>2 s</b>, κόκκινο <b>5 s</b>.</li>
 </ol>
@@ -166,8 +168,8 @@ void loop() {
 </ol>
 <h3>Εφαρμογή 2 – Φανάρι οχημάτων και πεζών</h3>
 <p>Προσθέστε τα 2 LED των πεζών στα pin 10 και 9. Το φανάρι επαναλαμβάνει συνέχεια 5 φάσεις:</p>
-<figure><img src="img/sch_5led.png" alt="Σχηματικό" style="width:860px" loading="lazy"><figcaption>Σχηματικό</figcaption></figure>
-<figure><img src="img/bb_5led.png" alt="Στο breadboard" style="width:576px" loading="lazy"><figcaption>Στο breadboard</figcaption></figure>
+<figure><img src="img/sch_5led.png" alt="Σχηματικό" style="width:860px"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_5led.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
 <ol>
   <li>Ανάβει το <b>πράσινο οχημάτων</b> για <b>8 s</b>. Οι πεζοί έχουν <b>κόκκινο</b>.</li>
   <li>Ανάβει το <b>πορτοκαλί οχημάτων</b> για <b>2 s</b>. Οι πεζοί έχουν ακόμη κόκκινο.</li>
@@ -189,7 +191,7 @@ void loop() {
 </tbody>
 </table>
 <p>Το διάγραμμα ροής είναι το παρακάτω· κάθε κουτί είναι μία γραμμή του πίνακα:</p>
-<figure><img src="img/flow_traffic.png" alt="flow_traffic" style="width:480px" loading="lazy"></figure>
+<figure><img src="img/flow_traffic.png" alt="flow_traffic" style="width:480px"></figure>
 <p>Γράψτε το πρόγραμμα. Οι μεταβλητές, η setup() και η Φάση Α δίνονται. Γράψτε τις φάσεις Β έως Ε με τον ίδιο τρόπο.</p>
 <div class="codebox"><div class="cap">💾 Fanari_pezon</div><button type="button">Αντιγραφή</button><pre>int carRed = 13;      // κόκκινο οχημάτων
 int carOrange = 12;   // πορτοκαλί οχημάτων
@@ -232,8 +234,8 @@ void loop() {
 <ol>
   <li>Προσθέστε το μπουτόν στο <b>pin 2</b> με την αντίσταση <b>10 kΩ</b> προς τη GND, όπως στην Άσκηση 4.</li>
 </ol>
-<figure><img src="img/pulldown.png" alt="Μπουτόν με pull-down" style="width:272px" loading="lazy"><figcaption>Μπουτόν με pull-down</figcaption></figure>
-<figure><img src="img/bb_5led_btn.png" alt="Ολόκληρο το κύκλωμα στο breadboard" style="width:608px" loading="lazy"><figcaption>Ολόκληρο το κύκλωμα στο breadboard</figcaption></figure>
+<figure><img src="img/pulldown.png" alt="Μπουτόν με pull-down" style="width:272px"><figcaption>Μπουτόν με pull-down</figcaption></figure>
+<figure><img src="img/bb_5led_btn.png" alt="Ολόκληρο το κύκλωμα στο breadboard" style="width:608px"><figcaption>Ολόκληρο το κύκλωμα στο breadboard</figcaption></figure>
 <ol start="2">
   <li>Στο πρόγραμμα της Εφαρμογής 2 κάντε <b>τρεις αλλαγές</b>:</li>
 </ol>
@@ -261,7 +263,7 @@ void loop() {
   <li>Ανεβάστε το πρόγραμμα. Μην πατήσετε το κουμπί: το πράσινο οχημάτων μένει αναμμένο. Πατήστε το: αρχίζουν οι φάσεις Β–Ε.</li>
 </ol>
 <p>Το διάγραμμα ροής της Εφαρμογής 3:</p>
-<figure><img src="img/flow_traffic_btn.png" alt="flow_traffic_btn" style="width:480px" loading="lazy"></figure>
+<figure><img src="img/flow_traffic_btn.png" alt="flow_traffic_btn" style="width:480px"></figure>
 <div class="box warn"><div class="bt">⚠️ Προσοχή</div><p>Το κουμπί ελέγχεται <b>μόνο μετά</b> τα 5 s της Φάσης Α. Αν το πατήσουμε νωρίτερα και το αφήσουμε, το Arduino δεν το «βλέπει». Γι’ αυτό το πατάμε όταν τελειώσουν τα 5 s.</p></div>
 <h3>Tinkercad (αν περισσέψει χρόνος ή για το σπίτι)</h3>
 <p>Φτιάξτε το φανάρι με το κουμπί στο Tinkercad, όπως μάθατε στην Άσκηση 5: εξαρτήματα από τη λίστα <b>Basic</b>, ο κώδικας στο <b>Code → Text</b>, δοκιμή με <b>Start Simulation</b>. Στην προσομοίωση πατήστε το μπουτόν με το ποντίκι.</p>
@@ -306,6 +308,7 @@ document.querySelectorAll('.codebox').forEach(function(b){
 })();
 // Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
 if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
   var lastH = 0;
   var post = function () {
     var m = document.querySelector('main') || document.body;
