@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Εργαστηριακή Άσκηση 2 – Εισαγωγή στο λογισμικό Arduino IDE – Το πρώτο πρόγραμμα</title>
+<title>Εργαστηριακή Άσκηση 2 – Εξοικείωση με το Arduino IDE – Το πρώτο πρόγραμμα</title>
 <style>
 :root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
 *{box-sizing:border-box}
@@ -48,7 +48,7 @@ html.embedded,html.embedded body{overflow:hidden}
 <body>
 <main>
 <div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
-<div class="title"><h1>Εργαστηριακή Άσκηση 2</h1><p>Εισαγωγή στο λογισμικό Arduino IDE – Το πρώτο πρόγραμμα</p></div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 2</h1><p>Εξοικείωση με το Arduino IDE – Το πρώτο πρόγραμμα</p></div>
 
 <!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
 <table class="goals">
@@ -66,14 +66,14 @@ html.embedded,html.embedded body{overflow:hidden}
 </ul>
 <h2>Μέρος 1 – Η συσκευή: σύνδεση του Arduino στον υπολογιστή</h2>
 <p>Το Arduino συνδέεται στον υπολογιστή με <b>καλώδιο USB</b>. Το καλώδιο κάνει δύο δουλειές: <b>τροφοδοτεί</b> την πλακέτα και <b>μεταφέρει το πρόγραμμα</b> από τον υπολογιστή στο Arduino.</p>
-<figure><img src="img/ide_board.png" alt="ide_board" style="width:608px"></figure>
+<figure><img src="img/ide_board.png" alt="ide_board" style="width:870px"></figure>
 <p>Όταν συνδέσουμε την πλακέτα, ανάβει το LED <b>ON</b> και τα Windows της δίνουν μια <b>θύρα COM</b> (π.χ. COM4). Τον αριθμό τον βλέπουμε στη <b>Διαχείριση Συσκευών → Θύρες (COM &amp; LPT)</b>. Σε κάθε υπολογιστή μπορεί να είναι διαφορετικός.</p>
-<figure><img src="img/ide_devmgr.png" alt="ide_devmgr" style="width:480px"></figure>
+<figure><img src="img/ide_devmgr.png" alt="ide_devmgr" style="width:600px"></figure>
 <h2>Μέρος 2 – Το λογισμικό: Arduino IDE</h2>
 <p>Το <b>Arduino IDE</b> είναι το πρόγραμμα με το οποίο γράφουμε τον κώδικα και τον στέλνουμε στο Arduino. Ένα πρόγραμμα του Arduino λέγεται <b>sketch</b> και αποθηκεύεται σε αρχείο με κατάληξη <b>.ino</b>.</p>
 <div class="box warn"><div class="bt">⚠️ Προσοχή: τα μενού είναι στα αγγλικά</div><p>Το Arduino IDE δεν έχει ελληνικά μενού. Στον πίνακα θα βρεις τι σημαίνει το καθένα.</p></div>
 <h3>Το παράθυρο του IDE</h3>
-<figure><img src="img/ide_window.png" alt="ide_window" style="width:832px"></figure>
+<figure><img src="img/ide_window.png" alt="ide_window" style="width:870px"></figure>
 <h3>Τα κουμπιά που χρησιμοποιούμε συνέχεια</h3>
 <table>
 <thead>
@@ -82,8 +82,8 @@ html.embedded,html.embedded body{overflow:hidden}
 <tbody>
   <tr><td>✓</td><td>Verify</td><td>Ελέγχει τον κώδικα για λάθη (δεν τον στέλνει στο Arduino)</td></tr>
   <tr><td>→</td><td>Upload</td><td>Ελέγχει τον κώδικα και τον <b>ανεβάζει</b> στο Arduino</td></tr>
-  <tr><td>λίστα επάνω</td><td>Select Board</td><td>Γρήγορη επιλογή πλακέτας και θύρας</td></tr>
-  <tr><td>μεγεθυντικός φακός (δεξιά)</td><td>Serial Monitor</td><td>Σειριακή Οθόνη – θα τη χρησιμοποιήσουμε σε επόμενο μάθημα</td></tr>
+  <tr><td>λίστα επάνω</td><td>Select Board</td><td>Από εδώ επιλέγουμε γρήγορα την πλακέτα και τη θύρα.</td></tr>
+  <tr><td>μεγεθυντικός φακός (δεξιά)</td><td>Serial Monitor</td><td>Ανοίγει τη Σειριακή Οθόνη. Θα τη χρησιμοποιήσουμε σε επόμενο μάθημα.</td></tr>
 </tbody>
 </table>
 <h3>Τα μενού και τι σημαίνουν</h3>
@@ -92,10 +92,10 @@ html.embedded,html.embedded body{overflow:hidden}
   <tr><th>Μενού</th><th>Ελληνικά</th><th>Τι θα χρειαστούμε από εκεί</th></tr>
 </thead>
 <tbody>
-  <tr><td>File</td><td>Αρχείο</td><td><b>New Sketch</b> (νέο) · <b>Open</b> (άνοιγμα) · <b>Save / Save As</b> (αποθήκευση) · <b>Examples</b> (έτοιμα παραδείγματα)</td></tr>
-  <tr><td>Edit</td><td>Επεξεργασία</td><td><b>Copy / Paste</b> (αντιγραφή / επικόλληση) · <b>Undo</b> (αναίρεση)</td></tr>
-  <tr><td>Sketch</td><td>Σχέδιο</td><td><b>Verify/Compile</b> (έλεγχος) · <b>Upload</b> (ανέβασμα)</td></tr>
-  <tr><td>Tools</td><td>Εργαλεία</td><td><b>Board</b> (πλακέτα) · <b>Port</b> (θύρα) · <b>Serial Monitor</b> (σειριακή οθόνη)</td></tr>
+  <tr><td>File</td><td>Αρχείο</td><td><b>New Sketch</b> (νέο πρόγραμμα), <b>Open</b> (άνοιγμα), <b>Save / Save As</b> (αποθήκευση), <b>Examples</b> (έτοιμα παραδείγματα)</td></tr>
+  <tr><td>Edit</td><td>Επεξεργασία</td><td><b>Copy / Paste</b> (αντιγραφή / επικόλληση), <b>Undo</b> (αναίρεση)</td></tr>
+  <tr><td>Sketch</td><td>Σχέδιο</td><td><b>Verify/Compile</b> (έλεγχος), <b>Upload</b> (ανέβασμα)</td></tr>
+  <tr><td>Tools</td><td>Εργαλεία</td><td><b>Board</b> (πλακέτα), <b>Port</b> (θύρα), <b>Serial Monitor</b> (σειριακή οθόνη)</td></tr>
   <tr><td>Help</td><td>Βοήθεια</td><td>Οδηγίες και πληροφορίες</td></tr>
 </tbody>
 </table>
@@ -104,11 +104,11 @@ html.embedded,html.embedded body{overflow:hidden}
 <ul>
   <li><b>Tools → Board → Arduino AVR Boards → Arduino Uno</b></li>
 </ul>
-<figure><img src="img/ide_board_menu.png" alt="ide_board_menu" style="width:752px"></figure>
+<figure><img src="img/ide_board_menu.png" alt="ide_board_menu" style="width:870px"></figure>
 <ul>
   <li><b>Tools → Port →</b> η θύρα COM του Arduino (π.χ. COM4)</li>
 </ul>
-<figure><img src="img/ide_port_menu.png" alt="ide_port_menu" style="width:752px"></figure>
+<figure><img src="img/ide_port_menu.png" alt="ide_port_menu" style="width:870px"></figure>
 <h3>Τα μηνύματα κάτω από τον κώδικα</h3>
 <p>Στο κάτω μέρος του παραθύρου (<b>Output</b>) εμφανίζονται μηνύματα. Τα πιο σημαντικά:</p>
 <table>
@@ -118,7 +118,7 @@ html.embedded,html.embedded body{overflow:hidden}
 <tbody>
   <tr><td>Done compiling</td><td>Ο έλεγχος τελείωσε χωρίς λάθη</td></tr>
   <tr><td>Done uploading</td><td>Το πρόγραμμα ανέβηκε στο Arduino</td></tr>
-  <tr><td>Μήνυμα με κόκκινα γράμματα (error)</td><td>Υπάρχει λάθος. Το μήνυμα δείχνει σε ποια γραμμή</td></tr>
+  <tr><td>Μήνυμα με κόκκινα γράμματα (error)</td><td>Υπάρχει λάθος στον κώδικα. Το μήνυμα δείχνει σε ποια γραμμή είναι το λάθος.</td></tr>
 </tbody>
 </table>
 <h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
@@ -145,7 +145,7 @@ html.embedded,html.embedded body{overflow:hidden}
 
 void loop() {
   digitalWrite(LED_BUILTIN, HIGH);    // άναψε το LED
-  delay(1000);                        // περίμενε 1000 ms = 1 s
+  delay(1000);                        // Περίμενε 1000 ms, δηλαδή 1 δευτερόλεπτο.
   digitalWrite(LED_BUILTIN, LOW);     // σβήσε το LED
   delay(1000);                        // περίμενε 1 s
 }</pre></div>
@@ -169,13 +169,13 @@ void loop() {
   <tr><th>Έννοια</th><th>Θυμάμαι</th></tr>
 </thead>
 <tbody>
-  <tr><td>sketch</td><td>ένα πρόγραμμα του Arduino (αρχείο .ino)</td></tr>
-  <tr><td>Tools → Board / Port</td><td>επιλέγω πλακέτα Arduino Uno και θύρα COM</td></tr>
-  <tr><td>Verify ✓</td><td>ελέγχει για λάθη</td></tr>
-  <tr><td>Upload →</td><td>ανεβάζει το πρόγραμμα στο Arduino</td></tr>
-  <tr><td>File → Examples</td><td>έτοιμα παραδείγματα, π.χ. Blink</td></tr>
-  <tr><td>File → Save As</td><td>αποθήκευση με δικό μας όνομα</td></tr>
-  <tr><td>error</td><td>μήνυμα λάθους· δείχνει τη γραμμή με το λάθος</td></tr>
+  <tr><td>sketch</td><td>Έτσι λέγεται ένα πρόγραμμα του Arduino. Αποθηκεύεται σε αρχείο .ino.</td></tr>
+  <tr><td>Tools → Board / Port</td><td>Από εδώ επιλέγω την πλακέτα (Arduino Uno) και τη θύρα COM.</td></tr>
+  <tr><td>Verify ✓</td><td>Ελέγχει αν ο κώδικας έχει λάθη. Δεν τον στέλνει στο Arduino.</td></tr>
+  <tr><td>Upload →</td><td>Ελέγχει τον κώδικα και ανεβάζει το πρόγραμμα στο Arduino.</td></tr>
+  <tr><td>File → Examples</td><td>Εδώ βρίσκω έτοιμα παραδείγματα, π.χ. το Blink.</td></tr>
+  <tr><td>File → Save As</td><td>Αποθηκεύω το πρόγραμμα με δικό μου όνομα.</td></tr>
+  <tr><td>error</td><td>Είναι μήνυμα λάθους. Δείχνει σε ποια γραμμή είναι το λάθος.</td></tr>
 </tbody>
 </table>
 <!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
@@ -191,7 +191,20 @@ document.querySelectorAll('.codebox').forEach(function(b){
   });
 });
 
-
+// Στέλνει το ύψος της σελίδας στη σελίδα που την ενσωματώνει (iframe), για αυτόματο ύψος
+(function(){
+  if (window.parent === window) return;
+  var last = 0;
+  function send(){
+    var h = document.documentElement.scrollHeight;
+    if (Math.abs(h - last) > 4) { last = h; window.parent.postMessage({type: 'idou-height', h: h}, '*'); }
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+  document.querySelectorAll('img').forEach(function(i){ i.addEventListener('load', send); });
+  setTimeout(send, 500);
+})();
 // Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
 if (window.parent !== window) {
   document.documentElement.classList.add('embedded');
