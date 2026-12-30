@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 8 – Ποτενσιόμετρο και Σειριακή Οθόνη</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 8</h1><p>Ποτενσιόμετρο και Σειριακή Οθόνη</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Εξάρτημα</td><td>συνδέεις ένα ποτενσιόμετρο σε αναλογική είσοδο</td></tr>
+  <tr><td>Εντολές</td><td>διαβάζεις μια τάση με analogRead() και στέλνεις τιμές στον υπολογιστή με Serial</td></tr>
+  <tr><td>Μέθοδος</td><td>ελέγχεις τι κάνει το πρόγραμμα με τη Σειριακή Οθόνη (Serial Monitor)</td></tr>
+  <tr><td>Εφαρμογή</td><td>βλέπεις την τιμή του ποτενσιόμετρου, υπολογίζεις την τάση και ανάβεις ένα LED πάνω από ένα κατώφλι</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE, Arduino Uno και καλώδιο USB</li>
+  <li>Breadboard και καλώδια σύνδεσης</li>
+  <li>1 ποτενσιόμετρο 10 kΩ</li>
+  <li>1 LED και 1 αντίσταση 220 Ω</li>
+  <li>Πολύμετρο</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p>μεταβλητές <code>int</code>   <code>pinMode()</code>   <code>digitalWrite()</code>   <code>delay()</code>   <code>if … else</code> (Άσκηση 4)</p></div>
+<h2>Μέρος 1 – Το εξάρτημα: ποτενσιόμετρο</h2>
+<p>Το <b>ποτενσιόμετρο</b> είναι μια <b>μεταβλητή αντίσταση</b> με 3 ακροδέκτες. Ανάμεσα στα άκρα 1 και 3 υπάρχει μια αντιστατική λωρίδα 10 kΩ. Ο μεσαίος ακροδέκτης 2, ο <b>δρομέας</b>, γλιστράει πάνω στη λωρίδα όταν γυρίζουμε το κουμπί.</p>
+<figure><img src="img/pot_parts.png" alt="pot_parts" style="width:870px"></figure>
+<p>Αν συνδέσουμε το ένα άκρο στα <b>5 V</b> και το άλλο στη <b>GND</b>, ο δρομέας δίνει μια τάση από <b>0 V έως 5 V</b>, ανάλογα με το πόσο έχουμε γυρίσει το κουμπί. Λειτουργεί δηλαδή σαν <b>διαιρέτης τάσης</b>.</p>
+<h3>Οι αναλογικές είσοδοι A0 – A5</h3>
+<p>Μέχρι τώρα οι είσοδοι ήταν <b>ψηφιακές</b>: διάβαζαν μόνο HIGH ή LOW (Άσκηση 4). Οι <b>αναλογικές</b> είσοδοι A0 – A5 μετρούν <b>πόση</b> είναι η τάση. Ένας μετατροπέας μέσα στο Arduino (ADC, 10 bit) μετατρέπει την τάση 0 – 5 V σε έναν αριθμό <b>από 0 έως 1023</b>.</p>
+<table>
+<thead>
+  <tr><th>Τάση στο A0</th><th>Τιμή analogRead()</th><th>Κουμπί ποτενσιόμετρου</th></tr>
+</thead>
+<tbody>
+  <tr><td>0 V</td><td>0</td><td>τέρμα στη μία πλευρά</td></tr>
+  <tr><td>2,5 V</td><td>περίπου 512</td><td>στη μέση</td></tr>
+  <tr><td>5 V</td><td>1023</td><td>τέρμα στην άλλη πλευρά</td></tr>
+</tbody>
+</table>
+<h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
+<h3>Διαβάζω μια αναλογική είσοδο</h3>
+<table>
+<thead>
+  <tr><th>Εντολή</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>analogRead(A0)</code></td><td>μετρά την τάση στο A0 και δίνει αριθμό <b>0 – 1023</b>. Δεν χρειάζεται pinMode() για τις αναλογικές εισόδους.</td></tr>
+</tbody>
+</table>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>int potPin = A0;     // το ποτενσιόμετρο είναι στο A0
+int potValue;        // εδώ κρατάμε την τιμή του
+
+potValue = analogRead(potPin);   // Δίνει μια τιμή από 0 έως 1023.</pre></div>
+<h3>Στέλνω τιμές στον υπολογιστή: Serial</h3>
+<p>Το Arduino μπορεί να στέλνει μηνύματα στον υπολογιστή μέσα από το <b>καλώδιο USB</b>. Τα μηνύματα τα βλέπουμε στη <b>Σειριακή Οθόνη (Serial Monitor)</b> του Arduino IDE.</p>
+<table>
+<thead>
+  <tr><th>Εντολή</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>Serial.begin(9600);</code></td><td>ξεκινά την επικοινωνία με τον υπολογιστή, με ταχύτητα 9600 bit/s. Γράφεται <b>μία φορά</b> στη setup().</td></tr>
+  <tr><td><code>Serial.print(x);</code></td><td>στέλνει την τιμή x ή ένα κείμενο σε εισαγωγικά, π.χ. <code>Serial.print("Value: ");</code></td></tr>
+  <tr><td><code>Serial.println(x);</code></td><td>όπως το print, αλλά μετά <b>αλλάζει γραμμή</b></td></tr>
+</tbody>
+</table>
+<h3>Η Σειριακή Οθόνη</h3>
+<p>Την ανοίγουμε από <b>Tools → Serial Monitor</b> ή από το εικονίδιο με τον <b>μεγεθυντικό φακό</b> επάνω δεξιά στο IDE. Ανοίγει στο κάτω μέρος του παραθύρου.</p>
+<figure><img src="img/serial_monitor.png" alt="serial_monitor" style="width:870px"></figure>
+<div class="box warn"><div class="bt">⚠️ Προσοχή στην ταχύτητα (baud)</div><p>Η ταχύτητα επάνω δεξιά στη Σειριακή Οθόνη πρέπει να είναι <b>ίδια</b> με αυτή του <code>Serial.begin()</code>, εδώ <b>9600 baud</b>. Αν είναι διαφορετική, βλέπουμε περίεργα σύμβολα αντί για αριθμούς.</p></div>
+<div class="box warn"><div class="bt">⚠️ Προσοχή στα pin 0 και 1</div><p>Η σειριακή επικοινωνία χρησιμοποιεί τα pin <b>0 (RX)</b> και <b>1 (TX)</b>. Δεν συνδέουμε σε αυτά LED ή άλλα εξαρτήματα, γιατί μπορεί να αποτύχει το ανέβασμα του προγράμματος.</p></div>
+<h3>Η μέθοδος: η Σειριακή Οθόνη ως εργαλείο ελέγχου</h3>
+<p>Το Arduino δεν έχει οθόνη. Με τη Σειριακή Οθόνη <b>βλέπουμε μέσα στο πρόγραμμα</b>: τι τιμή έχει μια μεταβλητή, αν μπήκε σε ένα if, πόσο γρήγορα τρέχει η loop(). Όταν κάτι δεν δουλεύει, προσθέτουμε ένα <code>Serial.println()</code> και βλέπουμε τι συμβαίνει. Αυτό λέγεται <b>εκσφαλμάτωση (debugging)</b>.</p>
+<div class="box tip"><div class="bt">🛠️ Συμβουλή: Serial Plotter</div><p>Από <b>Tools → Serial Plotter</b> οι ίδιες τιμές εμφανίζονται ως <b>γραφική παράσταση</b>. Δοκιμάστε το όσο γυρίζετε το ποτενσιόμετρο.</p></div>
+<h3>Συγκρίσεις για το if</h3>
+<table>
+<thead>
+  <tr><th>Σύμβολο</th><th>Σημαίνει</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>&gt;</code>  /  <code>&lt;</code></td><td>μεγαλύτερο  /  μικρότερο</td></tr>
+  <tr><td><code>&gt;=</code>  /  <code>&lt;=</code></td><td>μεγαλύτερο ή ίσο  /  μικρότερο ή ίσο</td></tr>
+  <tr><td><code>==</code>  /  <code>!=</code></td><td>ίσο  /  διάφορο</td></tr>
+</tbody>
+</table>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Βλέπω την τιμή του ποτενσιόμετρου</h3>
+<ol>
+  <li>Συνδέστε το ποτενσιόμετρο: το ένα άκρο στα <b>5V</b>, το άλλο στη <b>GND</b> και τον <b>δρομέα</b> (μεσαίο ακροδέκτη) στο <b>A0</b>.</li>
+</ol>
+<figure><img src="img/sch_pot.png" alt="Σχηματικό" style="width:320px"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_pot.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
+<ol start="2">
+  <li>Γράψτε και ανεβάστε το πρόγραμμα:</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Pot_Test</div><button type="button">Αντιγραφή</button><pre>int potPin = A0;
+int potValue;
+
+void setup() {
+  Serial.begin(9600);              // ξεκινά η σειριακή επικοινωνία
+}
+
+void loop() {
+  potValue = analogRead(potPin);   // διάβασε το ποτενσιόμετρο
+  Serial.println(potValue);        // στείλε την τιμή στον υπολογιστή
+  delay(200);
+}</pre></div>
+<ol start="3">
+  <li>Ανοίξτε τη Σειριακή Οθόνη και ελέγξτε ότι είναι στα <b>9600 baud</b>. Εμφανίζεται μια τιμή κάθε 0,2 s.</li>
+  <li>Γυρίστε το κουμπί τέρμα αριστερά, στη μέση και τέρμα δεξιά. Ποια είναι η μικρότερη και ποια η μεγαλύτερη τιμή;</li>
+</ol>
+<h3>Εφαρμογή 2 – Μήνυμα με κείμενο</h3>
+<p>Αλλάξτε τη γραμμή του <code>Serial.println(potValue);</code> σε δύο γραμμές, ώστε κάθε τιμή να εμφανίζεται με ένα κείμενο μπροστά:</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>  Serial.print("Value: ");     // κείμενο, χωρίς αλλαγή γραμμής
+  Serial.println(potValue);     // η τιμή, με αλλαγή γραμμής</pre></div>
+<p>Στη Σειριακή Οθόνη εμφανίζεται τώρα: <code>Value: 512</code>. Τι θα γινόταν αν γράφατε <code>println</code> και στις δύο γραμμές;</p>
+<h3>Εφαρμογή 3 – Από την τιμή στην τάση</h3>
+<p>Η τιμή 0 – 1023 αντιστοιχεί σε τάση 0 – 5 V. Τη μετατρέπουμε σε volt με τον τύπο:</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>float volts = potValue * 5.0 / 1023.0;   // float = αριθμός με δεκαδικά
+Serial.print("Volts: ");
+Serial.println(volts);</pre></div>
+<ol>
+  <li>Προσθέστε αυτές τις γραμμές στη loop(), μετά το analogRead.</li>
+  <li>Με το πολύμετρο στη συνεχή τάση (V⎓), μετρήστε ανάμεσα στον <b>δρομέα</b> και στη <b>GND</b>. Συγκρίνετε την ένδειξη με την τιμή «Volts» στη Σειριακή Οθόνη.</li>
+</ol>
+<div class="box info"><div class="bt">💡 Γιατί 5.0 και όχι 5;</div><p>Αν γράψουμε <code>potValue * 5 / 1023</code>, το Arduino κάνει πράξεις <b>μόνο με ακέραιους</b> και πετά τα δεκαδικά: το αποτέλεσμα βγαίνει 0, 1, 2, 3, 4 ή 5. Με το <b>5.0</b> οι πράξεις γίνονται με δεκαδικά.</p></div>
+<h3>Εφαρμογή 4 – Ανάβω ένα LED πάνω από ένα κατώφλι</h3>
+<p>Προσθέστε ένα LED με 220 Ω στο <b>pin 13</b>. Το LED πρέπει να ανάβει όταν η τιμή είναι <b>μεγαλύτερη από 512</b>, δηλαδή όταν το κουμπί έχει περάσει τη μέση.</p>
+<figure><img src="img/sch_pot_led.png" alt="Σχηματικό" style="width:870px"><figcaption>Σχηματικό</figcaption></figure>
+<figure><img src="img/bb_pot_led.png" alt="Στο breadboard" style="width:576px"><figcaption>Στο breadboard</figcaption></figure>
+<div class="codebox"><div class="cap">💾 Pot_LED</div><button type="button">Αντιγραφή</button><pre>int potPin = A0;
+int led = 13;
+int potValue;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(led, OUTPUT);
+}
+
+void loop() {
+  potValue = analogRead(potPin);
+  Serial.println(potValue);
+
+  if (potValue &gt; 512) {         // Είναι η τιμή πάνω από τη μέση (512);
+    digitalWrite(led, HIGH);
+  } else {
+    digitalWrite(led, LOW);
+  }
+  delay(100);
+}</pre></div>
+<p>Αλλάξτε το κατώφλι σε <code>800</code> και ανεβάστε ξανά. Με τη βοήθεια της Σειριακής Οθόνης, βρείτε σε ποια θέση του κουμπιού ανάβει τώρα το LED.</p>
+<h3>Tinkercad (αν περισσέψει χρόνος ή για το σπίτι)</h3>
+<p>Στο Tinkercad, το ποτενσιόμετρο είναι το <b>Potentiometer</b> της λίστας Basic. Η Σειριακή Οθόνη ανοίγει από το <b>Serial Monitor</b> στο κάτω μέρος του παραθύρου <b>Code</b>. Στην προσομοίωση γυρίζετε το κουμπί με το ποντίκι.</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>Ποτενσιόμετρο</td><td>Είναι μεταβλητή αντίσταση. Ο μεσαίος ακροδέκτης (δρομέας) δίνει τάση από 0 έως 5 V.</td></tr>
+  <tr><td><code>analogRead(A0)</code></td><td>Μετρά την τάση στο A0 (από 0 έως 5 V) και δίνει αριθμό από 0 έως 1023.</td></tr>
+  <tr><td><code>Serial.begin(9600);</code></td><td>Γράφεται στη setup(). Ξεκινά την επικοινωνία με τον υπολογιστή.</td></tr>
+  <tr><td><code>Serial.print()</code> / <code>println()</code></td><td>Στέλνουν μια τιμή ή ένα κείμενο στον υπολογιστή. Το println αλλάζει και γραμμή.</td></tr>
+  <tr><td>Σειριακή Οθόνη</td><td>Την ανοίγουμε από Tools → Serial Monitor. Πρέπει να έχει την ίδια ταχύτητα με το Serial.begin().</td></tr>
+  <tr><td><code>float</code></td><td>Μεταβλητή για αριθμούς με δεκαδικά, π.χ. για την τάση σε volt.</td></tr>
+  <tr><td><code>&gt;</code>  <code>&lt;</code>  <code>&gt;=</code>  <code>&lt;=</code>  <code>!=</code></td><td>Σύμβολα σύγκρισης. Τα γράφουμε στη συνθήκη του if.</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+
+// Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
+if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
+  var lastH = 0;
+  var post = function () {
+    var m = document.querySelector('main') || document.body;
+    var h = Math.ceil(m.getBoundingClientRect().bottom + window.scrollY + 8);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { window.parent.postMessage({ qzHeight: h }, '*'); } catch (e) {}
+  };
+  try { new ResizeObserver(post).observe(document.querySelector('main') || document.body); } catch (e) { setInterval(post, 1000); }
+  window.addEventListener('load', post);
+  post();
+}
+</script>
+</body>
+</html>
