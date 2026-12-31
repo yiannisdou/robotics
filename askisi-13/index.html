@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 13 – Βιβλιοθήκες και οθόνη LCD με I²C</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 13</h1><p>Βιβλιοθήκες και οθόνη LCD με I²C</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Συσκευή</td><td>συνδέεις μια οθόνη LCD 16×2 με προσαρμογέα I²C</td></tr>
+  <tr><td>Εντολές</td><td>εγκαθιστάς μια βιβλιοθήκη και γράφεις στην οθόνη με τις εντολές της</td></tr>
+  <tr><td>Μέθοδος</td><td>ορίζεις σε ποια θέση της οθόνης θα γράψεις (στήλη και γραμμή)</td></tr>
+  <tr><td>Εφαρμογή</td><td>μήνυμα, μετρητής και η τιμή ενός ποτενσιόμετρου στην οθόνη</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE (με σύνδεση στο διαδίκτυο), Arduino Uno και καλώδιο USB</li>
+  <li>Οθόνη LCD 16×2 με προσαρμογέα I²C (στην πλακέτα του εργαστηρίου ή ξεχωριστή)</li>
+  <li>1 ποτενσιόμετρο 10 kΩ και καλώδια σύνδεσης</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p><code>analogRead()</code> (Άσκηση 8)   μεταβλητές <code>int</code>   <code>delay()</code></p></div>
+<h2>Μέρος 1 – Η συσκευή: οθόνη LCD 16×2 με I²C</h2>
+<p>Η οθόνη <b>LCD 16×2</b> δείχνει κείμενο και αριθμούς σε <b>2 γραμμές</b> με <b>16 χαρακτήρες</b> η καθεμία. Με αυτήν το Arduino δείχνει πληροφορίες χωρίς υπολογιστή, π.χ. μια θερμοκρασία ή μια απόσταση. Από αυτή την άσκηση και μετά θα τη χρησιμοποιούμε σε όλες τις εφαρμογές.</p>
+<p>Η οθόνη μόνη της χρειάζεται τουλάχιστον 6 pin του Arduino. Γι’ αυτό στο πίσω μέρος της έχει κολλημένο έναν <b>προσαρμογέα I²C</b>. Με τον προσαρμογέα η οθόνη συνδέεται με <b>4 καλώδια</b> μόνο: τα δύο για την τροφοδοσία και τα δύο για την επικοινωνία.</p>
+<table>
+<thead>
+  <tr><th>Ακροδέκτης οθόνης</th><th>Arduino Uno</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>GND</td><td>GND</td><td>γείωση</td></tr>
+  <tr><td>VCC</td><td>5V</td><td>τροφοδοσία</td></tr>
+  <tr><td>SDA</td><td>A4</td><td>τα δεδομένα (Serial Data)</td></tr>
+  <tr><td>SCL</td><td>A5</td><td>το ρολόι που συγχρονίζει την επικοινωνία (Serial Clock)</td></tr>
+</tbody>
+</table>
+<figure><img src="img/wire_lcd.png" alt="Σύνδεση της οθόνης LCD με I²C" style="width:870px"><figcaption>Σύνδεση της οθόνης LCD με I²C</figcaption></figure>
+<h3>Το I²C και η διεύθυνση της οθόνης</h3>
+<p>Το <b>I²C</b> είναι ένας τρόπος επικοινωνίας με 2 καλώδια (SDA και SCL). Στα ίδια 2 καλώδια μπορούμε να συνδέσουμε πολλές συσκευές. Για να ξέρει το Arduino σε ποια συσκευή μιλάει, κάθε συσκευή έχει μια <b>διεύθυνση</b>. Η οθόνη του εργαστηρίου έχει συνήθως τη διεύθυνση <b>0x27</b>. Κάποιες οθόνες έχουν τη διεύθυνση <b>0x3F</b>.</p>
+<div class="box tip"><div class="bt">🛠️ Συμβουλή</div><p>Στο πίσω μέρος του προσαρμογέα υπάρχει ένα μικρό <b>τρίμερ</b> (μπλε ποτενσιόμετρο). Με αυτό ρυθμίζουμε την <b>αντίθεση</b> (κοντράστ). Αν η οθόνη ανάβει αλλά δεν φαίνονται γράμματα, γυρίστε το τρίμερ σιγά-σιγά με ένα κατσαβίδι.</p></div>
+<h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
+<h3>Τι είναι μια βιβλιοθήκη</h3>
+<p>Μια <b>βιβλιοθήκη</b> (library) είναι έτοιμος κώδικας που έγραψαν άλλοι προγραμματιστές. Μας δίνει νέες εντολές για μια συσκευή, π.χ. για μια οθόνη ή έναν αισθητήρα. Έτσι δεν χρειάζεται να ξέρουμε πώς ακριβώς μιλάει το Arduino με τη συσκευή.</p>
+<h3>Εγκατάσταση της βιβλιοθήκης LiquidCrystal_I2C</h3>
+<table>
+<tbody>
+  <tr><td>1</td><td>Στο Arduino IDE ανοίξτε <b>Sketch → Include Library → Manage Libraries…</b>. Αριστερά ανοίγει η περιοχή των βιβλιοθηκών.</td></tr>
+  <tr><td>2</td><td>Στο πεδίο αναζήτησης γράψτε <b>LiquidCrystal I2C</b>.</td></tr>
+  <tr><td>3</td><td>Βρείτε τη βιβλιοθήκη <b>LiquidCrystal I2C</b> του <b>Frank de Brabander</b> και πατήστε <b>Install</b>.</td></tr>
+  <tr><td>4</td><td>Όταν τελειώσει η εγκατάσταση, εμφανίζεται η ένδειξη <b>INSTALLED</b>.</td></tr>
+</tbody>
+</table>
+<p>Η εγκατάσταση γίνεται <b>μία φορά</b> σε κάθε υπολογιστή. Μετά, σε κάθε πρόγραμμα που θέλει την οθόνη, γράφουμε στην πρώτη γραμμή:</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>#include &lt;LiquidCrystal_I2C.h&gt;     // Φέρνει στο πρόγραμμα τις εντολές της βιβλιοθήκης.</pre></div>
+<h3>Οι εντολές της οθόνης</h3>
+<p>Πρώτα φτιάχνουμε ένα <b>αντικείμενο</b> για την οθόνη. Του δίνουμε ένα όνομα (εδώ <b>lcd</b>), τη διεύθυνση και το μέγεθος της οθόνης. Μετά γράφουμε το όνομα, μια τελεία και την εντολή, π.χ. <code>lcd.print("Hi");</code>.</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>LiquidCrystal_I2C lcd(0x27, 16, 2);   // οθόνη με όνομα lcd, διεύθυνση 0x27, 16 στήλες, 2 γραμμές</pre></div>
+<table>
+<thead>
+  <tr><th>Εντολή</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>lcd.init();</code></td><td>Ξεκινά την οθόνη. Τη γράφουμε μία φορά, στη setup().</td></tr>
+  <tr><td><code>lcd.backlight();</code></td><td>Ανάβει τον φωτισμό της οθόνης. Με <code>lcd.noBacklight();</code> τον σβήνει.</td></tr>
+  <tr><td><code>lcd.setCursor(στήλη, γραμμή);</code></td><td>Ορίζει πού θα γραφτεί ο επόμενος χαρακτήρας.</td></tr>
+  <tr><td><code>lcd.print("κείμενο");</code></td><td>Γράφει ένα κείμενο (μέσα σε εισαγωγικά) ή την τιμή μιας μεταβλητής (χωρίς εισαγωγικά).</td></tr>
+  <tr><td><code>lcd.clear();</code></td><td>Σβήνει ό,τι υπάρχει στην οθόνη και πηγαίνει στη θέση (0, 0).</td></tr>
+</tbody>
+</table>
+<h3>Η μέθοδος: στήλη και γραμμή</h3>
+<p>Η οθόνη είναι σαν ένας πίνακας με 16 στήλες και 2 γραμμές. Η μέτρηση ξεκινά από το <b>0</b>: οι στήλες είναι 0 έως 15 και οι γραμμές 0 και 1. Στην εικόνα, το <code>lcd.setCursor(3, 0);</code> έβαλε το «Arduino» στη στήλη 3 της 1ης γραμμής. Το <code>lcd.setCursor(2, 1);</code> έβαλε το «LCD Display» στη στήλη 2 της 2ης γραμμής.</p>
+<figure><img src="img/lcd_grid.png" alt="Οι θέσεις των χαρακτήρων: στήλη 0 έως 15, γραμμή 0 ή 1" style="width:870px"><figcaption>Οι θέσεις των χαρακτήρων: στήλη 0 έως 15, γραμμή 0 ή 1</figcaption></figure>
+<div class="box warn"><div class="bt">⚠️ Προσοχή</div><p>Η οθόνη <b>δεν</b> σβήνει μόνη της τα παλιά γράμματα. Αν γράψουμε 9 εκεί που πριν ήταν 10, θα φαίνεται 90. Η λύση είναι να γράφουμε μερικά κενά μετά τον αριθμό, π.χ. <code>lcd.print("   ");</code>.</p><p>Τα <b>ελληνικά</b> δεν εμφανίζονται στην οθόνη. Γράφουμε με λατινικούς χαρακτήρες.</p></div>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Εγκατάσταση και σύνδεση</h3>
+<ol>
+  <li>Εγκαταστήστε τη βιβλιοθήκη <b>LiquidCrystal I2C</b>, όπως στο Μέρος 2.</li>
+  <li>Αν η οθόνη είναι ήδη συνδεδεμένη στην πλακέτα του εργαστηρίου, προχωρήστε στο επόμενο βήμα. Αλλιώς συνδέστε τη: GND στη GND, VCC στα 5V, SDA στο A4 και SCL στο A5.</li>
+</ol>
+<h3>Εφαρμογή 2 – Το πρώτο μήνυμα</h3>
+<ol>
+  <li>Ανοίξτε νέο sketch, γράψτε τον κώδικα και αποθηκεύστε τον ως <b>LCD_I2C_Message</b>. Ανεβάστε το πρόγραμμα.</li>
+</ol>
+<div class="codebox"><div class="cap">💾 LCD_I2C_Message</div><button type="button">Αντιγραφή</button><pre>#include &lt;LiquidCrystal_I2C.h&gt;
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+void setup() {
+  lcd.init();                // Ξεκινά την οθόνη.
+  lcd.backlight();           // Ανάβει τον φωτισμό.
+}
+
+void loop() {
+  lcd.setCursor(3, 0);       // στήλη 3, 1η γραμμή
+  lcd.print("Arduino");
+  delay(3000);
+  lcd.setCursor(2, 1);       // στήλη 2, 2η γραμμή
+  lcd.print("LCD Display");
+  delay(3000);
+  lcd.clear();               // Σβήνει την οθόνη.
+  delay(1000);
+}</pre></div>
+<ol start="2">
+  <li>Αν η οθόνη ανάβει αλλά δεν δείχνει τίποτα, ρυθμίστε το τρίμερ. Αν πάλι δεν δείχνει, αλλάξτε τη διεύθυνση σε <b>0x3F</b> και ανεβάστε ξανά.</li>
+  <li>Αλλάξτε τα μηνύματα: στην 1η γραμμή, στο κέντρο, γράψτε <b>E.K. EYKLEIDH</b>. Στη 2η γραμμή γράψτε το όνομα της ομάδας σας. Πόσα κενά πρέπει να αφήσετε στην αρχή, για να είναι το μήνυμα στο κέντρο;</li>
+</ol>
+<h3>Εφαρμογή 3 – Μετρητής δευτερολέπτων</h3>
+<p>Η οθόνη γράφει και την τιμή μιας μεταβλητής. Εδώ ένας μετρητής αυξάνεται κατά 1 κάθε δευτερόλεπτο και εμφανίζεται στη 2η γραμμή.</p>
+<div class="codebox"><div class="cap">💾 LCD_Counter</div><button type="button">Αντιγραφή</button><pre>#include &lt;LiquidCrystal_I2C.h&gt;
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+int seconds = 0;
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("Counter:");     // Το γράφουμε μία φορά, στη setup().
+}
+
+void loop() {
+  lcd.setCursor(0, 1);
+  lcd.print(seconds);        // Η τιμή της μεταβλητής, χωρίς εισαγωγικά.
+  lcd.print(" s");
+  seconds++;                 // Ο μετρητής αυξάνεται κατά 1.
+  delay(1000);
+}</pre></div>
+<h3>Εφαρμογή 4 – Η τιμή του ποτενσιόμετρου στην οθόνη</h3>
+<p>Συνδέστε ένα ποτενσιόμετρο: τα άκρα του στα 5V και στη GND, ο δρομέας στο <b>A0</b>. Η οθόνη πρέπει να δείχνει την τιμή της analogRead() στην 1η γραμμή και την τάση σε volt στη 2η.</p>
+<figure><img src="img/wire_lcd_pot.png" alt="Η οθόνη μαζί με το ποτενσιόμετρο" style="width:704px"><figcaption>Η οθόνη μαζί με το ποτενσιόμετρο</figcaption></figure>
+<div class="codebox"><div class="cap">💾 LCD_Pot</div><button type="button">Αντιγραφή</button><pre>void loop() {
+  int potValue = analogRead(A0);
+  float volts = potValue * 5.0 / 1023.0;
+
+  lcd.setCursor(0, 0);
+  lcd.print("Value: ");
+  lcd.print(potValue);
+  lcd.print("    ");         // Κενά: σβήνουν τα ψηφία που περισσεύουν.
+
+  lcd.setCursor(0, 1);
+  lcd.print("Volts: ");
+  lcd.print(volts);
+  delay(200);
+}</pre></div>
+<p>Δοκιμάστε να σβήσετε τη γραμμή <code>lcd.print("    ");</code> και γυρίστε το κουμπί από το τέρμα δεξιά προς τα αριστερά. Τι βλέπετε στην οθόνη;</p>
+<h3>Tinkercad (αν περισσέψει χρόνος ή για το σπίτι)</h3>
+<p>Στο Tinkercad η οθόνη είναι η <b>LCD 16 x 2 (I2C)</b>. Κάντε κλικ πάνω της και δείτε τη διεύθυνση της στο πεδίο <b>Address</b>. Το Tinkercad έχει έτοιμη τη βιβλιοθήκη: γράψτε τη διεύθυνση που δείχνει στο πρόγραμμα.</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>Βιβλιοθήκη</td><td>Έτοιμος κώδικας με νέες εντολές για μια συσκευή. Την εγκαθιστούμε από Sketch → Include Library → Manage Libraries.</td></tr>
+  <tr><td><code>#include &lt;LiquidCrystal_I2C.h&gt;</code></td><td>Φέρνει στο πρόγραμμα τις εντολές της βιβλιοθήκης. Γράφεται στην αρχή.</td></tr>
+  <tr><td>I²C</td><td>Επικοινωνία με 2 καλώδια: SDA στο A4 και SCL στο A5. Κάθε συσκευή έχει μια διεύθυνση, π.χ. 0x27.</td></tr>
+  <tr><td><code>lcd.init();</code> <code>lcd.backlight();</code></td><td>Ξεκινούν την οθόνη και ανάβουν τον φωτισμό. Γράφονται στη setup().</td></tr>
+  <tr><td><code>lcd.setCursor(στήλη, γραμμή);</code></td><td>Ορίζει τη θέση του επόμενου χαρακτήρα. Η μέτρηση ξεκινά από το 0.</td></tr>
+  <tr><td><code>lcd.print();</code> <code>lcd.clear();</code></td><td>Η print γράφει κείμενο ή τιμή. Η clear σβήνει όλη την οθόνη.</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+
+// Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
+if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
+  var lastH = 0;
+  var post = function () {
+    var m = document.querySelector('main') || document.body;
+    var h = Math.ceil(m.getBoundingClientRect().bottom + window.scrollY + 8);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { window.parent.postMessage({ qzHeight: h }, '*'); } catch (e) {}
+  };
+  try { new ResizeObserver(post).observe(document.querySelector('main') || document.body); } catch (e) { setInterval(post, 1000); }
+  window.addEventListener('load', post);
+  post();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 12 – Ενδείκτης LED τεσσάρων ψηφίων</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 12</h1><p>Ενδείκτης LED τεσσάρων ψηφίων</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Εξάρτημα</td><td>συνδέεις έναν ενδείκτη 4 ψηφίων με τρανζίστορ στα ψηφία</td></tr>
+  <tr><td>Εντολές</td><td>χωρίζεις έναν αριθμό σε ψηφία με τη διαίρεση / και το υπόλοιπο %</td></tr>
+  <tr><td>Μέθοδος</td><td>ανάβεις τα ψηφία ένα-ένα, πολύ γρήγορα (σάρωση)</td></tr>
+  <tr><td>Εφαρμογή</td><td>ο ενδείκτης δείχνει έναν τετραψήφιο αριθμό και την τιμή ενός ποτενσιόμετρου</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE, Arduino Uno και καλώδιο USB</li>
+  <li>Breadboard και καλώδια σύνδεσης</li>
+  <li>1 ενδείκτης 4 ψηφίων κοινής καθόδου (π.χ. 5641AS)</li>
+  <li>7 αντιστάσεις 220 Ω, 4 αντιστάσεις 1 kΩ και 4 τρανζίστορ NPN (π.χ. 2N2222)</li>
+  <li>1 ποτενσιόμετρο 10 kΩ</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p>Πίνακες και η συνάρτηση <code>displayNumber()</code> (Άσκηση 11)   <code>for</code> (Άσκηση 7)   <code>analogRead()</code> (Άσκηση 8)</p></div>
+<h2>Μέρος 1 – Το εξάρτημα: ενδείκτης 4 ψηφίων</h2>
+<p>Ο ενδείκτης 4 ψηφίων έχει μέσα του <b>4 ενδείκτες 7 τμημάτων</b>, δηλαδή 4 × 8 = 32 LED. Αν κάθε LED είχε δικό του ακροδέκτη, θα χρειαζόταν πάνω από 32 ακροδέκτες. Ο ενδείκτης όμως έχει μόνο <b>12</b>.</p>
+<p>Αυτό γίνεται γιατί τα τμήματα με το ίδιο γράμμα είναι <b>ενωμένα</b> μέσα στον ενδείκτη. Το τμήμα a του 1ου ψηφίου είναι ενωμένο με το τμήμα a του 2ου, του 3ου και του 4ου ψηφίου. Το ίδιο ισχύει για τα b έως g και για το dp. Κάθε ψηφίο έχει μόνο τη δική του <b>κοινή κάθοδο</b>: D1, D2, D3 και D4.</p>
+<table>
+<thead>
+  <tr><th>Ακροδέκτες</th><th>Πόσοι</th><th>Τι κάνουν</th><th>Πού συνδέονται</th></tr>
+</thead>
+<tbody>
+  <tr><td>a έως g, dp</td><td>8</td><td>κοινοί για όλα τα ψηφία</td><td>στα pin 2 έως 8 με 220 Ω (το dp δεν το χρησιμοποιούμε)</td></tr>
+  <tr><td>D1 έως D4</td><td>4</td><td>η κοινή κάθοδος κάθε ψηφίου</td><td>σε τρανζίστορ, που τα ελέγχουν τα pin 9 έως 12</td></tr>
+</tbody>
+</table>
+<p>Αφού τα τμήματα είναι κοινά, <b>δεν</b> μπορούμε να δείξουμε διαφορετικά ψηφία την ίδια στιγμή. Αν ανάψουν μαζί δύο ψηφία, θα δείχνουν το ίδιο νούμερο. Η λύση είναι η <b>σάρωση</b>, που τη βλέπουμε στο Μέρος 2.</p>
+<h3>Γιατί χρειάζονται τρανζίστορ</h3>
+<p>Όταν ένα ψηφίο δείχνει το 8, ανάβουν 7 τμήματα. Κάθε τμήμα παίρνει περίπου (5 V − 2 V) / 220 Ω ≈ 14 mA. Όλο αυτό το ρεύμα, περίπου <b>100 mA</b>, περνά από την κοινή κάθοδο του ψηφίου. Ένα pin του Arduino αντέχει το πολύ 40 mA. Γι’ αυτό την κάθοδο κάθε ψηφίου τη συνδέουμε στη GND μέσω ενός <b>τρανζίστορ NPN</b>, που λειτουργεί σαν διακόπτης.</p>
+<figure><img src="img/npn_digit.png" alt="Το τρανζίστορ του 1ου ψηφίου" style="width:870px"><figcaption>Το τρανζίστορ του 1ου ψηφίου</figcaption></figure>
+<p>Όταν το pin 9 γίνει <b>HIGH</b>, περνά ένα μικρό ρεύμα από την αντίσταση 1 kΩ στη βάση. Το τρανζίστορ «κλείνει» και ενώνει την κάθοδο D1 με τη GND. Έτσι ανάβει το 1ο ψηφίο. Όταν το pin 9 γίνει <b>LOW</b>, το ψηφίο σβήνει. Τα 4 τρανζίστορ συνδέονται με τον ίδιο τρόπο στα pin 9, 10, 11 και 12.</p>
+<div class="box warn"><div class="bt">⚠️ Προσοχή</div><p>Η αρίθμηση των ακροδεκτών αλλάζει από ενδείκτη σε ενδείκτη. Πριν συνδέσετε, βρείτε στο φύλλο δεδομένων του δικού σας ενδείκτη ποιος ακροδέκτης είναι κάθε τμήμα και κάθε ψηφίο.</p></div>
+<h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
+<h3>Η μέθοδος: σάρωση των ψηφίων</h3>
+<p>Ανάβουμε <b>ένα ψηφίο τη φορά</b>. Πρώτα δίνουμε στα τμήματα το νούμερο του 1ου ψηφίου και ανάβουμε μόνο το 1ο ψηφίο για 5 ms. Μετά το σβήνουμε και κάνουμε το ίδιο για το 2ο, το 3ο και το 4ο ψηφίο. Μετά ξεκινάμε πάλι από την αρχή.</p>
+<figure><img src="img/scan_4digit.png" alt="Σάρωση: κάθε στιγμή είναι αναμμένο μόνο ένα ψηφίο" style="width:870px"><figcaption>Σάρωση: κάθε στιγμή είναι αναμμένο μόνο ένα ψηφίο</figcaption></figure>
+<p>Ένας γύρος και των 4 ψηφίων διαρκεί 4 × 5 = 20 ms. Άρα κάθε ψηφίο ανάβει 50 φορές το δευτερόλεπτο. Το μάτι μας δεν προλαβαίνει να δει τις αλλαγές τόσο γρήγορα. Έτσι βλέπουμε και τα 4 ψηφία αναμμένα μαζί.</p>
+<p>Η σειρά των εντολών για κάθε ψηφίο είναι σημαντική:</p>
+<table>
+<tbody>
+  <tr><td>1</td><td>Δίνουμε στα τμήματα το νούμερο, ενώ όλα τα ψηφία είναι σβηστά.</td></tr>
+  <tr><td>2</td><td>Ανάβουμε το ψηφίο (το pin του τρανζίστορ γίνεται HIGH).</td></tr>
+  <tr><td>3</td><td>Περιμένουμε 5 ms.</td></tr>
+  <tr><td>4</td><td>Σβήνουμε το ψηφίο (LOW), πριν πάμε στο επόμενο.</td></tr>
+</tbody>
+</table>
+<p>Αν αλλάξουμε τα τμήματα πριν σβήσουμε το ψηφίο, για λίγο το νέο νούμερο φαίνεται αχνά και στο προηγούμενο ψηφίο. Αυτό λέγεται «φάντασμα» (ghosting).</p>
+<div class="codebox"><div class="cap">💾 Η συνάρτηση showDigit</div><button type="button">Αντιγραφή</button><pre>void showDigit(int pos, int num) {   // pos: θέση ψηφίου (0 έως 3), num: το νούμερο
+  displayNumber(num);                // 1. Δίνει το νούμερο στα τμήματα.
+  digitalWrite(digits[pos], HIGH);   // 2. Ανάβει το ψηφίο.
+  delay(5);                          // 3. Περιμένει 5 ms.
+  digitalWrite(digits[pos], LOW);    // 4. Σβήνει το ψηφίο.
+}</pre></div>
+<h3>Οι νέες εντολές: διαίρεση / και υπόλοιπο %</h3>
+<p>Για να δείξουμε έναν αριθμό, π.χ. το <b>2026</b>, πρέπει να τον χωρίσουμε σε ψηφία. Το Arduino κάνει αυτή τη δουλειά με δύο πράξεις ακεραίων:</p>
+<table>
+<thead>
+  <tr><th>Πράξη</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>/</code> (διαίρεση)</td><td>Διαιρεί δύο ακέραιους και <b>πετάει τα δεκαδικά</b>. Για παράδειγμα, 2026 / 100 = 20.</td></tr>
+  <tr><td><code>%</code> (υπόλοιπο)</td><td>Δίνει το <b>υπόλοιπο</b> της διαίρεσης. Για παράδειγμα, 2026 % 10 = 6.</td></tr>
+</tbody>
+</table>
+<table>
+<thead>
+  <tr><th>Ψηφίο</th><th>Πράξη</th><th>Υπολογισμός</th><th>Αποτέλεσμα</th></tr>
+</thead>
+<tbody>
+  <tr><td>χιλιάδες</td><td><code>n / 1000</code></td><td>2026 / 1000</td><td>2</td></tr>
+  <tr><td>εκατοντάδες</td><td><code>(n / 100) % 10</code></td><td>20 % 10</td><td>0</td></tr>
+  <tr><td>δεκάδες</td><td><code>(n / 10) % 10</code></td><td>202 % 10</td><td>2</td></tr>
+  <tr><td>μονάδες</td><td><code>n % 10</code></td><td>2026 % 10</td><td>6</td></tr>
+</tbody>
+</table>
+<div class="codebox"><div class="cap">💾 Η συνάρτηση showNumber</div><button type="button">Αντιγραφή</button><pre>void showNumber(int n) {
+  showDigit(0, n / 1000);           // χιλιάδες
+  showDigit(1, (n / 100) % 10);     // εκατοντάδες
+  showDigit(2, (n / 10) % 10);      // δεκάδες
+  showDigit(3, n % 10);             // μονάδες
+}</pre></div>
+<div class="box ok"><div class="bt">✔️ Θυμήσου</div><p>Η σάρωση πρέπει να γίνεται <b>συνέχεια</b>. Γι’ αυτό καλούμε τη showNumber() μέσα στη loop() και <b>δεν</b> βάζουμε μεγάλο delay. Αν βάλουμε delay(1000), ο ενδείκτης θα δείχνει για 1 s μόνο το τελευταίο ψηφίο.</p></div>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Σύνδεση και αργή σάρωση</h3>
+<ol>
+  <li>Τοποθετήστε τον ενδείκτη πάνω από το κανάλι στη μέση του breadboard.</li>
+  <li>Συνδέστε τα τμήματα a έως g στα pin 2 έως 8, το καθένα μέσω μιας αντίστασης 220 Ω.</li>
+  <li>Τοποθετήστε τα 4 τρανζίστορ. Σε κάθε τρανζίστορ ο εκπομπός πάει στη GND, ο συλλέκτης στην κάθοδο ενός ψηφίου (D1 έως D4) και η βάση σε ένα pin (9 έως 12) μέσω μιας αντίστασης 1 kΩ.</li>
+</ol>
+<figure><img src="img/wire_4digit.png" alt="Σύνδεση του ενδείκτη 4 ψηφίων" style="width:870px"><figcaption>Σύνδεση του ενδείκτη 4 ψηφίων</figcaption></figure>
+<ol start="4">
+  <li>Ανεβάστε το πρόγραμμα. Κάθε ψηφίο ανάβει με τη σειρά για 0,5 s και δείχνει τη θέση του: 1, 2, 3, 4.</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Scan_slow</div><button type="button">Αντιγραφή</button><pre>int segments[] = {2, 3, 4, 5, 6, 7, 8};
+int digits[] = {9, 10, 11, 12};        // τα pin των τρανζίστορ για D1 έως D4
+int numbers[10][7] = {
+  {1, 1, 1, 1, 1, 1, 0}, {0, 1, 1, 0, 0, 0, 0}, {1, 1, 0, 1, 1, 0, 1},
+  {1, 1, 1, 1, 0, 0, 1}, {0, 1, 1, 0, 0, 1, 1}, {1, 0, 1, 1, 0, 1, 1},
+  {1, 0, 1, 1, 1, 1, 1}, {1, 1, 1, 0, 0, 0, 0}, {1, 1, 1, 1, 1, 1, 1},
+  {1, 1, 1, 1, 0, 1, 1}
+};
+int wait = 500;                        // ο χρόνος για κάθε ψηφίο σε ms
+
+void setup() {
+  for (int i = 0; i &lt; 7; i++) {
+    pinMode(segments[i], OUTPUT);
+  }
+  for (int d = 0; d &lt; 4; d++) {
+    pinMode(digits[d], OUTPUT);
+    digitalWrite(digits[d], LOW);      // Στην αρχή όλα τα ψηφία είναι σβηστά.
+  }
+}
+
+void loop() {
+  for (int pos = 0; pos &lt; 4; pos++) {
+    displayNumber(pos + 1);            // Το ψηφίο δείχνει τη θέση του.
+    digitalWrite(digits[pos], HIGH);
+    delay(wait);
+    digitalWrite(digits[pos], LOW);
+  }
+}
+
+void displayNumber(int num) {
+  for (int i = 0; i &lt; 7; i++) {
+    digitalWrite(segments[i], numbers[num][i]);
+  }
+}</pre></div>
+<h3>Εφαρμογή 2 – Πόσο γρήγορα πρέπει να γίνεται η σάρωση;</h3>
+<ol>
+  <li>Αλλάξτε την τιμή <code>int wait = 500;</code> σε <b>100</b>, μετά σε <b>20</b> και μετά σε <b>5</b>. Ανεβάστε το πρόγραμμα κάθε φορά.</li>
+  <li>Με ποια τιμή σταματάτε να βλέπετε τα ψηφία να ανάβουν ένα-ένα; Με ποια τιμή φαίνονται και τα 4 σταθερά αναμμένα;</li>
+</ol>
+<h3>Εφαρμογή 3 – Δείχνω τον αριθμό 2026</h3>
+<p>Προσθέστε στο πρόγραμμα τις συναρτήσεις <b>showDigit()</b> και <b>showNumber()</b> του Μέρους 2. Μετά αλλάξτε τη loop() όπως παρακάτω. Αποθηκεύστε ως <b>Show_number</b>.</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>void loop() {
+  showNumber(2026);
+}</pre></div>
+<p>Δοκιμάστε και άλλους αριθμούς, π.χ. 1234 και 905. Τι δείχνει το 1ο ψηφίο για τον αριθμό 905;</p>
+<h3>Εφαρμογή 4 – Ο ενδείκτης δείχνει την τιμή του ποτενσιόμετρου</h3>
+<p>Συνδέστε ένα ποτενσιόμετρο: τα άκρα του στα 5V και στη GND, ο δρομέας στο <b>A0</b>. Αλλάξτε τη loop(), ώστε ο ενδείκτης να δείχνει την τιμή της analogRead() (από 0 έως 1023).</p>
+<div class="codebox"><div class="cap">💾 Show_pot</div><button type="button">Αντιγραφή</button><pre>void loop() {
+  int potValue = analogRead(A0);
+  showNumber(potValue);
+}</pre></div>
+<h3>Tinkercad (αν περισσέψει χρόνος ή για το σπίτι)</h3>
+<p>Το Tinkercad δεν έχει ενδείκτη 4 ψηφίων. Μπορείτε όμως να φτιάξετε τη σάρωση με <b>δύο</b> ενδείκτες 7 τμημάτων (7 Segment Display): ενώστε μεταξύ τους τα ίδια τμήματα των δύο ενδεικτών και συνδέστε το COM του καθενός σε ένα τρανζίστορ <b>NPN Transistor (BJT)</b>.</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>Ενδείκτης 4 ψηφίων</td><td>Τα τμήματα με το ίδιο γράμμα είναι ενωμένα. Κάθε ψηφίο έχει τη δική του κοινή κάθοδο (D1 έως D4).</td></tr>
+  <tr><td>Τρανζίστορ NPN</td><td>Λειτουργεί σαν διακόπτης. Ανάβει το ψηφίο όταν το pin της βάσης γίνει HIGH.</td></tr>
+  <tr><td>Σάρωση</td><td>Ανάβουμε ένα ψηφίο τη φορά, για λίγα ms. Το μάτι βλέπει όλα τα ψηφία αναμμένα μαζί.</td></tr>
+  <tr><td><code>/</code></td><td>Διαίρεση ακεραίων: πετάει τα δεκαδικά. Για παράδειγμα, 2026 / 100 = 20.</td></tr>
+  <tr><td><code>%</code></td><td>Το υπόλοιπο της διαίρεσης. Για παράδειγμα, 2026 % 10 = 6.</td></tr>
+  <tr><td><code>showNumber(n);</code></td><td>Χωρίζει τον αριθμό n σε 4 ψηφία και τα δείχνει με σάρωση. Την καλούμε συνέχεια μέσα στη loop().</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+
+// Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
+if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
+  var lastH = 0;
+  var post = function () {
+    var m = document.querySelector('main') || document.body;
+    var h = Math.ceil(m.getBoundingClientRect().bottom + window.scrollY + 8);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { window.parent.postMessage({ qzHeight: h }, '*'); } catch (e) {}
+  };
+  try { new ResizeObserver(post).observe(document.querySelector('main') || document.body); } catch (e) { setInterval(post, 1000); }
+  window.addEventListener('load', post);
+  post();
+}
+</script>
+</body>
+</html>

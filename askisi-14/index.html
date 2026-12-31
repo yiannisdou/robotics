@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 14 – Θερμοκρασία και υγρασία με τον αισθητήρα DHT11</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 14</h1><p>Θερμοκρασία και υγρασία με τον αισθητήρα DHT11</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Αισθητήρας</td><td>συνδέεις τον αισθητήρα θερμοκρασίας και υγρασίας DHT11</td></tr>
+  <tr><td>Εντολές</td><td>διαβάζεις τον αισθητήρα με τις εντολές μιας βιβλιοθήκης</td></tr>
+  <tr><td>Μέθοδος</td><td>δείχνεις μετρήσεις στην οθόνη LCD με μονάδες μέτρησης</td></tr>
+  <tr><td>Εφαρμογή</td><td>μετεωρολογικός σταθμός με οθόνη και LED που ανάβει όταν ζεσταίνει</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE (με σύνδεση στο διαδίκτυο), Arduino Uno και καλώδιο USB</li>
+  <li>Αισθητήρας DHT11 σε πλακέτα με 3 ακροδέκτες</li>
+  <li>Οθόνη LCD 16×2 με I²C</li>
+  <li>1 LED, 1 αντίσταση 220 Ω, breadboard και καλώδια σύνδεσης</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p>Βιβλιοθήκες και οθόνη LCD (Άσκηση 13)   Σειριακή Οθόνη (Άσκηση 8)   <code>if … else</code> (Άσκηση 4)</p></div>
+<h2>Μέρος 1 – Ο αισθητήρας: DHT11</h2>
+<p>Ο <b>DHT11</b> μετρά τη <b>θερμοκρασία</b> και τη <b>σχετική υγρασία</b> του αέρα. Έχει μέσα του δύο αισθητήρια και ένα μικρό κύκλωμα. Το κύκλωμα μετατρέπει τις μετρήσεις σε ψηφιακά δεδομένα και τα στέλνει στο Arduino από <b>ένα</b> καλώδιο.</p>
+<table>
+<thead>
+  <tr><th>Μέγεθος</th><th>Περιοχή μέτρησης</th><th>Ακρίβεια (περίπου)</th></tr>
+</thead>
+<tbody>
+  <tr><td>Θερμοκρασία</td><td>0 έως 50 °C</td><td>± 2 °C</td></tr>
+  <tr><td>Υγρασία</td><td>20 έως 80 %</td><td>± 5 %</td></tr>
+</tbody>
+</table>
+<p>Ο αισθητήρας δίνει μια νέα μέτρηση <b>κάθε 1 έως 2 δευτερόλεπτα</b>. Γι’ αυτό τον διαβάζουμε το πολύ μία φορά κάθε 2 δευτερόλεπτα. Υπάρχει και ο <b>DHT22</b>, που είναι πιο ακριβής και μετρά σε μεγαλύτερη περιοχή, αλλά κοστίζει περισσότερο.</p>
+<h3>Οι ακροδέκτες</h3>
+<table>
+<thead>
+  <tr><th>Ακροδέκτης</th><th>Arduino Uno</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>+ (VCC)</td><td>5V</td><td>τροφοδοσία</td></tr>
+  <tr><td>S (DATA)</td><td>pin 4</td><td>τα δεδομένα της μέτρησης</td></tr>
+  <tr><td>− (GND)</td><td>GND</td><td>γείωση</td></tr>
+</tbody>
+</table>
+<div class="box ok"><div class="bt">✔️ Θυμήσου</div><p>Η γραμμή DATA χρειάζεται μια αντίσταση <b>pull-up 10 kΩ</b> προς τα 5 V. Ο DHT11 σε <b>πλακέτα με 3 ακροδέκτες</b> την έχει ήδη πάνω του. Αν έχετε τον σκέτο αισθητήρα με 4 ακροδέκτες, βάλτε την αντίσταση εσείς.</p></div>
+<h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
+<h3>Η βιβλιοθήκη DHTlib</h3>
+<p>Ο DHT11 έχει δικό του τρόπο επικοινωνίας με το Arduino. Τη δουλειά αυτή την κάνει η βιβλιοθήκη <b>DHTlib</b>. Την εγκαθιστούμε όπως στην Άσκηση 13:</p>
+<table>
+<tbody>
+  <tr><td>1</td><td>Ανοίξτε <b>Sketch → Include Library → Manage Libraries…</b>.</td></tr>
+  <tr><td>2</td><td>Στο πεδίο αναζήτησης γράψτε <b>DHTlib</b>.</td></tr>
+  <tr><td>3</td><td>Βρείτε τη βιβλιοθήκη <b>DHTlib</b> του <b>Rob Tillaart</b> και πατήστε <b>Install</b>.</td></tr>
+</tbody>
+</table>
+<h3>Οι νέες εντολές</h3>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>#include &lt;dht.h&gt;                   // Φέρνει στο πρόγραμμα τις εντολές του αισθητήρα.
+dht DHT;                           // αντικείμενο για τον αισθητήρα, με όνομα DHT
+
+DHT.read11(4);                     // Διαβάζει τον DHT11 που είναι στο pin 4.
+int temperature = DHT.temperature; // η θερμοκρασία σε °C
+int humidity = DHT.humidity;       // η υγρασία σε %</pre></div>
+<table>
+<thead>
+  <tr><th>Εντολή</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>dht DHT;</code></td><td>Φτιάχνει ένα αντικείμενο για τον αισθητήρα, με όνομα DHT.</td></tr>
+  <tr><td><code>DHT.read11(4);</code></td><td>Ζητά μια νέα μέτρηση από τον DHT11 στο pin 4. Για DHT22 γράφουμε <code>DHT.read22(4);</code>.</td></tr>
+  <tr><td><code>DHT.temperature</code></td><td>Η θερμοκρασία της τελευταίας μέτρησης.</td></tr>
+  <tr><td><code>DHT.humidity</code></td><td>Η σχετική υγρασία της τελευταίας μέτρησης.</td></tr>
+</tbody>
+</table>
+<h3>Η μέθοδος: μετρήσεις με μονάδες στην οθόνη</h3>
+<p>Μια μέτρηση χωρίς μονάδα δεν λέει πολλά. Στην οθόνη γράφουμε πρώτα ένα σύντομο όνομα, μετά την τιμή και στο τέλος τη μονάδα, π.χ. <b>T: 24 °C</b>. Το σύμβολο των βαθμών (°) δεν υπάρχει στο πληκτρολόγιο της οθόνης. Το γράφουμε με την εντολή <code>lcd.print((char) 223);</code>. Ο αριθμός 223 είναι ο κωδικός του συμβόλου ° στην οθόνη.</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>lcd.setCursor(0, 0);
+lcd.print("T: ");
+lcd.print(temperature);
+lcd.print((char) 223);   // το σύμβολο °
+lcd.print("C  ");        // η μονάδα και κενά για να σβήνουν τα παλιά ψηφία</pre></div>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Μετρήσεις στη Σειριακή Οθόνη</h3>
+<ol>
+  <li>Εγκαταστήστε τη βιβλιοθήκη <b>DHTlib</b>, όπως στο Μέρος 2.</li>
+  <li>Συνδέστε τον DHT11: + στα 5V, S στο pin 4, − στη GND.</li>
+</ol>
+<figure><img src="img/wire_dht.png" alt="Σύνδεση του DHT11, της οθόνης και του LED" style="width:736px"><figcaption>Σύνδεση του DHT11, της οθόνης και του LED</figcaption></figure>
+<ol start="3">
+  <li>Ανεβάστε το πρόγραμμα και ανοίξτε τη Σειριακή Οθόνη (9600 baud).</li>
+</ol>
+<div class="codebox"><div class="cap">💾 DHT_Serial</div><button type="button">Αντιγραφή</button><pre>#include &lt;dht.h&gt;
+dht DHT;
+int temperature;
+int humidity;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  DHT.read11(4);                   // Νέα μέτρηση από το pin 4.
+  temperature = DHT.temperature;
+  humidity = DHT.humidity;
+
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.print(" C   Humidity: ");
+  Serial.print(humidity);
+  Serial.println(" %");
+  delay(2000);                     // Ο DHT11 θέλει 2 s ανάμεσα στις μετρήσεις.
+}</pre></div>
+<ol start="4">
+  <li>Κρατήστε τον αισθητήρα στα δάχτυλά σας για μισό λεπτό. Μετά φυσήξτε απαλά πάνω του. Τι αλλάζει στη θερμοκρασία και τι στην υγρασία;</li>
+</ol>
+<h3>Εφαρμογή 2 – Μετεωρολογικός σταθμός με οθόνη</h3>
+<p>Τώρα οι μετρήσεις εμφανίζονται στην οθόνη LCD. Στην αρχή η οθόνη δείχνει για 2 s ένα μήνυμα υποδοχής. Αποθηκεύστε ως <b>Weather_Station</b>.</p>
+<div class="codebox"><div class="cap">💾 Weather_Station</div><button type="button">Αντιγραφή</button><pre>#include &lt;dht.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+dht DHT;
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+int temperature;
+int humidity;
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("Ergasia Arduino");
+  lcd.setCursor(0, 1);
+  lcd.print("Weather Station");
+  delay(2000);
+  lcd.clear();
+}
+
+void loop() {
+  DHT.read11(4);
+  temperature = DHT.temperature;
+  humidity = DHT.humidity;
+
+  lcd.setCursor(0, 0);
+  lcd.print("Temperature: ");
+  lcd.print(temperature);
+  lcd.print((char) 223);           // το σύμβολο °
+  lcd.print(" ");
+
+  lcd.setCursor(0, 1);
+  lcd.print("Humidity:    ");
+  lcd.print(humidity);
+  lcd.print("% ");
+  delay(2000);
+}</pre></div>
+<h3>Εφαρμογή 3 – Προειδοποίηση για ζέστη</h3>
+<p>Προσθέστε ένα LED με 220 Ω στο <b>pin 13</b>. Το LED ανάβει όταν η θερμοκρασία ξεπερνά ένα όριο. Διαλέξτε ένα όριο <b>2 βαθμούς πάνω</b> από τη θερμοκρασία της τάξης, ώστε να το δοκιμάσετε με τα δάχτυλα.</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>  if (temperature &gt; 26) {          // Αν η θερμοκρασία είναι πάνω από 26 °C
+    digitalWrite(13, HIGH);        //   άναψε το LED.
+  } else {
+    digitalWrite(13, LOW);         //   Αλλιώς σβήσε το LED.
+  }</pre></div>
+<p>Βάλτε αυτές τις γραμμές στη loop(), μετά τη μέτρηση. Μην ξεχάσετε το <code>pinMode(13, OUTPUT);</code> στη setup().</p>
+<h3>Tinkercad (αν περισσέψει χρόνος ή για το σπίτι)</h3>
+<p>Το Tinkercad δεν έχει DHT11. Έχει όμως τον αισθητήρα θερμοκρασίας <b>TMP36</b>, που δίνει μια τάση ανάλογη με τη θερμοκρασία. Συνδέστε τον στο A0 και υπολογίστε τη θερμοκρασία με τον τύπο <code>(volts − 0.5) * 100</code>. Δείξτε την τιμή στην οθόνη <b>LCD 16 x 2 (I2C)</b>.</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>DHT11</td><td>Μετρά θερμοκρασία (0 έως 50 °C) και υγρασία (20 έως 80 %). Δίνει νέα μέτρηση κάθε 1 έως 2 s.</td></tr>
+  <tr><td><code>#include &lt;dht.h&gt;</code></td><td>Φέρνει τις εντολές της βιβλιοθήκης DHTlib. Τη βιβλιοθήκη την εγκαθιστούμε μία φορά.</td></tr>
+  <tr><td><code>DHT.read11(4);</code></td><td>Ζητά νέα μέτρηση από τον DHT11 στο pin 4.</td></tr>
+  <tr><td><code>DHT.temperature</code> <code>DHT.humidity</code></td><td>Οι τιμές της τελευταίας μέτρησης: θερμοκρασία σε °C και υγρασία σε %.</td></tr>
+  <tr><td><code>lcd.print((char) 223);</code></td><td>Γράφει στην οθόνη το σύμβολο των βαθμών °.</td></tr>
+  <tr><td>Μετρήσεις στην οθόνη</td><td>Γράφουμε όνομα, τιμή και μονάδα. Στο τέλος βάζουμε κενά, για να σβήνουν τα παλιά ψηφία.</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+
+// Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
+if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
+  var lastH = 0;
+  var post = function () {
+    var m = document.querySelector('main') || document.body;
+    var h = Math.ceil(m.getBoundingClientRect().bottom + window.scrollY + 8);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { window.parent.postMessage({ qzHeight: h }, '*'); } catch (e) {}
+  };
+  try { new ResizeObserver(post).observe(document.querySelector('main') || document.body); } catch (e) { setInterval(post, 1000); }
+  window.addEventListener('load', post);
+  post();
+}
+</script>
+</body>
+</html>

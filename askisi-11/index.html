@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 11 – Ενδείκτης 7 τμημάτων</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 11</h1><p>Ενδείκτης 7 τμημάτων</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Εξάρτημα</td><td>συνδέεις έναν ενδείκτη 7 τμημάτων κοινής καθόδου</td></tr>
+  <tr><td>Εντολές</td><td>χρησιμοποιείς πίνακες (arrays) και γράφεις δικές σου συναρτήσεις</td></tr>
+  <tr><td>Μέθοδος</td><td>γράφεις μια ομάδα εντολών μία φορά και την καλείς όσες φορές θέλεις</td></tr>
+  <tr><td>Εφαρμογή</td><td>ο ενδείκτης μετράει από το 0 έως το 9 και δείχνει τη θέση ενός ποτενσιόμετρου</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE, Arduino Uno και καλώδιο USB</li>
+  <li>Breadboard και καλώδια σύνδεσης</li>
+  <li>1 ενδείκτης 7 τμημάτων κοινής καθόδου (π.χ. 5161AS) και 7 αντιστάσεις 220 Ω</li>
+  <li>1 ποτενσιόμετρο 10 kΩ</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p><code>for</code> (Άσκηση 7)   <code>analogRead()</code>   <code>map()</code> (Ασκήσεις 8 και 9)</p></div>
+<h2>Μέρος 1 – Το εξάρτημα: ενδείκτης 7 τμημάτων</h2>
+<p>Ο <b>ενδείκτης 7 τμημάτων</b> δείχνει τα ψηφία από το 0 έως το 9. Τον βλέπουμε σε ρολόγια, ζυγαριές, φούρνους μικροκυμάτων και αντλίες καυσίμων. Έχει μέσα του <b>7 LED</b> σε σχήμα μπάρας. Κάθε μπάρα λέγεται <b>τμήμα</b> και έχει ένα γράμμα, από το <b>a</b> έως το <b>g</b>. Συνήθως έχει και ένα όγδοο LED για την τελεία, το <b>dp</b>.</p>
+<figure><img src="img/seg7_layout.png" alt="Τα τμήματα a έως g και η τελεία dp" style="width:256px"><figcaption>Τα τμήματα a έως g και η τελεία dp</figcaption></figure>
+<p>Για να εμφανίσουμε ένα ψηφίο, ανάβουμε μόνο τα τμήματα που χρειάζεται. Για παράδειγμα, για το <b>1</b> ανάβουμε τα τμήματα <b>b</b> και <b>c</b>. Για το <b>8</b> ανάβουμε και τα 7 τμήματα.</p>
+<figure><img src="img/seg7_digits.png" alt="Τα ψηφία 0 έως 9" style="width:870px"><figcaption>Τα ψηφία 0 έως 9</figcaption></figure>
+<h3>Κοινή κάθοδος</h3>
+<p>Τα 7 LED έχουν τις <b>καθόδους</b> τους ενωμένες μέσα στον ενδείκτη. Αυτός ο κοινός ακροδέκτης λέγεται <b>COM</b> και τον συνδέουμε στη <b>GND</b>. Κάθε άνοδος (a έως g) πάει σε ένα pin του Arduino μέσω μιας αντίστασης <b>220 Ω</b>. Όταν ένα pin γίνει <b>HIGH</b>, ανάβει το τμήμα του.</p>
+<figure><img src="img/seg7_cc.png" alt="Ενδείκτης κοινής καθόδου: όλες οι κάθοδοι ενώνονται στο COM" style="width:870px"><figcaption>Ενδείκτης κοινής καθόδου: όλες οι κάθοδοι ενώνονται στο COM</figcaption></figure>
+<div class="box warn"><div class="bt">⚠️ Προσοχή</div><p>Υπάρχουν και ενδείκτες <b>κοινής ανόδου</b>. Σε αυτούς το COM πάει στα 5 V και τα τμήματα ανάβουν με <b>LOW</b>. Ελέγξτε τον κωδικό του ενδείκτη σας πριν τον συνδέσετε.</p><p>Κάθε τμήμα θέλει <b>τη δική του</b> αντίσταση 220 Ω. Αν βάλουμε μία αντίσταση στο COM, η φωτεινότητα αλλάζει ανάλογα με το πόσα τμήματα ανάβουν.</p></div>
+<h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
+<h3>Πίνακας (array): πολλές τιμές με ένα όνομα</h3>
+<p>Μέχρι τώρα κάθε μεταβλητή κρατούσε <b>μία</b> τιμή. Ένας <b>πίνακας</b> κρατά <b>πολλές</b> τιμές με ένα όνομα. Οι τιμές γράφονται μέσα σε αγκύλες <code>{ }</code>, χωρισμένες με κόμμα.</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>int segments[] = {2, 3, 4, 5, 6, 7, 8};   // τα pin των τμημάτων a έως g</pre></div>
+<p>Κάθε τιμή έχει έναν αύξοντα αριθμό, που λέγεται <b>δείκτης</b>. Η μέτρηση ξεκινά από το <b>0</b>, όχι από το 1:</p>
+<table>
+<thead>
+  <tr><th>Δείκτης</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+</thead>
+<tbody>
+  <tr><td>segments[ ]</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+  <tr><td>Τμήμα</td><td>a</td><td>b</td><td>c</td><td>d</td><td>e</td><td>f</td><td>g</td></tr>
+</tbody>
+</table>
+<p>Έτσι, το <code>segments[0]</code> είναι το 2 και το <code>segments[6]</code> είναι το 8. Ο πίνακας ταιριάζει πολύ με το <b>for</b>: με ένα for περνάμε από όλες τις τιμές του, τη μία μετά την άλλη.</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>for (int i = 0; i &lt; 7; i++) {
+  pinMode(segments[i], OUTPUT);     // και τα 7 pin γίνονται έξοδοι
+}</pre></div>
+<h3>Πίνακας με γραμμές και στήλες</h3>
+<p>Για κάθε ψηφίο χρειαζόμαστε 7 τιμές: 1 για τμήμα αναμμένο και 0 για σβηστό. Τις γράφουμε σε έναν πίνακα με <b>10 γραμμές</b> (μία για κάθε ψηφίο) και <b>7 στήλες</b> (μία για κάθε τμήμα).</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>int numbers[10][7] = {
+//  a  b  c  d  e  f  g
+  {1, 1, 1, 1, 1, 1, 0},   // 0
+  {0, 1, 1, 0, 0, 0, 0},   // 1
+  {1, 1, 0, 1, 1, 0, 1},   // 2
+  {1, 1, 1, 1, 0, 0, 1},   // 3
+  {0, 1, 1, 0, 0, 1, 1},   // 4
+  {1, 0, 1, 1, 0, 1, 1},   // 5
+  {1, 0, 1, 1, 1, 1, 1},   // 6
+  {1, 1, 1, 0, 0, 0, 0},   // 7
+  {1, 1, 1, 1, 1, 1, 1},   // 8
+  {1, 1, 1, 1, 0, 1, 1}    // 9
+};</pre></div>
+<p>Το <code>numbers[2][3]</code> είναι η τιμή της γραμμής 2 (το ψηφίο 2) και της στήλης 3 (το τμήμα d). Η τιμή είναι 1, άρα στο ψηφίο 2 το τμήμα d ανάβει.</p>
+<h3>Η μέθοδος: δική μας συνάρτηση</h3>
+<p>Μια <b>συνάρτηση</b> είναι μια ομάδα εντολών με ένα όνομα. Την γράφουμε <b>μία φορά</b>, έξω από τη setup() και τη loop(). Μετά την <b>καλούμε</b> με το όνομά της όσες φορές θέλουμε. Οι setup() και loop() είναι κι αυτές συναρτήσεις.</p>
+<div class="codebox"><div class="cap">💾 Η συνάρτηση displayNumber</div><button type="button">Αντιγραφή</button><pre>void displayNumber(int num) {       // num: το ψηφίο που θέλουμε να δείξουμε
+  for (int i = 0; i &lt; 7; i++) {
+    digitalWrite(segments[i], numbers[num][i]);
+  }
+}</pre></div>
+<table>
+<thead>
+  <tr><th>Μέρος</th><th>Τι σημαίνει</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>void</code></td><td>Η συνάρτηση κάνει μια δουλειά, αλλά δεν επιστρέφει αποτέλεσμα.</td></tr>
+  <tr><td><code>displayNumber</code></td><td>Το όνομα που διαλέξαμε. Γράφεται με λατινικούς χαρακτήρες και χωρίς κενά.</td></tr>
+  <tr><td><code>(int num)</code></td><td>Η <b>παράμετρος</b>: η τιμή που δίνουμε κάθε φορά που καλούμε τη συνάρτηση.</td></tr>
+  <tr><td><code>displayNumber(5);</code></td><td>Η <b>κλήση</b>: εκτελεί τις εντολές της συνάρτησης με num = 5. Ο ενδείκτης δείχνει 5.</td></tr>
+</tbody>
+</table>
+<div class="box info"><div class="bt">💡 Γιατί δουλεύει το digitalWrite με 1 και 0;</div><p>Για το Arduino, το <b>1</b> είναι το ίδιο με το <b>HIGH</b> και το <b>0</b> είναι το ίδιο με το <b>LOW</b>. Έτσι, η εντολή <code>digitalWrite(segments[i], numbers[num][i]);</code> ανάβει ή σβήνει κάθε τμήμα με την τιμή του πίνακα.</p></div>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Σύνδεση και έλεγχος των τμημάτων</h3>
+<ol>
+  <li>Τοποθετήστε τον ενδείκτη πάνω από το κανάλι στη μέση του breadboard. Η τελεία dp πρέπει να είναι κάτω δεξιά.</li>
+  <li>Συνδέστε τα τμήματα a έως g στα pin 2 έως 8, το καθένα μέσω μιας αντίστασης 220 Ω. Συνδέστε το COM στη GND. Οι ακροδέκτες του ενδείκτη φαίνονται στο φύλλο δεδομένων του.</li>
+</ol>
+<figure><img src="img/wire_7seg.png" alt="Σύνδεση του ενδείκτη" style="width:768px"><figcaption>Σύνδεση του ενδείκτη</figcaption></figure>
+<ol start="3">
+  <li>Ανεβάστε το πρόγραμμα. Τα τμήματα ανάβουν ένα-ένα, από το a έως το g. Αν κάποιο τμήμα ανάβει σε λάθος σειρά, αλλάξτε θέση στα καλώδιά του.</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Seg_Test</div><button type="button">Αντιγραφή</button><pre>int segments[] = {2, 3, 4, 5, 6, 7, 8};
+
+void setup() {
+  for (int i = 0; i &lt; 7; i++) {
+    pinMode(segments[i], OUTPUT);
+  }
+}
+
+void loop() {
+  for (int i = 0; i &lt; 7; i++) {
+    digitalWrite(segments[i], HIGH);   // άναψε το τμήμα
+    delay(500);
+    digitalWrite(segments[i], LOW);    // σβήσε το τμήμα
+  }
+}</pre></div>
+<h3>Εφαρμογή 2 – Μετράω από το 0 έως το 9</h3>
+<ol>
+  <li>Γράψτε το πρόγραμμα με τον πίνακα numbers και τη συνάρτηση displayNumber(). Αποθηκεύστε το ως <b>Seg_0_9</b>.</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Seg_0_9</div><button type="button">Αντιγραφή</button><pre>int segments[] = {2, 3, 4, 5, 6, 7, 8};
+int numbers[10][7] = {
+  {1, 1, 1, 1, 1, 1, 0},   // 0
+  {0, 1, 1, 0, 0, 0, 0},   // 1
+  {1, 1, 0, 1, 1, 0, 1},   // 2
+  {1, 1, 1, 1, 0, 0, 1},   // 3
+  {0, 1, 1, 0, 0, 1, 1},   // 4
+  {1, 0, 1, 1, 0, 1, 1},   // 5
+  {1, 0, 1, 1, 1, 1, 1},   // 6
+  {1, 1, 1, 0, 0, 0, 0},   // 7
+  {1, 1, 1, 1, 1, 1, 1},   // 8
+  {1, 1, 1, 1, 0, 1, 1}    // 9
+};
+
+void setup() {
+  for (int i = 0; i &lt; 7; i++) {
+    pinMode(segments[i], OUTPUT);
+  }
+}
+
+void loop() {
+  for (int num = 0; num &lt; 10; num++) {
+    displayNumber(num);                // Δείξε το ψηφίο num.
+    delay(1000);
+  }
+}
+
+void displayNumber(int num) {
+  for (int i = 0; i &lt; 7; i++) {
+    digitalWrite(segments[i], numbers[num][i]);
+  }
+}</pre></div>
+<ol start="2">
+  <li>Ελέγξτε ότι κάθε ψηφίο εμφανίζεται σωστά. Αν ένα ψηφίο είναι λάθος, ελέγξτε τη γραμμή του στον πίνακα numbers.</li>
+</ol>
+<h3>Εφαρμογή 3 – Αντίστροφη μέτρηση</h3>
+<p>Αλλάξτε μόνο το for της loop(), ώστε ο ενδείκτης να μετράει ανάποδα, από το 9 έως το 0. Θυμηθείτε την Άσκηση 7: αλλάζουν και τα τρία μέρη του for.</p>
+<h3>Εφαρμογή 4 – Το ποτενσιόμετρο διαλέγει το ψηφίο</h3>
+<p>Προσθέστε ένα ποτενσιόμετρο: τα άκρα του στα 5V και στη GND, ο δρομέας στο <b>A0</b>. Όταν γυρίζουμε το κουμπί, ο ενδείκτης δείχνει ένα ψηφίο από το 0 έως το 9.</p>
+<figure><img src="img/wire_7seg_pot.png" alt="Ο ενδείκτης μαζί με το ποτενσιόμετρο" style="width:768px"><figcaption>Ο ενδείκτης μαζί με το ποτενσιόμετρο</figcaption></figure>
+<div class="codebox"><div class="cap">💾 Seg_pot</div><button type="button">Αντιγραφή</button><pre>void loop() {
+  int potValue = analogRead(A0);              // τιμή από 0 έως 1023
+  int digit = map(potValue, 0, 1024, 0, 10);  // Τη μετατρέπει σε ψηφίο από 0 έως 9.
+  displayNumber(digit);
+  delay(50);
+}</pre></div>
+<p>Γράφουμε 1024 και 10 (και όχι 1023 και 9). Έτσι κάθε ψηφίο πιάνει ίσο κομμάτι της διαδρομής του κουμπιού και το 9 δεν εμφανίζεται μόνο στο τέρμα.</p>
+<h3>Tinkercad (αν περισσέψει χρόνος ή για το σπίτι)</h3>
+<p>Στο Tinkercad ο ενδείκτης είναι το <b>7 Segment Display</b> της λίστας Basic. Κάντε κλικ πάνω του και ελέγξτε ότι το <b>Common</b> είναι <b>Cathode</b>. Όταν περνάτε το ποντίκι πάνω από κάθε ακροδέκτη, εμφανίζεται το όνομά του.</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>Ενδείκτης 7 τμημάτων</td><td>Έχει 7 LED (a έως g). Για κάθε ψηφίο ανάβουμε μόνο τα τμήματα που χρειάζεται.</td></tr>
+  <tr><td>Κοινή κάθοδος</td><td>Το COM πάει στη GND. Κάθε τμήμα έχει δική του αντίσταση 220 Ω και ανάβει με HIGH.</td></tr>
+  <tr><td><code>int segments[] = {2, 3, …};</code></td><td>Ένας πίνακας κρατά πολλές τιμές με ένα όνομα. Ο πρώτος δείκτης είναι το 0.</td></tr>
+  <tr><td><code>numbers[10][7]</code></td><td>Πίνακας με 10 γραμμές και 7 στήλες. Η τιμή numbers[γραμμή][στήλη] είναι 1 ή 0.</td></tr>
+  <tr><td>Συνάρτηση</td><td>Μια ομάδα εντολών με όνομα. Τη γράφουμε μία φορά και την καλούμε όσες φορές θέλουμε.</td></tr>
+  <tr><td><code>displayNumber(5);</code></td><td>Καλεί τη συνάρτηση με παράμετρο 5. Ο ενδείκτης δείχνει το 5.</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+
+// Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
+if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
+  var lastH = 0;
+  var post = function () {
+    var m = document.querySelector('main') || document.body;
+    var h = Math.ceil(m.getBoundingClientRect().bottom + window.scrollY + 8);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { window.parent.postMessage({ qzHeight: h }, '*'); } catch (e) {}
+  };
+  try { new ResizeObserver(post).observe(document.querySelector('main') || document.body); } catch (e) { setInterval(post, 1000); }
+  window.addEventListener('load', post);
+  post();
+}
+</script>
+</body>
+</html>

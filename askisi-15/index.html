@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 15 – Μέτρηση απόστασης με υπερήχους και βομβητής</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 15</h1><p>Μέτρηση απόστασης με υπερήχους και βομβητής</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Αισθητήρας</td><td>μετράς απόσταση με τον αισθητήρα υπερήχων HC-SR04</td></tr>
+  <tr><td>Εντολές</td><td>μετράς τη διάρκεια ενός παλμού με την pulseIn() και βγάζεις ήχο με την tone()</td></tr>
+  <tr><td>Μέθοδος</td><td>υπολογίζεις την απόσταση από τον χρόνο, με τον τύπο απόσταση = ταχύτητα × χρόνος</td></tr>
+  <tr><td>Εφαρμογή</td><td>αισθητήρας στάθμευσης με οθόνη, LED και βομβητή</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE, Arduino Uno και καλώδιο USB</li>
+  <li>Αισθητήρας υπερήχων HC-SR04 και οθόνη LCD 16×2 με I²C</li>
+  <li>3 LED (πράσινο, κίτρινο, κόκκινο) και 3 αντιστάσεις 220 Ω</li>
+  <li>1 βομβητής (passive buzzer), breadboard, καλώδια σύνδεσης και ένας χάρακας ή μετροταινία</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p>Οθόνη LCD (Άσκηση 13)   <code>if … else if</code> (Άσκηση 10)   <code>float</code> (Άσκηση 8)</p></div>
+<h2>Μέρος 1 – Ο αισθητήρας: HC-SR04</h2>
+<p>Ο <b>HC-SR04</b> μετρά την απόσταση από ένα αντικείμενο με <b>υπερήχους</b>. Οι υπέρηχοι είναι ήχος με πολύ μεγάλη συχνότητα (40 kHz), που ο άνθρωπος δεν τον ακούει. Ο αισθητήρας έχει δύο «ματάκια»: ο <b>πομπός</b> στέλνει τον ήχο και ο <b>δέκτης</b> τον ακούει όταν γυρίσει πίσω από το αντικείμενο. Έτσι μετρούν την απόσταση και οι νυχτερίδες.</p>
+<p>Ο HC-SR04 μετρά αποστάσεις από <b>2 cm έως 4 m</b> περίπου. Δουλεύει καλύτερα με αντικείμενα που έχουν σκληρή, επίπεδη επιφάνεια και βρίσκονται ακριβώς απέναντί του.</p>
+<table>
+<thead>
+  <tr><th>Ακροδέκτης</th><th>Arduino Uno</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>VCC</td><td>5V</td><td>τροφοδοσία</td></tr>
+  <tr><td>Trig</td><td>pin 6</td><td>είσοδος: ένας παλμός εδώ ξεκινά μια μέτρηση</td></tr>
+  <tr><td>Echo</td><td>pin 7</td><td>έξοδος: δίνει έναν παλμό όσο κρατάει το ταξίδι του ήχου</td></tr>
+  <tr><td>GND</td><td>GND</td><td>γείωση</td></tr>
+</tbody>
+</table>
+<h3>Πώς γίνεται μια μέτρηση</h3>
+<table>
+<tbody>
+  <tr><td>1</td><td>Το Arduino δίνει στο <b>Trig</b> έναν παλμό HIGH για <b>10 μs</b> (μικροδευτερόλεπτα).</td></tr>
+  <tr><td>2</td><td>Ο αισθητήρας στέλνει 8 παλμούς υπερήχων και κάνει το <b>Echo</b> HIGH.</td></tr>
+  <tr><td>3</td><td>Ο ήχος χτυπά στο αντικείμενο και γυρίζει πίσω. Όταν ο δέκτης τον ακούσει, το <b>Echo</b> γίνεται LOW.</td></tr>
+  <tr><td>4</td><td>Η διάρκεια του παλμού στο Echo είναι ο χρόνος που χρειάστηκε ο ήχος για να <b>πάει και να γυρίσει</b>.</td></tr>
+</tbody>
+</table>
+<figure><img src="img/hcsr04_timing.png" alt="Οι παλμοί στο Trig και στο Echo" style="width:870px"><figcaption>Οι παλμοί στο Trig και στο Echo</figcaption></figure>
+<h3>Ο βομβητής (buzzer)</h3>
+<p>Ο <b>βομβητής</b> βγάζει ήχο. Υπάρχουν δύο είδη:</p>
+<table>
+<thead>
+  <tr><th></th><th>Active buzzer</th><th>Passive buzzer</th></tr>
+</thead>
+<tbody>
+  <tr><td>Τι έχει μέσα</td><td>δικό του κύκλωμα που φτιάχνει τον ήχο</td><td>μόνο ένα μικρό «μεγάφωνο»</td></tr>
+  <tr><td>Πώς τον ελέγχουμε</td><td>με digitalWrite(): HIGH ηχεί, LOW σταματά</td><td>με tone() και noTone()</td></tr>
+  <tr><td>Τι ήχο βγάζει</td><td>πάντα τον ίδιο τόνο</td><td>όποια συχνότητα του δώσουμε, άρα και μελωδίες</td></tr>
+</tbody>
+</table>
+<p>Σε αυτή την άσκηση χρησιμοποιούμε τον <b>passive buzzer</b>. Το + του πάει στο pin 11 και ο άλλος ακροδέκτης στη GND.</p>
+<h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
+<h3>Οι νέες εντολές</h3>
+<table>
+<thead>
+  <tr><th>Εντολή</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>delayMicroseconds(10);</code></td><td>Περιμένει 10 <b>μικρο</b>δευτερόλεπτα (μs). 1 ms = 1000 μs.</td></tr>
+  <tr><td><code>pulseIn(7, HIGH)</code></td><td>Περιμένει να γίνει το pin 7 HIGH και μετρά πόσα μs μένει HIGH. Δίνει αυτόν τον χρόνο.</td></tr>
+  <tr><td><code>long duration;</code></td><td>Μεταβλητή για μεγάλους ακέραιους αριθμούς. Η pulseIn() μπορεί να δώσει τιμές πάνω από 32767, που δεν χωράνε σε int.</td></tr>
+  <tr><td><code>tone(11, 1000);</code></td><td>Ο βομβητής στο pin 11 ηχεί με συχνότητα 1000 Hz, μέχρι να τον σταματήσουμε.</td></tr>
+  <tr><td><code>tone(11, 1000, 100);</code></td><td>Ηχεί με 1000 Hz για 100 ms και μετά σταματά μόνος του.</td></tr>
+  <tr><td><code>noTone(11);</code></td><td>Σταματά τον ήχο στο pin 11.</td></tr>
+</tbody>
+</table>
+<h3>Η μέθοδος: από τον χρόνο στην απόσταση</h3>
+<p>Ο ήχος ταξιδεύει στον αέρα με ταχύτητα περίπου <b>340 m/s</b>, δηλαδή <b>0,034 cm/μs</b>. Από τη Φυσική ξέρουμε ότι <b>απόσταση = ταχύτητα × χρόνος</b>. Ο χρόνος που μετρά η pulseIn() είναι για να <b>πάει και να γυρίσει</b> ο ήχος. Γι’ αυτό διαιρούμε με το <b>2</b>:</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>distance = duration * 0.034 / 2;    // απόσταση σε cm</pre></div>
+<p>Παράδειγμα: η pulseIn() έδωσε 1000 μs. Η απόσταση είναι 1000 × 0,034 / 2 = <b>17 cm</b>.</p>
+<div class="codebox"><div class="cap">💾 Μία μέτρηση απόστασης</div><button type="button">Αντιγραφή</button><pre>digitalWrite(trigPin, LOW);          // Σιγουρευόμαστε ότι το Trig ξεκινά από LOW.
+delayMicroseconds(2);
+digitalWrite(trigPin, HIGH);         // Παλμός 10 μs στο Trig: ξεκινά η μέτρηση.
+delayMicroseconds(10);
+digitalWrite(trigPin, LOW);
+duration = pulseIn(echoPin, HIGH);   // Πόσα μs έμεινε HIGH το Echo;
+distance = duration * 0.034 / 2;     // Η απόσταση σε cm.</pre></div>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Μετράω την απόσταση</h3>
+<ol>
+  <li>Συνδέστε τον HC-SR04: VCC στα 5V, Trig στο pin 6, Echo στο pin 7 και GND στη GND. Η οθόνη LCD μένει συνδεδεμένη, όπως στην Άσκηση 13.</li>
+</ol>
+<figure><img src="img/hcsr04_lcd.png" alt="Σύνδεση του HC-SR04, και της LCD" style="width:870px"><figcaption></figcaption></figure>
+
+<ol start="2">
+  <li>Ανεβάστε το πρόγραμμα. Αποθηκεύστε ως <b>Distance_LCD</b>.</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Distance_LCD</div><button type="button">Αντιγραφή</button><pre>#include &lt;LiquidCrystal_I2C.h&gt;
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+int trigPin = 6;
+int echoPin = 7;
+long duration;
+int distance;
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("Distance Measure");
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+}
+
+void loop() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  duration = pulseIn(echoPin, HIGH);
+  distance = duration * 0.034 / 2;
+
+  lcd.setCursor(0, 1);
+  lcd.print("Distance: ");
+  lcd.print(distance);
+  lcd.print(" cm   ");
+  delay(200);
+}</pre></div>
+<ol start="3">
+  <li>Βάλτε ένα βιβλίο απέναντι από τον αισθητήρα, σε απόσταση 10, 20 και 30 cm. Μετρήστε με τον χάρακα και συγκρίνετε με την ένδειξη της οθόνης.</li>
+</ol>
+<h3>Εφαρμογή 2 – Τρία LED για την απόσταση</h3>
+<p>Προσθέστε τρία LED με 220 Ω: <b>πράσινο</b> στο pin 2, <b>κίτρινο</b> στο pin 3 και <b>κόκκινο</b> στο pin 4. Ανάλογα με την απόσταση ανάβει ένα LED:</p>
+<table>
+<thead>
+  <tr><th>Απόσταση</th><th>LED</th><th>Σημαίνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>πάνω από 30 cm</td><td>πράσινο</td><td>υπάρχει χώρος</td></tr>
+  <tr><td>από 10 έως 30 cm</td><td>κίτρινο</td><td>προσοχή</td></tr>
+  <tr><td>κάτω από 10 cm</td><td>κόκκινο</td><td>σταμάτα</td></tr>
+</tbody>
+</table>
+<figure><img src="img/wire_hcsr04.png" alt="Σύνδεση του HC-SR04, των LED και του βομβητή" style="width:768px"><figcaption>Σύνδεση του HC-SR04, των LED και του βομβητή</figcaption></figure>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>  if (distance &gt; 30) {               // πάνω από 30 cm: πράσινο
+    digitalWrite(2, HIGH);
+    digitalWrite(3, LOW);
+    digitalWrite(4, LOW);
+  } else if (distance &gt;= 10) {       // από 10 έως 30 cm: κίτρινο
+    digitalWrite(2, LOW);
+    digitalWrite(3, HIGH);
+    digitalWrite(4, LOW);
+  } else {                           // κάτω από 10 cm: κόκκινο
+    digitalWrite(2, LOW);
+    digitalWrite(3, LOW);
+    digitalWrite(4, HIGH);
+  }</pre></div>
+<p>Βάλτε αυτές τις γραμμές στη loop(), μετά τον υπολογισμό της απόστασης. Στη setup() προσθέστε τα <code>pinMode(2, OUTPUT);</code>, <code>pinMode(3, OUTPUT);</code> και <code>pinMode(4, OUTPUT);</code>.</p>
+<h3>Εφαρμογή 3 – Αισθητήρας στάθμευσης με βομβητή</h3>
+<p>Συνδέστε τον βομβητή: το + στο pin 11 και τον άλλο ακροδέκτη στη GND. Όσο πλησιάζει το αντικείμενο, τόσο πιο συχνά ακούγεται το «μπιπ». Κάτω από 5 cm ο ήχος γίνεται συνεχής, όπως στα αυτοκίνητα.</p>
+<div class="codebox"><div class="cap">💾 Parking_sensor</div><button type="button">Αντιγραφή</button><pre>  if (distance &lt; 5) {
+    tone(11, 1000);                  // Πολύ κοντά: συνεχής ήχος.
+  } else if (distance &lt; 50) {
+    tone(11, 1000, 50);              // Ένα μπιπ 50 ms.
+    delay(distance * 10);            // Όσο πιο μακριά, τόσο μεγαλύτερη παύση.
+  } else {
+    noTone(11);                      // Πάνω από 50 cm: σιωπή.
+  }</pre></div>
+<p>Πόση είναι η παύση ανάμεσα στα μπιπ, όταν η απόσταση είναι 40 cm; Και όταν είναι 10 cm;</p>
+<h3>Tinkercad (αν περισσέψει χρόνος ή για το σπίτι)</h3>
+<p>Στο Tinkercad ο αισθητήρας είναι ο <b>Ultrasonic Distance Sensor (4-pin)</b> και ο βομβητής είναι ο <b>Piezo</b>. Στην προσομοίωση κάντε κλικ στον αισθητήρα και μετακινήστε το αντικείμενο που εμφανίζεται μπροστά του.</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>HC-SR04</td><td>Στέλνει υπερήχους και ακούει την ηχώ τους. Μετρά από 2 cm έως 4 m περίπου.</td></tr>
+  <tr><td>Trig και Echo</td><td>Ένας παλμός 10 μs στο Trig ξεκινά τη μέτρηση. Η διάρκεια του παλμού στο Echo είναι ο χρόνος του ήχου.</td></tr>
+  <tr><td><code>pulseIn(echoPin, HIGH)</code></td><td>Μετρά πόσα μs μένει HIGH το pin. Το αποτέλεσμα το βάζουμε σε μεταβλητή long.</td></tr>
+  <tr><td><code>duration * 0.034 / 2</code></td><td>Η απόσταση σε cm. Διαιρούμε με το 2, γιατί ο ήχος πηγαίνει και γυρίζει.</td></tr>
+  <tr><td><code>tone(pin, συχνότητα, διάρκεια);</code></td><td>Ο passive buzzer ηχεί με τη συχνότητα που δίνουμε. Χωρίς διάρκεια ηχεί συνέχεια.</td></tr>
+  <tr><td><code>noTone(pin);</code></td><td>Σταματά τον ήχο.</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+
+// Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
+if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
+  var lastH = 0;
+  var post = function () {
+    var m = document.querySelector('main') || document.body;
+    var h = Math.ceil(m.getBoundingClientRect().bottom + window.scrollY + 8);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { window.parent.postMessage({ qzHeight: h }, '*'); } catch (e) {}
+  };
+  try { new ResizeObserver(post).observe(document.querySelector('main') || document.body); } catch (e) { setInterval(post, 1000); }
+  window.addEventListener('load', post);
+  post();
+}
+</script>
+</body>
+</html>
