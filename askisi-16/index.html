@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 16 – Χρήση joystick με Arduino</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 16</h1><p>Χρήση joystick με Arduino</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Εξάρτημα</td><td>συνδέεις ένα αναλογικό joystick και διαβάζεις τους δύο άξονες και το κουμπί του</td></tr>
+  <tr><td>Εντολές</td><td>ενώνεις δύο συνθήκες σε μία, με τα &amp;&amp; (και) και || (ή)</td></tr>
+  <tr><td>Μέθοδος</td><td>χωρίζεις τις τιμές σε περιοχές: αριστερά, κέντρο, δεξιά</td></tr>
+  <tr><td>Εφαρμογή</td><td>5 LED δείχνουν προς τα πού γέρνει ο μοχλός και η οθόνη δείχνει τις τιμές</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE, Arduino Uno και καλώδιο USB</li>
+  <li>Joystick (πλακέτα με 5 ακροδέκτες) και οθόνη LCD 16×2 με I²C</li>
+  <li>5 LED, 5 αντιστάσεις 220 Ω, breadboard και καλώδια σύνδεσης</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p>Ποτενσιόμετρο και <code>analogRead()</code> (Άσκηση 8)   <code>INPUT_PULLUP</code> (Άσκηση 4)   <code>if … else if</code> (Άσκηση 10)   οθόνη LCD (Άσκηση 13)</p></div>
+<h2>Μέρος 1 – Το εξάρτημα: joystick</h2>
+<p>Το <b>joystick</b> είναι ένας μοχλός που γέρνει προς όλες τις κατευθύνσεις. Το βρίσκουμε σε χειριστήρια παιχνιδιών, σε τηλεχειριστήρια για drone και σε γερανούς. Μέσα του έχει <b>δύο ποτενσιόμετρα</b> 10 kΩ:</p>
+<ul>
+  <li>το ένα μετρά πόσο γέρνει ο μοχλός <b>αριστερά-δεξιά</b> (άξονας <b>X</b>)</li>
+  <li>το άλλο μετρά πόσο γέρνει <b>πάνω-κάτω</b> (άξονας <b>Y</b>)</li>
+</ul>
+<p>Έχει επίσης ένα <b>μπουτόν</b>, που πατιέται όταν πιέζουμε τον μοχλό προς τα κάτω.</p>
+<table>
+<thead>
+  <tr><th>Ακροδέκτης</th><th>Arduino Uno</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>GND</td><td>GND</td><td>γείωση</td></tr>
+  <tr><td>+5V</td><td>5V</td><td>τροφοδοσία</td></tr>
+  <tr><td>VRx</td><td>A0</td><td>τάση από 0 έως 5 V για τον άξονα X</td></tr>
+  <tr><td>VRy</td><td>A1</td><td>τάση από 0 έως 5 V για τον άξονα Y</td></tr>
+  <tr><td>SW</td><td>pin 8</td><td>το μπουτόν: ενώνεται με τη GND όταν πατηθεί</td></tr>
+</tbody>
+</table>
+<p>Κάθε άξονας δίνει μια τιμή analogRead() από 0 έως 1023, όπως ένα ποτενσιόμετρο. Όταν αφήνουμε τον μοχλό ελεύθερο, γυρίζει στο κέντρο και οι δύο τιμές είναι περίπου <b>512</b>.</p>
+<figure><img src="img/joystick_axes.png" alt="Οι τιμές του joystick στις 4 κατευθύνσεις" style="width:416px"><figcaption>Οι τιμές του joystick στις 4 κατευθύνσεις</figcaption></figure>
+<div class="box ok"><div class="bt">✔️ Θυμήσου</div><p>Οι τιμές στις άκρες εξαρτώνται από το πώς είναι γυρισμένη η πλακέτα του joystick. Πρώτα <b>μετράμε</b> στη Σειριακή Οθόνη και μετά γράφουμε το πρόγραμμα.</p><p>Το μπουτόν SW δεν έχει αντίσταση pull-up. Γι’ αυτό ορίζουμε το pin 8 με <code>INPUT_PULLUP</code>. Όπως στην Άσκηση 4, το πατημένο μπουτόν δίνει <b>LOW</b>.</p></div>
+<h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
+<h3>Η μέθοδος: περιοχές τιμών</h3>
+<p>Η τιμή στο κέντρο δεν είναι ποτέ ακριβώς 512. Αλλάζει λίγο, ακόμα και όταν δεν αγγίζουμε τον μοχλό. Γι’ αυτό δεν ελέγχουμε μία τιμή. Χωρίζουμε τις τιμές σε <b>τρεις περιοχές</b>:</p>
+<table>
+<thead>
+  <tr><th>Τιμή X</th><th>Περιοχή</th><th>Ο μοχλός είναι</th></tr>
+</thead>
+<tbody>
+  <tr><td>κάτω από 450</td><td>0 έως 449</td><td>αριστερά</td></tr>
+  <tr><td>από 450 έως 550</td><td>450 έως 550</td><td>στο κέντρο</td></tr>
+  <tr><td>πάνω από 550</td><td>551 έως 1023</td><td>δεξιά</td></tr>
+</tbody>
+</table>
+<h3>Οι νέες εντολές: &amp;&amp; και ||</h3>
+<p>Για την περιοχή του κέντρου πρέπει να ισχύουν <b>δύο</b> συνθήκες μαζί: η τιμή να είναι μεγαλύτερη ή ίση με 450 <b>και</b> μικρότερη ή ίση με 550. Δύο συνθήκες τις ενώνουμε σε μία με το <b>&amp;&amp;</b> (και) ή με το <b>||</b> (ή).</p>
+<table>
+<thead>
+  <tr><th>Τελεστής</th><th>Τι σημαίνει</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>&amp;&amp;</code> (και)</td><td>Η συνθήκη ισχύει μόνο αν ισχύουν <b>και οι δύο</b>. Για παράδειγμα, <code>x &gt;= 450 &amp;&amp; x &lt;= 550</code> σημαίνει «το x είναι από 450 έως 550».</td></tr>
+  <tr><td><code>||</code> (ή)</td><td>Η συνθήκη ισχύει αν ισχύει <b>τουλάχιστον μία</b>. Για παράδειγμα, <code>x &lt; 450 || x &gt; 550</code> σημαίνει «ο μοχλός δεν είναι στο κέντρο του X».</td></tr>
+</tbody>
+</table>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>if (xPosition &gt;= 450 &amp;&amp; xPosition &lt;= 550 &amp;&amp;
+    yPosition &gt;= 450 &amp;&amp; yPosition &lt;= 550) {
+  digitalWrite(ledC, HIGH);    // Και οι δύο άξονες είναι στο κέντρο: άναψε το μεσαίο LED.
+} else {
+  digitalWrite(ledC, LOW);
+}</pre></div>
+<div class="box warn"><div class="bt">⚠️ Προσοχή</div><p>Γράφουμε <b>δύο</b> σύμβολα: <code>&amp;&amp;</code> και <code>||</code>. Το <code>||</code> το γράφουμε με το πλήκτρο που έχει την κάθετη γραμμή, μαζί με το Shift.</p></div>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Οι τιμές του joystick στη Σειριακή Οθόνη</h3>
+<ol>
+  <li>Συνδέστε το joystick: GND στη GND, +5V στα 5V, VRx στο A0, VRy στο A1 και SW στο pin 8. Μη συνδέσετε ακόμα τα LED.</li>
+</ol>
+<figure><img src="img/wire_joystick.png" alt="Σύνδεση του joystick και των 5 LED" style="width:752px"><figcaption>Σύνδεση του joystick και των 5 LED</figcaption></figure>
+<ol start="2">
+  <li>Ανεβάστε το πρόγραμμα και ανοίξτε τη Σειριακή Οθόνη (9600 baud).</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Joystick_Serial</div><button type="button">Αντιγραφή</button><pre>int joyX = A0;
+int joyY = A1;
+int joyButton = 8;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(joyButton, INPUT_PULLUP);   // Το πατημένο μπουτόν δίνει LOW.
+}
+
+void loop() {
+  int xPosition = analogRead(joyX);
+  int yPosition = analogRead(joyY);
+  int buttonState = digitalRead(joyButton);
+
+  Serial.print("X: ");
+  Serial.print(xPosition);
+  Serial.print("  Y: ");
+  Serial.print(yPosition);
+  Serial.print("  SW: ");
+  Serial.println(buttonState);
+  delay(200);
+}</pre></div>
+<ol start="3">
+  <li>Γείρετε τον μοχλό τέρμα προς κάθε κατεύθυνση και γράψτε τις τιμές X και Y. Πατήστε και τον μοχλό: τι τιμή δίνει το SW;</li>
+</ol>
+<h3>Εφαρμογή 2 – Πέντε LED για τις κατευθύνσεις</h3>
+<p>Συνδέστε 5 LED με 220 Ω: <b>αριστερά</b> στο pin 2, <b>δεξιά</b> στο pin 3, <b>πάνω</b> στο pin 4, <b>κάτω</b> στο pin 5 και <b>κέντρο</b> στο pin 6. Βάλτε τα LED στο breadboard σε σχήμα σταυρού. Αποθηκεύστε ως <b>Joystick_LED</b>.</p>
+<div class="codebox"><div class="cap">💾 Joystick_LED</div><button type="button">Αντιγραφή</button><pre>int ledL = 2;
+int ledR = 3;
+int ledU = 4;
+int ledD = 5;
+int ledC = 6;
+
+void setup() {
+  for (int led = 2; led &lt;= 6; led++) {
+    pinMode(led, OUTPUT);
+  }
+}
+
+void loop() {
+  int xPosition = analogRead(A0);
+  int yPosition = analogRead(A1);
+
+  if (xPosition &gt;= 450 &amp;&amp; xPosition &lt;= 550 &amp;&amp;
+      yPosition &gt;= 450 &amp;&amp; yPosition &lt;= 550) {
+    digitalWrite(ledC, HIGH);        // Ο μοχλός είναι στο κέντρο.
+  } else {
+    digitalWrite(ledC, LOW);
+  }
+
+  if (xPosition &gt; 550) {             // δεξιά
+    digitalWrite(ledR, HIGH);
+  } else {
+    digitalWrite(ledR, LOW);
+  }
+  if (xPosition &lt; 450) {             // αριστερά
+    digitalWrite(ledL, HIGH);
+  } else {
+    digitalWrite(ledL, LOW);
+  }
+  if (yPosition &gt; 550) {             // κάτω
+    digitalWrite(ledD, HIGH);
+  } else {
+    digitalWrite(ledD, LOW);
+  }
+  if (yPosition &lt; 450) {             // πάνω
+    digitalWrite(ledU, HIGH);
+  } else {
+    digitalWrite(ledU, LOW);
+  }
+}</pre></div>
+<ol>
+  <li>Αν ένα LED ανάβει για λάθος κατεύθυνση, ελέγξτε τις τιμές της Εφαρμογής 1. Αλλάξτε το pin του LED στο πρόγραμμα ή τη θέση του LED στο breadboard.</li>
+  <li>Γείρετε τον μοχλό διαγώνια, πάνω και δεξιά. Πόσα LED ανάβουν; Γιατί;</li>
+</ol>
+<h3>Εφαρμογή 3 – Οι τιμές στην οθόνη</h3>
+<p>Προσθέστε την οθόνη LCD στο πρόγραμμα της Εφαρμογής 2. Η 1η γραμμή δείχνει τις τιμές X και Y. Η 2η γραμμή δείχνει <b>Pressed</b> όταν πατάμε τον μοχλό και <b>Free</b> όταν δεν τον πατάμε.</p>
+<div class="codebox"><div class="cap">💾 Joystick_LCD</div><button type="button">Αντιγραφή</button><pre>  lcd.setCursor(0, 0);
+  lcd.print("X:");
+  lcd.print(xPosition);
+  lcd.print("   ");
+  lcd.setCursor(8, 0);
+  lcd.print("Y:");
+  lcd.print(yPosition);
+  lcd.print("   ");
+
+  lcd.setCursor(0, 1);
+  if (digitalRead(8) == LOW) {       // Με INPUT_PULLUP, το LOW σημαίνει πατημένο.
+    lcd.print("Pressed");
+  } else {
+    lcd.print("Free   ");            // Τα κενά σβήνουν τα γράμματα του «Pressed».
+  }
+  delay(100);</pre></div>
+<p>Μην ξεχάσετε στην αρχή του προγράμματος τις γραμμές της οθόνης (<code>#include</code> και <code>LiquidCrystal_I2C lcd(0x27, 16, 2);</code>), και στη setup() τα <code>lcd.init();</code>, <code>lcd.backlight();</code> και <code>pinMode(8, INPUT_PULLUP);</code>.</p>
+<h3>Tinkercad (αν περισσέψει χρόνος ή για το σπίτι)</h3>
+<p>Το Tinkercad δεν έχει joystick. Μπορείτε όμως να βάλετε <b>δύο ποτενσιόμετρα</b>, ένα στο A0 για τον άξονα X και ένα στο A1 για τον άξονα Y. Το πρόγραμμα της Εφαρμογής 2 δουλεύει χωρίς αλλαγές.</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>Joystick</td><td>Έχει δύο ποτενσιόμετρα (άξονες X και Y) και ένα μπουτόν. Στο κέντρο οι τιμές είναι περίπου 512.</td></tr>
+  <tr><td>Περιοχές τιμών</td><td>Χωρίζουμε τις τιμές σε περιοχές, π.χ. κάτω από 450 αριστερά, 450 έως 550 κέντρο, πάνω από 550 δεξιά.</td></tr>
+  <tr><td><code>&amp;&amp;</code></td><td>Η συνθήκη ισχύει μόνο αν ισχύουν και οι δύο συνθήκες.</td></tr>
+  <tr><td><code>||</code></td><td>Η συνθήκη ισχύει αν ισχύει τουλάχιστον μία από τις δύο συνθήκες.</td></tr>
+  <tr><td>Μπουτόν SW</td><td>Το ορίζουμε με INPUT_PULLUP. Όταν πατάμε τον μοχλό, το Arduino διαβάζει LOW.</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+
+// Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
+if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
+  var lastH = 0;
+  var post = function () {
+    var m = document.querySelector('main') || document.body;
+    var h = Math.ceil(m.getBoundingClientRect().bottom + window.scrollY + 8);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { window.parent.postMessage({ qzHeight: h }, '*'); } catch (e) {}
+  };
+  try { new ResizeObserver(post).observe(document.querySelector('main') || document.body); } catch (e) { setInterval(post, 1000); }
+  window.addEventListener('load', post);
+  post();
+}
+</script>
+</body>
+</html>

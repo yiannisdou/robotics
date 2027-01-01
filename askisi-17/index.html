@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 17 – Έλεγχος Σερβοκινητήρα με Arduino</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 17</h1><p>Έλεγχος Σερβοκινητήρα με Arduino</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Εξάρτημα</td><td>συνδέεις έναν σερβοκινητήρα και τον γυρίζεις σε όποια γωνία θέλεις</td></tr>
+  <tr><td>Εντολές</td><td>χρησιμοποιείς τη βιβλιοθήκη Servo: attach() και write()</td></tr>
+  <tr><td>Μέθοδος</td><td>μετατρέπεις την τιμή ενός αισθητήρα σε γωνία με τη map()</td></tr>
+  <tr><td>Εφαρμογή</td><td>μπάρα εισόδου πάρκινγκ που ανοίγει και κλείνει με το joystick</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE, Arduino Uno και καλώδιο USB</li>
+  <li>Σερβοκινητήρας SG90 και 1 ποτενσιόμετρο 10 kΩ</li>
+  <li>Joystick, οθόνη LCD 16×2 με I²C και το 3D μοντέλο της μπάρας (αν υπάρχει)</li>
+  <li>Breadboard και καλώδια σύνδεσης</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p><code>for</code> (Άσκηση 7)   <code>map()</code> και PWM (Άσκηση 9)   οθόνη LCD (Άσκηση 13)   joystick (Άσκηση 16)</p></div>
+<h2>Μέρος 1 – Το εξάρτημα: σερβοκινητήρας</h2>
+<p>Ο <b>σερβοκινητήρας</b> (servo) γυρίζει τον άξονά του σε μια <b>ακριβή γωνία</b>, από <b>0° έως 180°</b>, και μένει εκεί. Τον βρίσκουμε σε μπάρες πάρκινγκ, σε ρομποτικούς βραχίονες, σε αεροπλανάκια με τηλεχειρισμό και σε κλειδαριές.</p>
+<p>Μέσα του έχει:</p>
+<ul>
+  <li>έναν μικρό <b>κινητήρα</b> συνεχούς ρεύματος</li>
+  <li><b>γρανάζια</b>, που μειώνουν τις στροφές και δίνουν μεγάλη δύναμη στον άξονα</li>
+  <li>ένα <b>ποτενσιόμετρο</b> στον άξονα, που μετρά σε ποια γωνία βρίσκεται</li>
+  <li>ένα <b>ηλεκτρονικό κύκλωμα</b>, που γυρίζει τον κινητήρα μέχρι να φτάσει ο άξονας στη γωνία που ζητήσαμε</li>
+</ul>
+<h3>Τα καλώδια</h3>
+<table>
+<thead>
+  <tr><th>Καλώδιο</th><th>Arduino Uno</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>κόκκινο</td><td>5V</td><td>τροφοδοσία</td></tr>
+  <tr><td>καφέ ή μαύρο</td><td>GND</td><td>γείωση</td></tr>
+  <tr><td>πορτοκαλί ή κίτρινο</td><td>pin 9</td><td>σήμα: οι παλμοί που ορίζουν τη γωνία</td></tr>
+</tbody>
+</table>
+<h3>Πώς ορίζεται η γωνία</h3>
+<p>Ο servo δέχεται έναν παλμό κάθε <b>20 ms</b> (50 φορές το δευτερόλεπτο). Η <b>διάρκεια</b> του παλμού λέει στον servo σε ποια γωνία να πάει:</p>
+<figure><img src="img/servo_pulse.png" alt="Η διάρκεια του παλμού ορίζει τη γωνία" style="width:870px"><figcaption>Η διάρκεια του παλμού ορίζει τη γωνία</figcaption></figure>
+<div class="box warn"><div class="bt">⚠️ Προσοχή</div><p>Ένας μικρός servo, όπως ο SG90, δουλεύει με τα 5V του Arduino. Μεγαλύτεροι servo θέλουν <b>δικό τους τροφοδοτικό</b>, με κοινή γείωση με το Arduino.</p><p>Μη γυρίζετε τον άξονα του servo με το χέρι. Τα γρανάζια μπορεί να σπάσουν.</p></div>
+<h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
+<h3>Η βιβλιοθήκη Servo</h3>
+<p>Τους παλμούς δεν χρειάζεται να τους φτιάξουμε εμείς. Τους φτιάχνει η βιβλιοθήκη <b>Servo</b>, που είναι ήδη εγκατεστημένη στο Arduino IDE. Εμείς δίνουμε μόνο τη γωνία.</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>#include &lt;Servo.h&gt;       // Φέρνει τις εντολές της βιβλιοθήκης Servo.
+Servo myservo;           // αντικείμενο για τον servo, με όνομα myservo
+
+void setup() {
+  myservo.attach(9);     // Ο servo είναι στο pin 9.
+}
+
+void loop() {
+  myservo.write(90);     // Γύρνα τον άξονα στις 90°.
+}</pre></div>
+<table>
+<thead>
+  <tr><th>Εντολή</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>Servo myservo;</code></td><td>Φτιάχνει ένα αντικείμενο για τον servo. Για δεύτερο servo φτιάχνουμε δεύτερο αντικείμενο, π.χ. <code>Servo servo2;</code>.</td></tr>
+  <tr><td><code>myservo.attach(9);</code></td><td>Λέει στη βιβλιοθήκη σε ποιο pin είναι ο servo. Γράφεται στη setup().</td></tr>
+  <tr><td><code>myservo.write(γωνία);</code></td><td>Γυρίζει τον άξονα στη γωνία που δίνουμε, από 0 έως 180.</td></tr>
+</tbody>
+</table>
+<h3>Η μέθοδος: από την τιμή του αισθητήρα στη γωνία</h3>
+<p>Στην Άσκηση 9 μετατρέψαμε την τιμή του ποτενσιόμετρου (0 έως 1023) σε φωτεινότητα (0 έως 255). Με τον ίδιο τρόπο τη μετατρέπουμε σε <b>γωνία</b> (0 έως 180):</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>int val = analogRead(A0);          // από 0 έως 1023
+val = map(val, 0, 1023, 0, 180);   // από 0 έως 180 μοίρες
+myservo.write(val);</pre></div>
+<div class="box ok"><div class="bt">✔️ Θυμήσου</div><p>Ο servo χρειάζεται λίγο χρόνο για να φτάσει στη νέα γωνία. Γι’ αυτό μετά από κάθε <code>write()</code> βάζουμε ένα μικρό <code>delay()</code>, π.χ. 15 ms για 1° ή 500 ms για μεγάλη κίνηση.</p></div>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Sweep: ο άξονας πηγαίνει πέρα-δώθε</h3>
+<ol>
+  <li>Συνδέστε τον servo: κόκκινο καλώδιο στα 5V, καφέ στη GND και πορτοκαλί στο pin 9.</li>
+</ol>
+<figure><img src="img/wire_servo.png" alt="Σύνδεση του σερβοκινητήρα" style="width:870px"><figcaption>Σύνδεση του σερβοκινητήρα</figcaption></figure>
+<ol start="2">
+  <li>Ανοίξτε το έτοιμο παράδειγμα <b>File → Examples → Servo → Sweep</b> και ανεβάστε το. Ο κώδικας, χωρίς τα σχόλια στα αγγλικά, είναι:</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Sweep</div><button type="button">Αντιγραφή</button><pre>#include &lt;Servo.h&gt;
+Servo myservo;
+int pos = 0;                          // η γωνία του servo
+
+void setup() {
+  myservo.attach(9);
+}
+
+void loop() {
+  for (pos = 0; pos &lt;= 180; pos++) {  // από 0° έως 180°, ανά 1°
+    myservo.write(pos);
+    delay(15);                        // Περιμένει 15 ms να φτάσει ο servo.
+  }
+  for (pos = 180; pos &gt;= 0; pos--) {  // από 180° έως 0°
+    myservo.write(pos);
+    delay(15);
+  }
+}</pre></div>
+<ol start="3">
+  <li>Αλλάξτε το <code>delay(15)</code> σε <code>delay(30)</code> και στα δύο for. Τι αλλάζει στην κίνηση;</li>
+</ol>
+<h3>Εφαρμογή 2 – Συγκεκριμένες γωνίες</h3>
+<p>Αλλάξτε τη loop(), ώστε ο άξονας να πηγαίνει με τη σειρά στις γωνίες <b>0°, 45°, 90°, 135° και 180°</b>. Σε κάθε γωνία μένει για 1 s. Μετά γυρίζει στις 0° και ξεκινά από την αρχή.</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>void loop() {
+  for (pos = 0; pos &lt;= 180; pos = pos + 45) {
+    myservo.write(pos);
+    delay(1000);
+  }
+}</pre></div>
+<h3>Εφαρμογή 3 – Knob: ο servo ακολουθεί το ποτενσιόμετρο</h3>
+<p>Συνδέστε ένα ποτενσιόμετρο: τα άκρα στα 5V και στη GND, ο δρομέας στο <b>A0</b>. Η οθόνη LCD δείχνει τη γωνία. Αποθηκεύστε ως <b>servo_knob</b>.</p>
+<figure><img src="img/wire_servo_pot.png" alt="Ο servo με το ποτενσιόμετρο" style="width:704px"><figcaption>Ο servo με το ποτενσιόμετρο</figcaption></figure>
+<div class="codebox"><div class="cap">💾 servo_knob</div><button type="button">Αντιγραφή</button><pre>#include &lt;Servo.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+Servo myservo;
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+int val;
+
+void setup() {
+  myservo.attach(9);
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("Servo controller");
+}
+
+void loop() {
+  val = analogRead(A0);
+  val = map(val, 0, 1023, 0, 180);
+  myservo.write(val);
+
+  lcd.setCursor(0, 1);
+  lcd.print("s1 = ");
+  lcd.print(val);
+  lcd.print(" degrees  ");
+  delay(15);
+}</pre></div>
+<p>Τι θα γίνει αν γράψετε <code>map(val, 0, 1023, 0, 90)</code>; Δοκιμάστε το.</p>
+<h3>Εφαρμογή 4 – Μπάρα εισόδου πάρκινγκ</h3>
+<p>Στο 3D μοντέλο, ο servo κινεί τη <b>μπάρα</b> και το <b>joystick</b> είναι ο διακόπτης του φύλακα. Όταν γέρνουμε τον μοχλό <b>πάνω</b>, η μπάρα ανοίγει (90°). Όταν τον γέρνουμε <b>κάτω</b>, κλείνει (0°). Η οθόνη δείχνει την κατάσταση της μπάρας.</p>
+<figure><img src="img/wire_servo_joy.png" alt="Servo, joystick και οθόνη για την μπάρα" style="width:768px"><figcaption>Servo, joystick και οθόνη για την μπάρα</figcaption></figure>
+<div class="codebox"><div class="cap">💾 Parking_bar</div><button type="button">Αντιγραφή</button><pre>#include &lt;Servo.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+Servo bar;                           // ο servo της μπάρας
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+void setup() {
+  bar.attach(9);
+  bar.write(0);                      // Στην αρχή η μπάρα είναι κλειστή.
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("Parking");
+  lcd.setCursor(0, 1);
+  lcd.print("Bar: CLOSED");
+}
+
+void loop() {
+  int yPosition = analogRead(A1);    // ο άξονας Y του joystick
+
+  if (yPosition &lt; 300) {             // Ο μοχλός γέρνει πάνω:
+    bar.write(90);                   //   η μπάρα ανοίγει.
+    lcd.setCursor(5, 1);
+    lcd.print("OPEN  ");
+  } else if (yPosition &gt; 700) {      // Ο μοχλός γέρνει κάτω:
+    bar.write(0);                    //   η μπάρα κλείνει.
+    lcd.setCursor(5, 1);
+    lcd.print("CLOSED");
+  }
+  delay(100);
+}</pre></div>
+<p>Όταν ο μοχλός είναι στο κέντρο (τιμές από 300 έως 700), δεν ισχύει καμία συνθήκη. Γι’ αυτό η μπάρα <b>μένει όπως ήταν</b>. Αν η μπάρα κινείται ανάποδα, αλλάξτε τις γωνίες 90 και 0 μεταξύ τους.</p>
+<p><b>Για όσους τελειώσουν:</b> κάντε την μπάρα να ανοίγει <b>αργά</b>, με ένα for από 0° έως 90°, όπως στην Εφαρμογή 1.</p>
+<h3>Tinkercad (αν περισσέψει χρόνος ή για το σπίτι)</h3>
+<p>Στο Tinkercad ο servo είναι ο <b>Micro Servo</b> της λίστας Basic. Η βιβλιοθήκη Servo υπάρχει ήδη. Φτιάξτε την Εφαρμογή 3 με ένα ποτενσιόμετρο και την οθόνη <b>LCD 16 x 2 (I2C)</b>.</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>Σερβοκινητήρας</td><td>Γυρίζει τον άξονα σε ακριβή γωνία, από 0° έως 180°, και μένει εκεί.</td></tr>
+  <tr><td>Παλμός ελέγχου</td><td>Ένας παλμός κάθε 20 ms. Με 1 ms πάει στις 0°, με 1,5 ms στις 90° και με 2 ms στις 180°.</td></tr>
+  <tr><td><code>#include &lt;Servo.h&gt;</code></td><td>Η βιβλιοθήκη Servo φτιάχνει μόνη της τους παλμούς. Είναι ήδη εγκατεστημένη.</td></tr>
+  <tr><td><code>myservo.attach(9);</code></td><td>Ορίζει σε ποιο pin είναι ο servo. Γράφεται στη setup().</td></tr>
+  <tr><td><code>myservo.write(γωνία);</code></td><td>Γυρίζει τον άξονα στη γωνία που δίνουμε.</td></tr>
+  <tr><td><code>map(val, 0, 1023, 0, 180)</code></td><td>Μετατρέπει την τιμή του αισθητήρα σε γωνία.</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+
+// Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
+if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
+  var lastH = 0;
+  var post = function () {
+    var m = document.querySelector('main') || document.body;
+    var h = Math.ceil(m.getBoundingClientRect().bottom + window.scrollY + 8);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { window.parent.postMessage({ qzHeight: h }, '*'); } catch (e) {}
+  };
+  try { new ResizeObserver(post).observe(document.querySelector('main') || document.body); } catch (e) { setInterval(post, 1000); }
+  window.addEventListener('load', post);
+  post();
+}
+</script>
+</body>
+</html>
