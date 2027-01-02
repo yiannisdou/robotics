@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 18 – Βηματικός κινητήρας με την πλακέτα ULN2003</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 18</h1><p>Βηματικός κινητήρας με την πλακέτα ULN2003</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Εξάρτημα</td><td>συνδέεις τον βηματικό κινητήρα 28BYJ-48 με την πλακέτα οδήγησης ULN2003</td></tr>
+  <tr><td>Εντολές</td><td>χρησιμοποιείς τη βιβλιοθήκη Stepper: setSpeed() και step()</td></tr>
+  <tr><td>Μέθοδος</td><td>υπολογίζεις πόσα βήματα χρειάζονται για μια γωνία</td></tr>
+  <tr><td>Εφαρμογή</td><td>ο κινητήρας κάνει πλήρεις στροφές, πηγαίνει σε γωνίες και τον γυρίζουμε με το joystick</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE, Arduino Uno και καλώδιο USB</li>
+  <li>Βηματικός κινητήρας 28BYJ-48 και πλακέτα οδήγησης ULN2003</li>
+  <li>Τροφοδοτικό 5 V (προτείνεται), joystick, οθόνη LCD 16×2 με I²C και καλώδια σύνδεσης</li>
+  <li>Ένα κομμάτι χαρτοταινία, για να βλέπετε πόσο γυρίζει ο άξονας</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p><code>for</code> (Άσκηση 7)   βιβλιοθήκες και οθόνη LCD (Άσκηση 13)   joystick (Άσκηση 16)</p></div>
+<h2>Μέρος 1 – Το εξάρτημα: βηματικός κινητήρας</h2>
+<p>Ο <b>βηματικός κινητήρας</b> (stepper motor) δεν γυρίζει συνέχεια, όπως ένας απλός κινητήρας. Γυρίζει με <b>μικρά, ίσα βήματα</b>. Αν ξέρουμε πόσα βήματα έχει μια στροφή, μπορούμε να τον γυρίσουμε <b>ακριβώς</b> όσο θέλουμε, χωρίς αισθητήρα. Τον βρίσκουμε σε εκτυπωτές, 3D εκτυπωτές, μηχανές CNC και κάμερες ασφαλείας.</p>
+<h3>Πώς γυρίζει</h3>
+<p>Ο κινητήρας έχει δύο μέρη. Το εξωτερικό μέρος μένει ακίνητο και λέγεται <b>στάτης</b>. Πάνω στον στάτη υπάρχουν <b>πηνία</b>. Το εσωτερικό μέρος γυρίζει και λέγεται <b>δρομέας</b>. Ο δρομέας είναι ένας <b>μόνιμος μαγνήτης</b> και είναι δεμένος με τον άξονα.</p>
+<p>Όταν περνά ρεύμα από ένα πηνίο, το πηνίο γίνεται <b>ηλεκτρομαγνήτης</b>. Ο ηλεκτρομαγνήτης τραβάει τον μαγνήτη του δρομέα και ο δρομέας γυρίζει λίγο, ώστε να βρεθεί απέναντι από το πηνίο. Αυτή η μικρή κίνηση είναι ένα <b>βήμα</b>.</p>
+<p>Αν δώσουμε ρεύμα στα πηνία το ένα μετά το άλλο, ο δρομέας τα ακολουθεί και ο άξονας γυρίζει βήμα-βήμα. Αν δώσουμε ρεύμα στα πηνία με την αντίθετη σειρά, ο άξονας γυρίζει ανάποδα. Αν σταματήσουμε να αλλάζουμε πηνίο, ο άξονας σταματά και μένει ακίνητος στη θέση του.</p>
+<figure><img src="img/stepper_steps.png" alt="Τα 4 βήματα: ο μαγνήτης του δρομέα ακολουθεί τα πηνία που έχουν ρεύμα" style="width:870px"><figcaption>Τα 4 βήματα: ο μαγνήτης του δρομέα ακολουθεί τα πηνία που έχουν ρεύμα</figcaption></figure>
+<p>Στο σχήμα ο δρομέας γυρίζει 90° σε κάθε βήμα, για να φαίνεται καθαρά η κίνηση. Ο πραγματικός κινητήρας έχει πολλούς πόλους και τα βήματά του είναι πολύ μικρότερα. Ο πίνακας δείχνει ποια πηνία παίρνουν ρεύμα σε κάθε βήμα:</p>
+<table>
+<thead>
+  <tr><th>Βήμα</th><th>IN1</th><th>IN2</th><th>IN3</th><th>IN4</th></tr>
+</thead>
+<tbody>
+  <tr><td>1</td><td>HIGH</td><td>HIGH</td><td>LOW</td><td>LOW</td></tr>
+  <tr><td>2</td><td>LOW</td><td>HIGH</td><td>HIGH</td><td>LOW</td></tr>
+  <tr><td>3</td><td>LOW</td><td>LOW</td><td>HIGH</td><td>HIGH</td></tr>
+  <tr><td>4</td><td>HIGH</td><td>LOW</td><td>LOW</td><td>HIGH</td></tr>
+</tbody>
+</table>
+<p>Ο πίνακας δείχνει τη σειρά με <b>δύο πηνία</b> κάθε φορά (πλήρες βήμα). Μετά το βήμα 4 η σειρά ξεκινά πάλι από το 1. Τη σειρά αυτή τη φτιάχνει μόνη της η βιβλιοθήκη Stepper.</p>
+<div class="box tip"><div class="bt">🛠️ Δοκιμάστε την προσομοίωση</div><p>Στην προσομοίωση δίνετε εσείς ρεύμα στα πηνία, βήμα-βήμα ή αυτόματα, και βλέπετε τον δρομέα να γυρίζει. Δοκιμάστε και τους τρεις τρόπους οδήγησης και τις δύο φορές.</p></div>
+<iframe src="https://yiannisdou.github.io/robotics/sim/stepper_motor.html" title="Προσομοίωση βηματικού κινητήρα" style="width:100%;height:720px;border:1px solid #d5dbe5;border-radius:12px;margin:8px 0 16px"></iframe>
+
+<h3>Ο κινητήρας 28BYJ-48</h3>
+<p>Ο <b>28BYJ-48</b> δουλεύει με <b>5 V</b>. Έχει μέσα του <b>γρανάζια</b> που μειώνουν τις στροφές. Γι’ αυτό γυρίζει αργά, αλλά με αρκετή δύναμη και μεγάλη ακρίβεια. Μια πλήρης στροφή του άξονα χρειάζεται περίπου <b>2048 βήματα</b>. Η μεγαλύτερη ταχύτητα είναι περίπου <b>15 στροφές το λεπτό</b>.</p>
+<h3>Η πλακέτα οδήγησης ULN2003</h3>
+<p>Κάθε πηνίο θέλει περίπου 200 mA, πολύ περισσότερο από όσο δίνει ένα pin του Arduino (40 mA το πολύ). Γι’ αυτό ο κινητήρας συνδέεται στην <b>πλακέτα ULN2003</b>. Η πλακέτα έχει μέσα τρανζίστορ, που ανοίγουν και κλείνουν το ρεύμα των πηνίων με εντολή από το Arduino.</p>
+<table>
+<thead>
+  <tr><th>Ακροδέκτης πλακέτας</th><th>Σύνδεση</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>IN1, IN2, IN3, IN4</td><td>pin 8, 9, 10, 11</td><td>οι εντολές για τα 4 πηνία</td></tr>
+  <tr><td>− και +</td><td>τροφοδοτικό 5 V</td><td>το ρεύμα για τον κινητήρα</td></tr>
+  <tr><td>υποδοχή (λευκή)</td><td>κινητήρας</td><td>το καλώδιο του κινητήρα, με 5 καλωδιάκια</td></tr>
+  <tr><td>4 LED</td><td>–</td><td>δείχνουν ποια πηνία παίρνουν ρεύμα</td></tr>
+</tbody>
+</table>
+<figure><img src="img/wire_stepper.png" alt="Σύνδεση της πλακέτας ULN2003" style="width:870px"><figcaption>Σύνδεση της πλακέτας ULN2003</figcaption></figure>
+<div class="box warn"><div class="bt">⚠️ Προσοχή</div><p>Η GND του τροφοδοτικού και η GND του Arduino πρέπει να είναι <b>ενωμένες</b> (κοινή γείωση).</p><p>Για μια σύντομη δοκιμή, μπορούμε να πάρουμε τα 5 V από το Arduino. Για μεγαλύτερη χρήση ή για δύο κινητήρες, χρειάζεται τροφοδοτικό 5 V. Αλλιώς το Arduino μπορεί να κάνει επανεκκίνηση.</p></div>
+<h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
+<h3>Η βιβλιοθήκη Stepper</h3>
+<p>Η βιβλιοθήκη <b>Stepper</b> είναι ήδη εγκατεστημένη στο Arduino IDE. Φτιάχνουμε ένα αντικείμενο και του δίνουμε τα βήματα μιας στροφής και τα 4 pin.</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>#include &lt;Stepper.h&gt;
+Stepper myStepper(2048, 8, 10, 9, 11);   // βήματα στροφής, IN1, IN3, IN2, IN4</pre></div>
+<div class="box warn"><div class="bt">⚠️ Προσοχή</div><p>Στο αντικείμενο τα pin γράφονται με τη σειρά <b>8, 10, 9, 11</b> (IN1, IN3, IN2, IN4) και όχι 8, 9, 10, 11. Αυτή είναι η σειρά που θέλει ο 28BYJ-48. Με άλλη σειρά ο κινητήρας απλώς τρέμει.</p></div>
+<table>
+<thead>
+  <tr><th>Εντολή</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>myStepper.setSpeed(10);</code></td><td>Ορίζει την ταχύτητα σε στροφές το λεπτό (rpm). Για τον 28BYJ-48 βάζουμε από 1 έως 15.</td></tr>
+  <tr><td><code>myStepper.step(2048);</code></td><td>Γυρίζει τον άξονα 2048 βήματα (μία στροφή) δεξιά.</td></tr>
+  <tr><td><code>myStepper.step(-2048);</code></td><td>Με αρνητικό αριθμό γυρίζει <b>ανάποδα</b>.</td></tr>
+</tbody>
+</table>
+<p>Η <code>step()</code> περιμένει να τελειώσουν όλα τα βήματα και μετά πηγαίνει στην επόμενη εντολή. Όσο ο κινητήρας γυρίζει, το πρόγραμμα δεν κάνει τίποτα άλλο.</p>
+<h3>Η μέθοδος: από τη γωνία στα βήματα</h3>
+<p>Μια στροφή (360°) είναι 2048 βήματα. Για μια γωνία κάνουμε απλή μέθοδο των τριών:</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>βήματα = γωνία × 2048 / 360</pre></div>
+<table>
+<thead>
+  <tr><th>Γωνία</th><th>Υπολογισμός</th><th>Βήματα</th></tr>
+</thead>
+<tbody>
+  <tr><td>90°</td><td>90 × 2048 / 360</td><td>512</td></tr>
+  <tr><td>180°</td><td>180 × 2048 / 360</td><td>1024</td></tr>
+  <tr><td>45°</td><td>45 × 2048 / 360</td><td>256</td></tr>
+</tbody>
+</table>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Μία στροφή δεξιά, μία αριστερά</h3>
+<ol>
+  <li>Συνδέστε τον κινητήρα στην υποδοχή της πλακέτας. Συνδέστε τα IN1 έως IN4 στα pin 8 έως 11. Συνδέστε το − και το + της πλακέτας στο τροφοδοτικό 5 V και ενώστε τη GND του Arduino με το −.</li>
+  <li>Κολλήστε ένα κομμάτι χαρτοταινία στον άξονα, σαν σημαία, για να βλέπετε πόσο γυρίζει.</li>
+  <li>Ανεβάστε το πρόγραμμα. Ο άξονας κάνει μία στροφή δεξιά, σταματά για 1 s και κάνει μία στροφή αριστερά.</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Stepper_turn</div><button type="button">Αντιγραφή</button><pre>#include &lt;Stepper.h&gt;
+Stepper myStepper(2048, 8, 10, 9, 11);
+
+void setup() {
+  myStepper.setSpeed(10);     // 10 στροφές το λεπτό
+}
+
+void loop() {
+  myStepper.step(2048);       // μία στροφή δεξιά
+  delay(1000);
+  myStepper.step(-2048);      // μία στροφή αριστερά
+  delay(1000);
+}</pre></div>
+<ol start="4">
+  <li>Παρατηρήστε τα 4 LED της πλακέτας. Αλλάξτε την ταχύτητα σε 5 και μετά σε 15. Πόσα δευτερόλεπτα κρατά μία στροφή με κάθε ταχύτητα;</li>
+</ol>
+<h3>Εφαρμογή 2 – Γωνίες</h3>
+<p>Ο άξονας πρέπει να γυρίζει <b>90°</b> κάθε φορά και να σταματά για 1 s, όπως ο δείκτης ενός ρολογιού. Υπολογίστε τα βήματα για 90° και αλλάξτε τη loop():</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>void loop() {
+  myStepper.step(512);        // 90° = 512 βήματα
+  delay(1000);
+}</pre></div>
+<p>Μετά από 4 κινήσεις, γύρισε ο άξονας ακριβώς στη θέση που ξεκίνησε;</p>
+<h3>Εφαρμογή 3 – Γυρίζω τον κινητήρα με το joystick</h3>
+<p>Συνδέστε το joystick: VRx στο A0, +5V στα 5V και GND στη GND. Όταν γέρνουμε τον μοχλό δεξιά, ο άξονας γυρίζει δεξιά. Όταν τον γέρνουμε αριστερά, γυρίζει αριστερά. Η οθόνη δείχνει πόσα βήματα έχει κάνει ο άξονας από την αρχή.</p>
+<div class="codebox"><div class="cap">💾 Stepper_joystick</div><button type="button">Αντιγραφή</button><pre>#include &lt;Stepper.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+Stepper myStepper(2048, 8, 10, 9, 11);
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+long position = 0;                 // τα βήματα από την αρχή
+
+void setup() {
+  myStepper.setSpeed(12);
+  lcd.init();
+  lcd.backlight();
+  lcd.print("Stepper control");
+}
+
+void loop() {
+  int xPosition = analogRead(A0);
+
+  if (xPosition &gt; 700) {           // Ο μοχλός γέρνει δεξιά.
+    myStepper.step(32);            //   32 βήματα δεξιά
+    position = position + 32;
+  } else if (xPosition &lt; 300) {    // Ο μοχλός γέρνει αριστερά.
+    myStepper.step(-32);           //   32 βήματα αριστερά
+    position = position - 32;
+  }
+
+  lcd.setCursor(0, 1);
+  lcd.print("Steps: ");
+  lcd.print(position);
+  lcd.print("      ");
+}</pre></div>
+<p><b>Για όσους τελειώσουν:</b> κάντε την οθόνη να δείχνει και τη γωνία σε μοίρες, με τον τύπο <code>position * 360 / 2048</code>.</p>
+<h3>Επίδειξη: ο κινητήρας NEMA 17</h3>
+<p>Στο τέλος της χρονιάς θα δούμε σε επίδειξη τον <b>NEMA 17</b>. Είναι ο βηματικός κινητήρας των 3D εκτυπωτών. Έχει 200 βήματα ανά στροφή, γυρίζει πολύ πιο γρήγορα και με πολύ μεγαλύτερη δύναμη. Θέλει όμως πλακέτα οδήγησης για μεγάλο ρεύμα (π.χ. L298N) και τροφοδοτικό 12 V.</p>
+<h3>Tinkercad</h3>
+<p>Το Tinkercad δεν έχει βηματικό κινητήρα. Μπορείτε όμως να δείτε τη σειρά των πηνίων με <b>4 LED</b> στα pin 8 έως 11: ανάψτε τα με τη σειρά του πίνακα του Μέρους 1, με delay(500).</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>Βηματικός κινητήρας</td><td>Γυρίζει με μικρά, ίσα βήματα. Ο 28BYJ-48 θέλει περίπου 2048 βήματα για μία στροφή.</td></tr>
+  <tr><td>Πλακέτα ULN2003</td><td>Δίνει στα πηνία το ρεύμα που δεν μπορούν να δώσουν τα pin του Arduino. Η GND είναι κοινή.</td></tr>
+  <tr><td><code>Stepper myStepper(2048, 8, 10, 9, 11);</code></td><td>Φτιάχνει το αντικείμενο. Τα pin γράφονται με τη σειρά IN1, IN3, IN2, IN4.</td></tr>
+  <tr><td><code>myStepper.setSpeed(10);</code></td><td>Η ταχύτητα σε στροφές το λεπτό, από 1 έως 15.</td></tr>
+  <tr><td><code>myStepper.step(βήματα);</code></td><td>Γυρίζει όσα βήματα δίνουμε. Με αρνητικό αριθμό γυρίζει ανάποδα.</td></tr>
+  <tr><td>βήματα = γωνία × 2048 / 360</td><td>Υπολογίζει τα βήματα για μια γωνία. Για παράδειγμα, 90° = 512 βήματα.</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+
+// Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
+if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
+  var lastH = 0;
+  var post = function () {
+    var m = document.querySelector('main') || document.body;
+    var h = Math.ceil(m.getBoundingClientRect().bottom + window.scrollY + 8);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { window.parent.postMessage({ qzHeight: h }, '*'); } catch (e) {}
+  };
+  try { new ResizeObserver(post).observe(document.querySelector('main') || document.body); } catch (e) { setInterval(post, 1000); }
+  window.addEventListener('load', post);
+  post();
+}
+</script>
+</body>
+</html>
