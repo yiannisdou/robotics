@@ -208,6 +208,8 @@ void setup() {
   digitalWrite(7, LOW);          // Στην αρχή ο αισθητήρας δεν έχει ρεύμα.
   lcd.init();
   lcd.backlight();
+  lcd.setCursor(2, 0);
+  lcd.print("Level meter");
 }
 
 void loop() {
