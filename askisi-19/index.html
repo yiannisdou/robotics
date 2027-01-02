@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστηριακή Άσκηση 19 – Το ρελέ και μέτρηση στάθμης υγρού</title>
+<style>
+:root{--teal:#00979D;--teal-d:#00585C;--blue:#1F4E79;--th:#D6E6F5;--alt:#F5F9FD;--bd:#9DC3E6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+.school{text-align:center;font-size:13px;color:#555;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:16px}
+.school b{color:#333}
+.title{background:var(--teal);color:#fff;text-align:center;border-radius:10px;padding:14px 10px;margin-bottom:18px}
+.title h1{margin:0;font-size:28px}
+.title p{margin:4px 0 0;font-weight:bold;font-size:18px;opacity:.95}
+h2{background:#E0F2F1;color:var(--teal-d);border-left:7px solid var(--teal);padding:7px 12px;border-radius:0 6px 6px 0;font-size:22px;margin:30px 0 12px}
+h3{color:var(--blue);font-size:19px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:16px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--blue)}
+tbody tr:nth-child(even) td{background:var(--alt)}
+table.goals td:first-child{background:#E0F2F1;color:var(--teal-d);font-weight:bold;width:28%}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f3;padding:1px 4px;border-radius:3px}
+.codebox{position:relative;background:#F4F6F7;border:1px solid #ccc;border-left:6px solid var(--teal);border-radius:6px;margin:10px 0 16px}
+.codebox .cap{color:#00777B;font-weight:bold;padding:6px 12px 0}
+.codebox pre{margin:0;padding:8px 12px 12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.45}
+.codebox button{position:absolute;top:6px;right:8px;border:1px solid #9cc;background:#fff;color:#00777B;border-radius:5px;font-size:13px;padding:2px 8px;cursor:pointer}
+.box{border:1px solid;border-left-width:7px;border-radius:6px;padding:10px 14px;margin:12px 0 16px}
+.box .bt{font-weight:bold;margin-bottom:4px;font-size:17px}
+.box p{margin:4px 0}
+.info{background:#E8F1FB;border-color:#2E75B6}.info .bt{color:#1F4E79}
+.warn{background:#FDEFE3;border-color:#E67E22}.warn .bt{color:#B85C00}
+.ok{background:#E7F4EA;border-color:#2E8B57}.ok .bt{color:#1E6B3F}
+.tip{background:#F1EAF8;border-color:#7E57C2}.tip .bt{color:#5B3A99}
+.prev{background:#FFF8E1;border-color:#F9A825}.prev .bt{color:#8D6E00}
+.tc{background:#E0F7FA;border-color:#00ACC1}.tc .bt{color:#00707E}
+figure{margin:12px auto 18px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px}
+figcaption{font-style:italic;color:#666;font-size:14px;margin-top:4px}
+ol,ul{padding-left:26px}li{margin:3px 0}
+.foot{margin-top:30px;border-top:1px solid #ddd;padding-top:8px;font-size:13px;color:#777;text-align:center}
+@media (max-width:600px){body{font-size:16px}.title h1{font-size:23px}table{font-size:14px}th,td{padding:5px 6px}}
+
+html.embedded,html.embedded body{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<div class="school">Τομέας Ηλεκτρολογίας, Ηλεκτρονικής και Αυτοματισμού · Εργαστηριακό Μάθημα «Ρομποτική»</div>
+<div class="title"><h1>Εργαστηριακή Άσκηση 19</h1><p>Το ρελέ και μέτρηση στάθμης υγρού</p></div>
+
+<!-- ===== ΠΕΡΙΕΧΟΜΕΝΟ: τα κείμενα αλλάζουν ελεύθερα ανάμεσα στις ετικέτες ===== -->
+<table class="goals">
+<tbody>
+  <tr><td>Στόχοι</td><td>Σε αυτό το μάθημα θα μάθεις να:</td></tr>
+  <tr><td>Συσκευή</td><td>εξηγείς πώς λειτουργεί ένα ρελέ και συνδέεις την πλακέτα ρελέ του εργαστηρίου</td></tr>
+  <tr><td>Αισθητήρας</td><td>μετράς τη στάθμη του νερού με έναν αναλογικό αισθητήρα</td></tr>
+  <tr><td>Εντολές</td><td>ενεργοποιείς το ρελέ με LOW και γράφεις συνάρτηση που επιστρέφει τιμή με return</td></tr>
+  <tr><td>Μέθοδος</td><td>αυτόματος έλεγχος: μετράω, συγκρίνω με ένα όριο και ανοίγω ή κλείνω μια συσκευή</td></tr>
+  <tr><td>Εφαρμογή</td><td>LED που ανάβει μέσα από το ρελέ, μέτρηση στάθμης και αυτόματο γέμισμα δοχείου με αντλία</td></tr>
+</tbody>
+</table>
+<p><b>Υλικά για κάθε ομάδα:</b></p>
+<ul>
+  <li>Υπολογιστής με Arduino IDE, Arduino Uno και καλώδιο USB</li>
+  <li>Πλακέτα ρελέ 1 καναλιού (5 V, ενεργοποίηση με LOW) και οθόνη LCD 16×2 με I²C</li>
+  <li>Αισθητήρας στάθμης νερού, με ένα πλαστικό ποτήρι με νερό</li>
+  <li>1 LED, 1 αντίσταση 220 Ω, πολύμετρο, breadboard και καλώδια σύνδεσης</li>
+</ul>
+<div class="box prev"><div class="bt">📌 Χρειάζεσαι από τις προηγούμενες ασκήσεις</div><p>Τρανζίστορ ως διακόπτης (Άσκηση 12)   οθόνη LCD (Άσκηση 13)   υστέρηση (Άσκηση 10)   <code>map()</code> (Άσκηση 9)</p></div>
+<h2>Μέρος 1 – Η συσκευή: το ρελέ</h2>
+<h3>Τι είναι και πού το χρησιμοποιούμε</h3>
+<p>Το Arduino δίνει στις εξόδους του το πολύ 5 V και 40 mA. Με αυτά ανάβει ένα LED, αλλά όχι έναν ανεμιστήρα, μια αντλία, μια λάμπα ή μια θερμάστρα. Αυτές οι συσκευές θέλουν μεγαλύτερη τάση ή πολύ μεγαλύτερο ρεύμα.</p>
+<p>Το <b>ρελέ</b> (ηλεκτρονόμος) λύνει αυτό το πρόβλημα. Είναι ένας <b>διακόπτης που τον ανοιγοκλείνει ένα ηλεκτρικό σήμα</b>. Το Arduino ελέγχει το ρελέ με ένα μικρό σήμα. Το ρελέ, με τις επαφές του, ανοίγει και κλείνει το κύκλωμα της συσκευής. Τα δύο κυκλώματα <b>δεν ενώνονται</b> ηλεκτρικά μεταξύ τους. Έτσι το Arduino είναι προστατευμένο από την τάση της συσκευής.</p>
+<p>Τα ρελέ τα βρίσκουμε παντού: στους θερμοστάτες των καλοριφέρ, στα πλυντήρια, στα αυτοκίνητα (φώτα, μίζα, κόρνα), στους πίνακες αυτοματισμού, στα συστήματα ποτίσματος και στους συναγερμούς.</p>
+<h3>Πώς είναι φτιαγμένο</h3>
+<p>Ένα ρελέ έχει μέσα του:</p>
+<ul>
+  <li>ένα <b>πηνίο</b> γύρω από έναν σιδερένιο πυρήνα</li>
+  <li>έναν <b>οπλισμό</b>: μια μεταλλική λάμα που κινείται</li>
+  <li>ένα <b>ελατήριο</b>, που κρατά τον οπλισμό στη θέση ηρεμίας</li>
+  <li>τις <b>επαφές</b>: τρεις ακροδέκτες, COM, NO και NC</li>
+</ul>
+<figure><img src="img/relay_states.png" alt="Αριστερά: το ρελέ σε ηρεμία. Δεξιά: ενεργοποιημένο ρελέ" style="width:870px"><figcaption>Αριστερά: το ρελέ σε ηρεμία. Δεξιά: ενεργοποιημένο ρελέ</figcaption></figure>
+<p>Όταν <b>δεν</b> περνά ρεύμα από το πηνίο, το ελατήριο κρατά τον οπλισμό πάνω στην επαφή <b>NC</b>. Όταν περνά ρεύμα, το πηνίο γίνεται <b>ηλεκτρομαγνήτης</b> και τραβάει τον οπλισμό. Ο οπλισμός φεύγει από το NC και ακουμπά στο <b>NO</b>. Ακούμε ένα χαρακτηριστικό «κλικ». Όταν κοπεί το ρεύμα, το ελατήριο γυρίζει τον οπλισμό πίσω.</p>
+<table>
+<thead>
+  <tr><th>Επαφή</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>COM (κοινή)</td><td>Είναι ενωμένη με τον οπλισμό, που κινείται. Εδώ συνδέουμε τη μία άκρη της γραμμής της συσκευής.</td></tr>
+  <tr><td>NO (Normally Open – κανονικά ανοιχτή)</td><td>Ενώνεται με το COM <b>μόνο όταν</b> το ρελέ είναι ενεργοποιημένο. Τη χρησιμοποιούμε όταν η συσκευή πρέπει να δουλεύει <b>μόνο</b> όταν το δώσουμε εντολή.</td></tr>
+  <tr><td>NC (Normally Closed – κανονικά κλειστή)</td><td>Είναι ενωμένη με το COM όταν το ρελέ <b>δεν</b> είναι ενεργοποιημένο. Τη χρησιμοποιούμε όταν η συσκευή πρέπει να δουλεύει συνέχεια και να σταματά με εντολή.</td></tr>
+</tbody>
+</table>
+<h3>Τι γράφει πάνω το ρελέ</h3>
+<p>Το ρελέ της πλακέτας του εργαστηρίου είναι το <b>SRD-05VDC-SL-C</b>. Πάνω του γράφει τι αντέχει:</p>
+<table>
+<thead>
+  <tr><th>Ένδειξη</th><th>Τι σημαίνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>05VDC</td><td>Το πηνίο θέλει <b>5 V συνεχή τάση</b> για να ενεργοποιηθεί. Τραβάει περίπου 70 mA.</td></tr>
+  <tr><td>10A 250VAC</td><td>Οι επαφές αντέχουν έως <b>10 A</b> σε εναλλασσόμενη τάση έως <b>250 V</b>.</td></tr>
+  <tr><td>10A 30VDC</td><td>Οι επαφές αντέχουν έως <b>10 A</b> σε συνεχή τάση έως <b>30 V</b>.</td></tr>
+</tbody>
+</table>
+<figure><img src="img/relay_module.png" alt="Πλακέτα ρελέ 1 καναλιού με το ρελέ SRD-05VDC-SL-C" style="width:448px"><figcaption>Πλακέτα ρελέ 1 καναλιού με το ρελέ SRD-05VDC-SL-C</figcaption></figure>
+<div class="box warn"><div class="bt">⚠️ Προσοχή</div><p>Στο εργαστήριο συνδέουμε στις επαφές του ρελέ <b>μόνο χαμηλές τάσεις</b>, έως 12 V. <b>Ποτέ</b> τα 230 V της πρίζας. Η τάση του δικτύου είναι θανατηφόρα και τη συνδέει μόνο ηλεκτρολόγος, με κατάλληλο κουτί και προστασία.</p></div>
+<h3>Η πλακέτα ρελέ του εργαστηρίου</h3>
+<p>Το πηνίο του ρελέ θέλει περίπου <b>70 mA</b>, ενώ ένα pin του Arduino δίνει το πολύ 40 mA. Γι’ αυτό το ρελέ είναι πάνω σε μια <b>πλακέτα</b>, που έχει όλα όσα χρειάζονται:</p>
+<ul>
+  <li>ένα <b>τρανζίστορ</b>, που δίνει στο πηνίο το ρεύμα του, όπως τα τρανζίστορ της Άσκησης 12</li>
+  <li>μια <b>δίοδο προστασίας</b> παράλληλα με το πηνίο. Όταν κόβεται το ρεύμα, το πηνίο δίνει μια απότομη υψηλή τάση. Η δίοδος την «κόβει», για να μην καταστραφεί το τρανζίστορ</li>
+  <li>ένα <b>LED ένδειξης</b>, που ανάβει όταν το ρελέ είναι ενεργοποιημένο</li>
+</ul>
+<figure><img src="img/relay_module_sch.png" alt="Το κύκλωμα της πλακέτας ρελέ (απλοποιημένο)" style="width:870px"><figcaption>Το κύκλωμα της πλακέτας ρελέ (απλοποιημένο)</figcaption></figure>
+<table>
+<thead>
+  <tr><th>Ακροδέκτης πλακέτας</th><th>Σύνδεση</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>IN ή S</td><td>pin 8 του Arduino</td><td>το σήμα που ενεργοποιεί το ρελέ</td></tr>
+  <tr><td>VCC ή +</td><td>5V</td><td>τροφοδοσία της πλακέτας και του πηνίου</td></tr>
+  <tr><td>GND ή −</td><td>GND</td><td>γείωση</td></tr>
+  <tr><td>κλέμα με 3 βίδες</td><td>η συσκευή</td><td>οι επαφές NO, COM και NC (η σειρά είναι τυπωμένη στην πλακέτα)</td></tr>
+</tbody>
+</table>
+<div class="box ok"><div class="bt">✔️ Θυμήσου: ενεργοποίηση με LOW</div><p>Η πλακέτα του εργαστηρίου ενεργοποιείται με <b>χαμηλή στάθμη</b>. Όταν το IN γίνει <b>LOW</b>, το ρελέ ενεργοποιείται (κλικ, ανάβει το LED της πλακέτας, το COM ενώνεται με το NO). Όταν το IN γίνει <b>HIGH</b>, το ρελέ γυρίζει σε ηρεμία.</p><p>Άλλες πλακέτες ενεργοποιούνται με HIGH. Ελέγχουμε πάντα με το LED της πλακέτας.</p></div>
+<h3>Ο αισθητήρας στάθμης νερού</h3>
+<p>Ο αισθητήρας είναι μια μικρή πλακέτα με <b>10 χάλκινες γραμμές</b>. Οι γραμμές είναι η μία δίπλα στην άλλη, αλλά δεν ενώνονται. Όταν τις σκεπάζει νερό, το νερό τις ενώνει, γιατί άγει λίγο το ρεύμα. Όσο <b>περισσότερο</b> βυθίζεται ο αισθητήρας, τόσο <b>μεγαλύτερη</b> τάση δίνει στην έξοδό του. Όταν είναι στεγνός, η τάση είναι σχεδόν 0 V.</p>
+<table>
+<thead>
+  <tr><th>Ακροδέκτης</th><th>Arduino Uno</th><th>Τι κάνει</th></tr>
+</thead>
+<tbody>
+  <tr><td>S (σήμα)</td><td>A0</td><td>τάση ανάλογη με τη στάθμη του νερού</td></tr>
+  <tr><td>+ (VCC)</td><td>pin 7</td><td>τροφοδοσία: τη δίνουμε μόνο την ώρα της μέτρησης</td></tr>
+  <tr><td>− (GND)</td><td>GND</td><td>γείωση</td></tr>
+</tbody>
+</table>
+<div class="box info"><div class="bt">💡 Γιατί η τροφοδοσία από ένα pin;</div><p>Όταν ο αισθητήρας έχει συνέχεια τάση μέσα στο νερό, οι χάλκινες γραμμές <b>οξειδώνονται</b> και χαλάνε γρήγορα. Γι’ αυτό συνδέουμε το + σε ένα ψηφιακό pin. Το κάνουμε HIGH μόνο για λίγα ms, την ώρα που μετράμε, και μετά LOW.</p></div>
+<h2>Μέρος 2 – Οι νέες εντολές και η μέθοδος</h2>
+<h3>Έλεγχος του ρελέ</h3>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>int relayPin = 8;
+
+void setup() {
+  pinMode(relayPin, OUTPUT);
+  digitalWrite(relayPin, HIGH);   // Στην αρχή το ρελέ είναι σε ηρεμία.
+}
+
+void loop() {
+  digitalWrite(relayPin, LOW);    // Ενεργοποίηση: το COM ενώνεται με το NO.
+  delay(5000);
+  digitalWrite(relayPin, HIGH);   // Ηρεμία: το COM ενώνεται με το NC.
+  delay(5000);
+}</pre></div>
+<p>Στη setup() γράφουμε <b>πρώτα</b> <code>digitalWrite(relayPin, HIGH);</code>. Έτσι το ρελέ μένει σε ηρεμία μόλις ξεκινήσει το Arduino και η συσκευή δεν ανοίγει κατά λάθος.</p>
+<h3>Συνάρτηση που επιστρέφει τιμή</h3>
+<p>Τη μέτρηση της στάθμης τη γράφουμε σε μια δική μας συνάρτηση. Στην Άσκηση 11 οι συναρτήσεις ήταν <code>void</code>: έκαναν μια δουλειά χωρίς αποτέλεσμα. Αυτή η συνάρτηση είναι <code>int</code>, γιατί δίνει πίσω έναν ακέραιο αριθμό με την εντολή <b>return</b>.</p>
+<div class="codebox"><div class="cap">💾 Η συνάρτηση readLevel</div><button type="button">Αντιγραφή</button><pre>int readLevel() {
+  digitalWrite(7, HIGH);         // Δίνει ρεύμα στον αισθητήρα.
+  delay(10);                     // Περιμένει 10 ms να σταθεροποιηθεί η τάση.
+  int value = analogRead(A0);    // Διαβάζει τη στάθμη.
+  digitalWrite(7, LOW);          // Κόβει το ρεύμα του αισθητήρα.
+  return value;                  // Δίνει πίσω την τιμή που μέτρησε.
+}</pre></div>
+<p>Στη loop() τη χρησιμοποιούμε σαν μια τιμή: <code>int level = readLevel();</code>. Για να δείξουμε τη στάθμη σε ποσοστό, χρησιμοποιούμε τη map() και την <b>constrain()</b>, που κρατά το αποτέλεσμα ανάμεσα στο 0 και στο 100:</p>
+<div class="codebox"><button type="button">Αντιγραφή</button><pre>int percent = map(level, 0, 520, 0, 100);   // 0: στεγνός, 520: γεμάτος (από τις μετρήσεις μας)
+percent = constrain(percent, 0, 100);       // Το ποσοστό μένει πάντα από 0 έως 100.</pre></div>
+<h3>Η μέθοδος: αυτόματος έλεγχος</h3>
+<p>Ένας θερμοστάτης ή ένα σύστημα που γεμίζει μόνο του ένα δοχείο δουλεύουν με τον ίδιο τρόπο. Επαναλαμβάνουν συνέχεια τρία βήματα:</p>
+<table>
+<tbody>
+  <tr><td>1</td><td>Μετράω</td><td>Ο αισθητήρας δίνει την τιμή, π.χ. τη στάθμη του νερού.</td></tr>
+  <tr><td>2</td><td>Συγκρίνω</td><td>Το πρόγραμμα συγκρίνει την τιμή με ένα όριο, με ένα if.</td></tr>
+  <tr><td>3</td><td>Ενεργώ</td><td>Το ρελέ ανοίγει ή κλείνει τη συσκευή, π.χ. τον ανεμιστήρα ή την αντλία.</td></tr>
+</tbody>
+</table>
+<p>Αν βάλουμε <b>ένα</b> όριο, η συσκευή ανοιγοκλείνει συνέχεια όταν η τιμή είναι κοντά σε αυτό. Αυτό φθείρει γρήγορα τις επαφές του ρελέ. Γι’ αυτό βάζουμε <b>δύο</b> όρια, όπως στην υστέρηση της Άσκησης 10.</p>
+<h2>Μέρος 3 – Πρακτική εφαρμογή</h2>
+<h3>Εφαρμογή 1 – Ανάβω ένα LED μέσα από το ρελέ</h3>
+<ol>
+  <li>Συνδέστε την πλακέτα ρελέ: IN στο pin 8, VCC στα 5V και GND στη GND.</li>
+  <li>Συνδέστε το LED μέσα από τις επαφές του ρελέ: από τα 5V στο <b>COM</b>, από το <b>NO</b> στο LED με την αντίσταση 220 Ω, και από το LED στη GND.</li>
+</ol>
+<figure><img src="img/wire_relay_led.png" alt="Το LED ανάβει μέσα από τις επαφές COM και NO" style="width:870px"><figcaption>Το LED ανάβει μέσα από τις επαφές COM και NO</figcaption></figure>
+<ol start="3">
+  <li>Ανεβάστε το πρόγραμμα του Μέρους 2. Αποθηκεύστε ως <b>Relay_LED</b>. Κάθε 5 s ακούγεται το κλικ του ρελέ, ανάβει το LED της πλακέτας και ανάβει το δικό μας LED.</li>
+  <li>Μετακινήστε το καλώδιο του LED από το NO στο <b>NC</b>. Τι αλλάζει;</li>
+  <li>Βγάλτε το USB. Γυρίστε το πολύμετρο στη θέση ελέγχου συνέχειας (βομβητής). Ελέγξτε ανάμεσα στο COM και στο NO και ανάμεσα στο COM και στο NC. Σε ποιο ζευγάρι ακούγεται ο βομβητής, όταν το ρελέ είναι σε ηρεμία;</li>
+</ol>
+<h3>Εφαρμογή 2 – Μετράω τη στάθμη του νερού</h3>
+<ol>
+  <li>Συνδέστε τον αισθητήρα στάθμης: S στο A0, + στο pin 7 και − στη GND.</li>
+</ol>
+<figure><img src="img/wire_water.png" alt="Ο αισθητήρας στάθμης και η πλακέτα ρελέ" style="width:672px"><figcaption>Ο αισθητήρας στάθμης και η πλακέτα ρελέ</figcaption></figure>
+<ol start="2">
+  <li>Γράψτε το πρόγραμμα και ανεβάστε το. Αποθηκεύστε ως <b>Water_level</b>.</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Water_level</div><button type="button">Αντιγραφή</button><pre>#include &lt;LiquidCrystal_I2C.h&gt;
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+void setup() {
+  pinMode(7, OUTPUT);
+  digitalWrite(7, LOW);          // Στην αρχή ο αισθητήρας δεν έχει ρεύμα.
+  lcd.init();
+  lcd.backlight();
+}
+
+void loop() {
+  int level = readLevel();
+  int percent = map(level, 0, 520, 0, 100);
+  percent = constrain(percent, 0, 100);
+
+  lcd.setCursor(0, 1);
+  lcd.print("Value:");
+  lcd.print(level);
+  lcd.print(" ");
+  lcd.print(percent);
+  lcd.print("%   ");
+  delay(1000);                   // Μία μέτρηση κάθε δευτερόλεπτο.
+}
+
+int readLevel() {
+  digitalWrite(7, HIGH);
+  delay(10);
+  int value = analogRead(A0);
+  digitalWrite(7, LOW);
+  return value;
+}</pre></div>
+<ol start="3">
+  <li>Βυθίστε τον αισθητήρα <b>αργά</b> στο ποτήρι. Γράψτε την τιμή όταν είναι στεγνός και όταν είναι βυθισμένος μέχρι την κόκκινη γραμμή. Στη θέση του 520 στη map() βάλτε τη δική σας τιμή για «γεμάτος».</li>
+</ol>
+<div class="box warn"><div class="bt">⚠️ Προσοχή</div><p>Βυθίστε <b>μόνο</b> τις χάλκινες γραμμές. Τα ηλεκτρονικά στο πάνω μέρος του αισθητήρα και τα καλώδια πρέπει να μένουν στεγνά. Κρατάτε το ποτήρι μακριά από το Arduino, την πλακέτα ρελέ και τον υπολογιστή.</p></div>
+<h3>Εφαρμογή 3 – Αυτόματο γέμισμα δοχείου</h3>
+<p>Το ρελέ ελέγχει μια <b>αντλία</b> που γεμίζει το δοχείο. Στο εργαστήριο, στη θέση της αντλίας είναι το LED της Εφαρμογής 1. Όταν η στάθμη πέσει <b>κάτω από 30 %</b>, η αντλία ανοίγει. Όταν φτάσει <b>πάνω από 80 %</b>, κλείνει. Ανάμεσα στο 30 % και στο 80 % η αντλία μένει όπως ήταν.</p>
+<ol>
+  <li>Στη setup() προσθέστε τις γραμμές <code>pinMode(8, OUTPUT);</code> και <code>digitalWrite(8, HIGH);</code>.</li>
+  <li>Στη loop(), μετά τον υπολογισμό του ποσοστού, προσθέστε:</li>
+</ol>
+<div class="codebox"><div class="cap">💾 Water_pump</div><button type="button">Αντιγραφή</button><pre>  if (percent &lt; 30) {              // Η στάθμη είναι χαμηλή:
+    digitalWrite(8, LOW);          //   ενεργοποίησε το ρελέ (η αντλία ανοίγει).
+    lcd.setCursor(0, 0);
+    lcd.print("Pump: ON ");
+  } else if (percent &gt; 80) {       // Το δοχείο γέμισε:
+    digitalWrite(8, HIGH);         //   ρελέ σε ηρεμία (η αντλία κλείνει).
+    lcd.setCursor(0, 0);
+    lcd.print("Pump: OFF");
+  }</pre></div>
+<ol start="3">
+  <li>Βγάλτε τον αισθητήρα από το νερό: ακούγεται το κλικ και ανάβει το LED. Βυθίστε τον σιγά-σιγά. Σε ποιο ποσοστό σβήνει το LED; Βγάλτε τον σιγά-σιγά. Σε ποιο ποσοστό ξανανάβει;</li>
+</ol>
+<h3>Tinkercad (αν περισσέψει χρόνος ή για το σπίτι)</h3>
+<p>Στο Tinkercad το ρελέ είναι το <b>Relay SPDT</b>. Δεν είναι σε πλακέτα, άρα το πηνίο του θέλει ένα τρανζίστορ <b>NPN</b> και μια δίοδο, όπως στην Άσκηση 12. Με αυτή τη σύνδεση το ρελέ ενεργοποιείται με <b>HIGH</b>. Στη θέση του αισθητήρα στάθμης βάλτε ένα ποτενσιόμετρο στο A0.</p>
+<h2>Τι μάθαμε σήμερα</h2>
+<table>
+<thead>
+  <tr><th>Εντολή / έννοια</th><th>Θυμάμαι</th></tr>
+</thead>
+<tbody>
+  <tr><td>Ρελέ</td><td>Διακόπτης που τον ανοιγοκλείνει ένα σήμα. Το πηνίο τραβάει τον οπλισμό και αλλάζουν οι επαφές.</td></tr>
+  <tr><td>COM, NO, NC</td><td>Σε ηρεμία το COM είναι ενωμένο με το NC. Όταν το ρελέ ενεργοποιηθεί, το COM ενώνεται με το NO.</td></tr>
+  <tr><td>SRD-05VDC-SL-C</td><td>Πηνίο 5 V. Επαφές έως 10 A. Στο εργαστήριο συνδέουμε μόνο χαμηλές τάσεις.</td></tr>
+  <tr><td>Πλακέτα ρελέ</td><td>Έχει τρανζίστορ, δίοδο προστασίας και LED. Του εργαστηρίου ενεργοποιείται με LOW στο IN.</td></tr>
+  <tr><td><code>int readLevel() { … return value; }</code></td><td>Συνάρτηση που επιστρέφει μια τιμή. Τη χρησιμοποιούμε σαν τιμή: <code>int level = readLevel();</code>.</td></tr>
+  <tr><td>Αυτόματος έλεγχος</td><td>Μετράω, συγκρίνω με ένα όριο, ενεργώ με το ρελέ. Με δύο όρια η συσκευή δεν ανοιγοκλείνει συνέχεια.</td></tr>
+</tbody>
+</table>
+<!-- ===== ΤΕΛΟΣ ΠΕΡΙΕΧΟΜΕΝΟΥ ===== -->
+
+<div class="foot">douflias.sites.sch.gr · Εργαστήριο Ρομποτικής</div>
+</main>
+<script>
+document.querySelectorAll('.codebox').forEach(function(b){
+  var btn=b.querySelector('button');
+  btn.addEventListener('click',function(){
+    navigator.clipboard.writeText(b.querySelector('pre').innerText).then(function(){
+      btn.textContent='✓ Αντιγράφηκε';setTimeout(function(){btn.textContent='Αντιγραφή'},1500);});
+  });
+});
+
+// Αυτόματο ύψος όταν η σελίδα είναι μέσα σε iframe (ίδιο μήνυμα με τα quiz του exam builder)
+if (window.parent !== window) {
+  document.documentElement.classList.add('embedded');
+  var lastH = 0;
+  var post = function () {
+    var m = document.querySelector('main') || document.body;
+    var h = Math.ceil(m.getBoundingClientRect().bottom + window.scrollY + 8);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { window.parent.postMessage({ qzHeight: h }, '*'); } catch (e) {}
+  };
+  try { new ResizeObserver(post).observe(document.querySelector('main') || document.body); } catch (e) { setInterval(post, 1000); }
+  window.addEventListener('load', post);
+  post();
+}
+</script>
+</body>
+</html>
